@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import Index from "./pages/Index";
 import RoadmapOptin from "./pages/RoadmapOptin";
@@ -50,8 +50,6 @@ const App = () => (
               </Layout>
             }
           />
-          {/* The Accelerator is now My Growth Monster — old links land on the home page. */}
-          <Route path="/accelerator" element={<Navigate to="/" replace />} />
           <Route path="/roadmap-optin" element={<RoadmapOptin />} />
           <Route path="/roadmap" element={<Roadmap />} />
           <Route path="/challenge-optin" element={<ChallengeOptin />} />
@@ -71,14 +69,6 @@ const App = () => (
             element={
               <Layout>
                 <GrowthPlan />
-              </Layout>
-            }
-          />
-          <Route
-            path="/my-growth-monster"
-            element={
-              <Layout>
-                <MyGrowthMonster />
               </Layout>
             }
           />
