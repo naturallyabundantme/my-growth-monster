@@ -210,8 +210,7 @@ const ChallengeOptin = () => {
           {/* Trust Indicators */}
           <div className="flex flex-wrap items-center justify-center gap-6 pt-6 text-sm text-muted-foreground font-medium">
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-primary" /> Normally $497 —
-              100% FREE
+              <CheckCircle2 className="w-4 h-4 text-primary" /> Normally $497
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-primary/50"></span>
             <span className="flex items-center gap-1.5">
