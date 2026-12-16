@@ -37,16 +37,15 @@ const FREE_RESOURCES = [
       { label: "90-Day Growth Roadmap", href: "/roadmap-optin" },
       { label: "5-Day Client Growth Challenge", href: "/challenge-optin" },
       { label: "Ad Creative Performance", href: "/ad-audit-optin" },
-      { label: "Funnel Performance Audit", href: "/funnel-audit-optin" },
+      { label: "Funnel Audit", href: "/funnel-audit-optin" },
     ],
   },
   {
     heading: "No opt-in",
     note: "Use instantly, no email",
     items: [
-      { label: "Online Growth Audit", href: `${PAGE}#growth-audit` },
+      { label: "Growth Audit", href: `${PAGE}#growth-audit` },
       { label: "Growth Plan", href: "/growth-plan" },
-      { label: "Sales Funnel Audit", href: "/funnel-audit" },
     ],
   },
 ];
