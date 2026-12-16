@@ -30,17 +30,18 @@ export const PricingTracks = () => {
       <div className="container mx-auto px-4 max-w-5xl">
         <div className="text-center mb-14">
           <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-primary mb-5">
-            Two ways to start
+            The program, then the continuity
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-foreground font-display">
-            Done for you, or{" "}
+            Six months to build it.{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-              run it yourself
+              Then we keep it running.
             </span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Have us architect, build and staff the whole machine — or start with
-            the software, training and support that powers it.
+            One path, two stages. We architect, build and staff the machine for
+            six months — then the continuity plan keeps the software, training
+            and accountability behind your team.
           </p>
         </div>
 
@@ -57,7 +58,7 @@ export const PricingTracks = () => {
               </div>
               <div>
                 <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                  Track 01
+                  Months 1–6
                 </p>
                 <h3 className="text-2xl font-bold text-foreground">
                   Growth Machine Build
@@ -102,7 +103,7 @@ export const PricingTracks = () => {
             </Button>
           </div>
 
-          {/* Track 02 — Software */}
+          {/* Continuity — from month 7 */}
           <div className="flex flex-col rounded-3xl border border-border/60 bg-card p-8 md:p-10">
             <div className="flex items-center gap-3 mb-6">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10">
@@ -110,23 +111,27 @@ export const PricingTracks = () => {
               </div>
               <div>
                 <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                  Track 02
+                  From month 7
                 </p>
                 <h3 className="text-2xl font-bold text-foreground">
-                  Growth OS
+                  Growth OS Continuity
                 </h3>
               </div>
             </div>
 
             <div className="flex items-end gap-2 mb-2">
+              <span className="text-sm text-muted-foreground pb-2">
+                continues at
+              </span>
               <span className="text-5xl font-extrabold tracking-tight text-foreground font-display">
                 $197
               </span>
               <span className="text-lg text-muted-foreground pb-1">/mo</span>
             </div>
             <p className="text-sm text-muted-foreground mb-7">
-              The software, learning hub and support portal behind every build —
-              with monthly accountability calls.
+              When the 6-month build ends, this keeps the machine running: the
+              software, learning hub, resource library, support portal and
+              monthly accountability calls behind your team.
             </p>
 
             <ul className="space-y-3 mb-8 flex-1">
@@ -147,7 +152,7 @@ export const PricingTracks = () => {
               className="w-full rounded-full text-base py-6 font-semibold border-primary/30 hover:bg-primary/10 hover:text-primary"
             >
               <a href="/saas">
-                Start with Growth OS
+                See the continuity plan
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
             </Button>
@@ -155,8 +160,9 @@ export const PricingTracks = () => {
         </div>
 
         <p className="mt-8 text-center text-sm text-muted-foreground">
-          Most partners start on Growth OS, then graduate into the 6-month build
-          when they're ready to hand it over.
+          The $197/mo continuity plan starts when your 6-month program ends.
+          Your team runs the machine — we keep the stack, training and
+          accountability calls behind them.
         </p>
       </div>
     </section>

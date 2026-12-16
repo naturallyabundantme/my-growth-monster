@@ -21,7 +21,7 @@ import {
 
 const TRACK_OPTIONS = [
   "6-Month Growth Machine Build ($2,000/mo)",
-  "Growth OS Software ($197/mo)",
+  "Continuity Plan ($197/mo after month 6)",
   "Not sure yet",
 ];
 

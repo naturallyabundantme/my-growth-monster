@@ -102,7 +102,7 @@ const MyGrowthMonster = () => {
     <div className="w-full bg-background selection:bg-primary/20">
       <SEOHead
         title="My Growth Monster — In-House Growth Machine Architecture"
-        description="We architect, build and staff your self-improving growth machine. A 6-month in-house program from $2,000/mo — or the $197/mo software, learning hub and support portal."
+        description="We architect, build and staff your self-improving growth machine. A 6-month in-house program from $2,000/mo, then $197/mo continuity for the software, learning hub and support portal."
         canonical="/my-growth-monster"
         schemaJson={[
           {
@@ -130,11 +130,11 @@ const MyGrowthMonster = () => {
               },
               {
                 "@type": "Offer",
-                name: "Growth OS",
+                name: "Growth OS Continuity",
                 priceCurrency: "USD",
                 price: "197",
                 description:
-                  "Software, learning hub, resource library, support portal and monthly accountability calls.",
+                  "Ongoing continuity after the 6-month program: software, learning hub, resource library, support portal and monthly accountability calls.",
               },
             ],
           },
@@ -184,7 +184,7 @@ const MyGrowthMonster = () => {
                   asChild
                   className="rounded-full text-base px-8 py-6 font-semibold border-primary/20 bg-background/50 backdrop-blur-sm hover:bg-primary/10 hover:text-primary"
                 >
-                  <a href="#pricing">See the two ways to start</a>
+                  <a href="#pricing">See pricing & continuity</a>
                 </Button>
               </div>
 
