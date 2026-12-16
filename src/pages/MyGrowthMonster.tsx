@@ -101,16 +101,16 @@ const MyGrowthMonster = () => {
   return (
     <div className="w-full bg-background selection:bg-primary/20">
       <SEOHead
-        title="My Growth Monster — In-House Growth System Architecture"
-        description="We architect, build and staff your self-improving growth system. A 6-month in-house program from $2,000/mo — or the $197/mo software, learning hub and support portal."
+        title="My Growth Monster — In-House Growth Machine Architecture"
+        description="We architect, build and staff your self-improving growth machine. A 6-month in-house program from $2,000/mo — or the $197/mo software, learning hub and support portal."
         canonical="/my-growth-monster"
         schemaJson={[
           {
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "My Growth Monster — Self-Improving Growth System Architecture & Engineering",
+            name: "My Growth Monster — Self-Improving Growth Machine Architecture & Engineering",
             serviceType:
-              "In-house growth system architecture, engineering, hiring and training",
+              "In-house growth machine architecture, engineering, hiring and training",
             provider: {
               "@type": "Organization",
               name: "Growth Monster",
@@ -118,7 +118,7 @@ const MyGrowthMonster = () => {
             },
             areaServed: "Worldwide",
             description:
-              "We build your growth systems for you in-house, hire and train your team, and hand over your own self-improving growth machine after a 6-month program.",
+              "We build your growth machine for you in-house, hire and train your team, and hand it over — self-improving and fully owned — after a 6-month program.",
             offers: [
               {
                 "@type": "Offer",
@@ -126,7 +126,7 @@ const MyGrowthMonster = () => {
                 priceCurrency: "USD",
                 price: "2000",
                 description:
-                  "6-month in-house growth system build, hiring and training, with ongoing 1-1s with your team. Starts at $2,000/mo.",
+                  "6-month in-house growth machine build, hiring and training, with ongoing 1-1s with your team. Starts at $2,000/mo.",
               },
               {
                 "@type": "Offer",
@@ -157,7 +157,7 @@ const MyGrowthMonster = () => {
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.08] mb-6 tracking-tight text-foreground font-display">
                 We architect and engineer your{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-                  self-improving growth system
+                  self-improving growth machine
                 </span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
@@ -279,7 +279,7 @@ const MyGrowthMonster = () => {
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-foreground font-display">
               Six layers of your{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-                growth system
+                growth machine
               </span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">

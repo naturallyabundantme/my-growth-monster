@@ -106,8 +106,8 @@ export const BuildPlanForm = () => {
         </h3>
         <p className="text-muted-foreground leading-relaxed">
           Thanks {name.trim().split(" ")[0] || "there"} — we'll be in touch
-          shortly to map your growth system and confirm the right track for your
-          business.
+          shortly to map your growth machine and confirm the right track for
+          your business.
         </p>
       </div>
     );

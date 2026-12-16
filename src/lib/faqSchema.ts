@@ -111,7 +111,7 @@ export const GROWTH_AUDIT_FAQS: FaqItem[] = [
 export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   {
     q: "What exactly is My Growth Monster?",
-    a: "It's our done-for-you growth system architecture and engineering service. We design the growth system your business needs, build it inside your accounts, hire and train your in-house team to run it, and hand over your own growth machine at the end of a 6-month program.",
+    a: "It's our done-for-you growth machine architecture and engineering service. We design the machine your business needs, build it inside your accounts, hire and train your in-house team to run it, and hand over the keys at the end of a 6-month program.",
   },
   {
     q: "What happens during the 6-month program?",

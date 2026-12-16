@@ -57,7 +57,7 @@ export const ArchitectureStack = () => {
         <div className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-primary shadow-[0_0_10px_hsl(var(--primary))]" />
           <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            growth-system.spec
+            growth-machine.spec
           </span>
         </div>
         <span className="font-mono text-[11px] uppercase tracking-widest text-primary">

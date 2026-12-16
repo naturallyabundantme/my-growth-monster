@@ -5,7 +5,7 @@ const BOOKING_LINK =
   "https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu";
 
 const BUILD_INCLUDES = [
-  "Growth system architecture & engineering — built in your accounts",
+  "Growth machine architecture & engineering — built in your accounts",
   "Full build: data, acquisition, conversion, CRM, automation & AI agents",
   "We hire and train your in-house team",
   "6-month program with weekly build sprints",
