@@ -388,8 +388,9 @@ const MyGrowthMonster = () => {
             </span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-9">
-            Tell us where you want to start and we'll map the system we'd build
-            for your business — and the team we'd train to run it.
+            Run the audit above, then send it over. We'll map the plan around
+            the bottleneck it found — and the team we'd train to run the
+            machine.
           </p>
           <BuildPlanForm />
           <p className="mt-8 text-sm text-muted-foreground">

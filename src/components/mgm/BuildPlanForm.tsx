@@ -9,7 +9,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { CheckCircle2, ArrowRight } from "lucide-react";
+import {
+  CheckCircle2,
+  ArrowRight,
+  Activity,
+  AlertTriangle,
+} from "lucide-react";
 import {
   postTrackingEvent,
   getTrackingSessionId,
@@ -18,6 +23,7 @@ import {
   HONEYPOT_FIELD,
   isHoneypotFilled,
 } from "@/lib/tracking";
+import { useAuditResult } from "@/lib/growthAudit";
 
 const TRACK_OPTIONS = [
   "Growth Machine Continuity (done for you)",
@@ -29,6 +35,7 @@ const TRACK_OPTIONS = [
 const TRACK_FIELD_ID = "6Sm3otYsFXQV0tYUiQRJ";
 
 export const BuildPlanForm = () => {
+  const audit = useAuditResult();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -52,6 +59,35 @@ export const BuildPlanForm = () => {
       firstSpace === -1 ? trimmedName : trimmedName.slice(0, firstSpace);
     const lastName = firstSpace === -1 ? "" : trimmedName.slice(firstSpace + 1);
 
+    // Audit findings travel with the request so the plan is built around the
+    // bottleneck the visitor actually has, not a generic pitch.
+    const auditFields = audit
+      ? {
+          audit_health_score: `${audit.overall}/100`,
+          audit_health: audit.health.label,
+          audit_bottleneck: `${audit.bottleneckLabel} — ${audit.bottleneckTitle}`,
+          audit_secondary:
+            audit.secondaryLabels.length > 0
+              ? audit.secondaryLabels.join(", ")
+              : "None",
+          audit_fix_first: audit.fixes[0],
+          audit_answers: Object.entries(audit.answerLabels)
+            .map(([layerLabel, answer]) => `${layerLabel}: ${answer}`)
+            .join(" | "),
+        }
+      : {};
+
+    const auditLabels = audit
+      ? {
+          audit_health_score: "Audit Health Score",
+          audit_health: "Audit Health",
+          audit_bottleneck: "Audit Bottleneck",
+          audit_secondary: "Audit Secondary Constraints",
+          audit_fix_first: "Audit Fix First",
+          audit_answers: "Audit Answers",
+        }
+      : {};
+
     const trackingPayload = {
       type: "external_form_submission",
       timestamp: Date.now(),
@@ -61,12 +97,14 @@ export const BuildPlanForm = () => {
         last_name: lastName,
         email: email.trim(),
         phone: phone.trim(),
+        ...auditFields,
       },
       formLabels: {
         first_name: "First Name",
         last_name: "Last Name",
         email: "Email Address",
         phone: "Phone / Mobile Number",
+        ...auditLabels,
       },
       url: window.location.href,
       title: document.title,
@@ -81,7 +119,9 @@ export const BuildPlanForm = () => {
           : "desktop",
         source: "ai_studio",
         projectId: TRACKING_IDS.projectId,
-        formName: "My Growth Monster — Build Plan Request",
+        formName: audit
+          ? `My Growth Monster — Growth Plan Request (${audit.bottleneckLabel} bottleneck)`
+          : "My Growth Monster — Growth Plan Request",
       },
     };
 
@@ -106,9 +146,16 @@ export const BuildPlanForm = () => {
         </h3>
         <p className="text-muted-foreground leading-relaxed">
           Thanks {name.trim().split(" ")[0] || "there"} — we'll be in touch
-          shortly to map your growth machine and confirm the right track for
-          your business.
+          shortly with the plan to fix{" "}
+          {audit ? audit.bottleneckLabel.toLowerCase() : "your bottleneck"}{" "}
+          first, and the team we'd train to run it.
         </p>
+        {audit && (
+          <p className="mt-3 text-xs text-muted-foreground">
+            Attached to your request: audit score {audit.overall}/100 ·{" "}
+            {audit.bottleneckTitle}.
+          </p>
+        )}
       </div>
     );
   }
@@ -120,13 +167,57 @@ export const BuildPlanForm = () => {
     >
       <div className="mb-6 text-center">
         <h3 className="text-2xl font-bold text-foreground mb-2">
-          Get your build plan
+          Get your growth plan
         </h3>
         <p className="text-sm text-muted-foreground">
-          Tell us where you want to start and we'll map the system we'd build
-          for your business.
+          {audit
+            ? `Your audit flagged ${audit.bottleneckLabel} as the bottleneck. We'll map the plan to fix that first.`
+            : "Tell us where you want to start and we'll map the system we'd build for your business."}
         </p>
       </div>
+
+      {audit ? (
+        <div className="mb-6 rounded-2xl border border-primary/30 bg-primary/5 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-primary">
+              <Activity className="h-3.5 w-3.5" /> Audit attached
+            </span>
+            <span className="font-mono text-xs text-muted-foreground">
+              {audit.overall}/100 · {audit.health.label}
+            </span>
+          </div>
+          <p className="mt-2.5 flex items-start gap-2 text-sm font-semibold text-foreground">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+            <span>
+              {audit.bottleneckLabel}
+              <span className="block text-xs font-normal text-muted-foreground">
+                {audit.bottleneckTitle}
+              </span>
+            </span>
+          </p>
+          <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
+            <span className="font-semibold text-foreground">Fix first:</span>{" "}
+            {audit.fixes[0]}
+          </p>
+          <a
+            href="#growth-audit"
+            className="mt-3 inline-block text-xs font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            Retake the audit
+          </a>
+        </div>
+      ) : (
+        <p className="mb-6 rounded-2xl border border-border/60 bg-secondary/5 p-4 text-center text-xs leading-relaxed text-muted-foreground">
+          Not taken the audit yet?{" "}
+          <a
+            href="#growth-audit"
+            className="font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            Run the 2-minute growth audit
+          </a>{" "}
+          and we'll attach your bottleneck to this request.
+        </p>
+      )}
 
       {/* Honeypot — hidden from humans, bots fill it */}
       <div
@@ -213,7 +304,7 @@ export const BuildPlanForm = () => {
           size="lg"
           className="w-full rounded-full py-6 text-base font-semibold shadow-[0_0_30px_-5px_hsl(var(--primary))] hover:shadow-[0_0_40px_-5px_hsl(var(--primary))] transition-all"
         >
-          Request my build plan
+          Request my growth plan
           <ArrowRight className="ml-2 h-4 w-4" />
         </Button>
 
