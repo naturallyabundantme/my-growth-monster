@@ -185,7 +185,7 @@ export const RoadmapCardsSection: React.FC<CardsSectionProps> = ({
               asChild
               className="w-full rounded-2xl font-bold py-6 border border-border hover:bg-secondary"
             >
-              <a href="/accelerator-optin">
+              <a href="/">
                 Join VIP Growth Monster
                 <ArrowRight className="w-4 h-4 ml-2" />
               </a>

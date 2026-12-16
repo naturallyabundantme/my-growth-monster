@@ -3,13 +3,7 @@
 // answer sheet (PDF + email) instead of a generic download.
 // Answer values are pushed to the CRM through registered custom fields.
 
-export type MagnetId =
-  | "accelerator"
-  | "roadmap"
-  | "challenge"
-  | "ad-audit"
-  | "funnel-audit"
-  | "intro-pricing";
+export type MagnetId = "roadmap" | "challenge" | "ad-audit" | "funnel-audit";
 
 export interface MagnetQuestion {
   /** Local answer key, e.g. "bottleneck". */
@@ -82,48 +76,6 @@ export const TEAM_OPTIONS = [
 ];
 
 export const LEAD_MAGNETS: Record<MagnetId, MagnetConfig> = {
-  accelerator: {
-    id: "accelerator",
-    title: "My Growth Monster One-Pager",
-    subtitle:
-      "How we architect, build and staff your self-improving in-house growth machine in 6 months — then keep improving it with your team.",
-    questions: [
-      {
-        id: "bottleneck",
-        label: "What is capping your client acquisition right now?",
-        options: [
-          "Not enough qualified leads",
-          "Leads don't convert to calls",
-          "Referral-dependent, unpredictable",
-          "No time to run marketing",
-        ],
-        ...BOTTLENECK_FIELD,
-      },
-      {
-        id: "goal",
-        label: "How many new clients do you need each month?",
-        options: [
-          "3-5 new clients / mo",
-          "5-10 new clients / mo",
-          "10-20 new clients / mo",
-          "20+ new clients / mo",
-        ],
-        ...GOAL_FIELD,
-      },
-      {
-        id: "revenue",
-        label: "Where is the business at right now?",
-        options: REVENUE_OPTIONS,
-        ...REVENUE_FIELD,
-      },
-    ],
-    nextSteps: [
-      "Pick one acquisition channel and run it for 90 days — no channel hopping.",
-      "Put a single booked-call offer in front of every lead, with a follow-up sequence.",
-      "Track cost per booked call weekly so you know what to scale and what to kill.",
-    ],
-  },
-
   roadmap: {
     id: "roadmap",
     title: "Your 90-Day Growth Roadmap",
@@ -284,43 +236,6 @@ export const LEAD_MAGNETS: Record<MagnetId, MagnetConfig> = {
       "Measure every stage as a percentage of the stage before it — not as a raw number.",
       "Fix the single worst-performing stage before adding more traffic.",
       "Add a reminder sequence 24 hours and 2 hours before every booked call.",
-    ],
-  },
-
-  "intro-pricing": {
-    id: "intro-pricing",
-    title: "Growth Monster Software — Your Answers",
-    subtitle:
-      "Your starting point on the software track, plus the first three things to set up inside the platform.",
-    questions: [
-      {
-        id: "goal",
-        label: "What are you trying to achieve first?",
-        options: [
-          "Get my first clients",
-          "Replace my day-job income",
-          "Scale past $10k / mo",
-          "Systemise my agency",
-        ],
-        ...GOAL_FIELD,
-      },
-      {
-        id: "team",
-        label: "Who is on the team?",
-        options: TEAM_OPTIONS,
-        ...TEAM_FIELD,
-      },
-      {
-        id: "timeline",
-        label: "How fast do you want to move?",
-        options: ["This month", "Next 90 days", "Just exploring"],
-        ...TIMELINE_FIELD,
-      },
-    ],
-    nextSteps: [
-      "Load your offer and one lead magnet into the platform before you drive any traffic.",
-      "Connect your calendar and turn on the reminder sequence on day one.",
-      "Book your monthly accountability call and bring your numbers, not opinions.",
     ],
   },
 };

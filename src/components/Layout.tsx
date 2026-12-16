@@ -36,10 +36,8 @@ const FREE_RESOURCES = [
     items: [
       { label: "90-Day Growth Roadmap", href: "/roadmap-optin" },
       { label: "5-Day Client Growth Challenge", href: "/challenge-optin" },
-      { label: "My Growth Monster One-Pager", href: "/accelerator-optin" },
       { label: "Ad Performance Audit App", href: "/ad-audit-optin" },
       { label: "Funnel Performance Audit", href: "/funnel-audit-optin" },
-      { label: "Intro Pricing Unlock", href: "/intro-pricing-optin" },
     ],
   },
   {

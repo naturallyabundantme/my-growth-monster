@@ -5,7 +5,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import Index from "./pages/Index";
-import AcceleratorOptin from "./pages/AcceleratorOptin";
 import RoadmapOptin from "./pages/RoadmapOptin";
 import Roadmap from "./pages/Roadmap";
 import ChallengeOptin from "./pages/ChallengeOptin";
@@ -17,7 +16,6 @@ import FunnelAudit from "./pages/FunnelAudit";
 import GrowthAudit from "./pages/GrowthAudit";
 import CustomWebsite from "./pages/CustomWebsite";
 import Saas from "./pages/Saas";
-import IntroPricingOptin from "./pages/IntroPricingOptin";
 import IntroPricing from "./pages/IntroPricing";
 import Diagnostic from "./pages/Diagnostic";
 import GrowthPlan from "./pages/GrowthPlan";
@@ -54,7 +52,6 @@ const App = () => (
           />
           {/* The Accelerator is now My Growth Monster — old links land on the home page. */}
           <Route path="/accelerator" element={<Navigate to="/" replace />} />
-          <Route path="/accelerator-optin" element={<AcceleratorOptin />} />
           <Route path="/roadmap-optin" element={<RoadmapOptin />} />
           <Route path="/roadmap" element={<Roadmap />} />
           <Route path="/challenge-optin" element={<ChallengeOptin />} />
@@ -66,7 +63,6 @@ const App = () => (
           <Route path="/growth-audit" element={<GrowthAudit />} />
           <Route path="/custom-website" element={<CustomWebsite />} />
           <Route path="/saas" element={<Saas />} />
-          <Route path="/intro-pricing-optin" element={<IntroPricingOptin />} />
           <Route path="/intro-pricing" element={<IntroPricing />} />
           <Route path="/diagnostic" element={<Diagnostic />} />
           <Route path="/process" element={<ProcessPage />} />

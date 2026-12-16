@@ -301,7 +301,7 @@ const OFFERS: Record<string, Offer> = {
     description:
       "Get started with Growth Monster at intro pricing — the Tester plan is just $7/mo and the Starter plan is $27/mo.",
     cta: "View Intro Pricing",
-    href: "/intro-pricing-optin",
+    href: "/intro-pricing",
   },
   "lead-gen": {
     name: "Lead Generation",
