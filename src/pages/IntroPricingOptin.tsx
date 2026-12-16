@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   postTrackingEvent,
   getTrackingSessionId,
@@ -29,8 +29,6 @@ const IntroPricingOptin = () => {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [honeypot, setHoneypot] = useState("");
-
-  const navigate = useNavigate();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -109,13 +107,13 @@ const IntroPricingOptin = () => {
         <div className="container mx-auto px-4 flex justify-between items-center">
           <Button
             variant="ghost"
-            onClick={() =>
-              window.history.length > 1 ? navigate(-1) : navigate("/")
-            }
+            asChild
             className="text-muted-foreground hover:text-foreground gap-1.5 -ml-2"
           >
-            <ArrowLeft className="w-4 h-4" />
-            Back
+            <Link to="/">
+              <ArrowLeft className="w-4 h-4" />
+              Back to Home
+            </Link>
           </Button>
           <a
             href="/"

@@ -28,11 +28,7 @@ export const FunnelAuditOptin: React.FC = () => {
   const [botTrap, setBotTrap] = useState("");
 
   const handleBack = () => {
-    if (window.history.length > 1) {
-      navigate(-1);
-    } else {
-      navigate("/");
-    }
+    navigate("/");
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -116,7 +112,7 @@ export const FunnelAuditOptin: React.FC = () => {
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Back</span>
+            <span>Back to Home</span>
           </button>
 
           <Link to="/" className="flex items-center gap-2">
