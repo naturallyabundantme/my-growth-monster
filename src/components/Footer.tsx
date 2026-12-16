@@ -17,8 +17,7 @@ const CHALLENGE_URL = buildUtmUrl("https://go.mygrowth.monster/challenge", {
   campaign: "resources-challenge",
   content: "footer-challenge",
 });
-const BOOKING_LINK =
-  "https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu";
+const BOOKING_LINK = "/my-growth-monster#book-session";
 const PLANETWILD_URL = buildUtmUrl("https://planetwild.com", {
   campaign: "footer-charity",
   content: "planetwild-logo",

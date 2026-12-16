@@ -197,8 +197,8 @@ export const ClientProof = () => (
           </span>
         </h2>
         <p className="text-lg text-muted-foreground">
-          Businesses we've built growth machines for — and the teams that now run
-          them.
+          Businesses we've built growth machines for — and the teams that now
+          run them.
         </p>
       </div>
 
@@ -209,7 +209,10 @@ export const ClientProof = () => (
             className="overflow-hidden break-inside-avoid border-border/50 bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl"
           >
             {t.video && (
-              <div className="relative w-full bg-black" style={{ aspectRatio: "16/9" }}>
+              <div
+                className="relative w-full bg-black"
+                style={{ aspectRatio: "16/9" }}
+              >
                 <video
                   controls
                   preload="none"

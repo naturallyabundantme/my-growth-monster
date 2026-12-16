@@ -12,6 +12,7 @@ import { TeamBuild } from "@/components/mgm/TeamBuild";
 import { PricingTracks } from "@/components/mgm/PricingTracks";
 import { BuildPlanForm } from "@/components/mgm/BuildPlanForm";
 import { GrowthBottleneckAuditSection } from "@/components/mgm/GrowthBottleneckAudit";
+import { BookingSectionWrapper } from "@/components/mgm/BookingSection";
 import { ClientProof } from "@/components/mgm/ClientProof";
 import { MY_GROWTH_MONSTER_FAQS, buildFaqSchema } from "@/lib/faqSchema";
 import {
@@ -30,8 +31,7 @@ import {
   Minus,
 } from "lucide-react";
 
-const BOOKING_LINK =
-  "https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu";
+const BOOKING_LINK = "#book-session";
 
 const MODULES = [
   {
@@ -330,6 +330,7 @@ const MyGrowthMonster = () => {
       </section>
 
       <GrowthBottleneckAuditSection />
+      <BookingSectionWrapper />
 
       <BuildTimeline />
       <TeamBuild />

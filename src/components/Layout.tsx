@@ -33,8 +33,7 @@ export const LEADERSHIP_URL = buildUtmUrl("https://naturallyabundant.me", {
   medium: "referral",
 });
 
-const BOOKING_LINK =
-  "https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu";
+const BOOKING_LINK = "/my-growth-monster#book-session";
 
 const PAGE = "/my-growth-monster";
 
@@ -51,7 +50,11 @@ const SOLUTIONS = [
   { label: "Lead Generation", href: LEAD_GEN_OFFER_URL, external: true },
   { label: "Growth System", href: AUTOMATION_OFFER_URL, external: true },
   { label: "Managed Agents", href: MANAGED_AGENTS_URL, external: true },
-  { label: "Real Estate Pay Per Deal", href: REAL_ESTATE_LEADS_URL, external: true },
+  {
+    label: "Real Estate Pay Per Deal",
+    href: REAL_ESTATE_LEADS_URL,
+    external: true,
+  },
   { label: "Growth Membership", href: MEMBERSHIP_URL, external: true },
   { label: "Personal Growth Portal", href: PORTAL_URL, external: true },
 ];
@@ -106,7 +109,10 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <Button className="rounded-full shadow-lg shadow-primary/20" asChild>
+            <Button
+              className="rounded-full shadow-lg shadow-primary/20"
+              asChild
+            >
               <a href={BOOKING_LINK}>Book a Session</a>
             </Button>
           </nav>

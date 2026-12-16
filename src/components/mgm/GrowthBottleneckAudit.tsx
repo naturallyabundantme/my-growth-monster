@@ -16,8 +16,7 @@ import {
   Stethoscope,
 } from "lucide-react";
 
-const BOOKING_LINK =
-  "https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu";
+const BOOKING_LINK = "#book-session";
 
 interface AuditLayer {
   id: string;
@@ -36,7 +35,10 @@ const LAYERS: AuditLayer[] = [
     question:
       "When a new lead comes in, can you trace it back to the exact ad, page or post that created it?",
     options: [
-      { label: "Yes — every lead is attributed to the dollar that bought it", score: 3 },
+      {
+        label: "Yes — every lead is attributed to the dollar that bought it",
+        score: 3,
+      },
       { label: "Mostly — we know the channel, not the exact source", score: 2 },
       { label: "Roughly — we go on gut feel", score: 1 },
       { label: "No — we have no idea what's actually working", score: 0 },
@@ -173,9 +175,7 @@ export const GrowthBottleneckAudit = () => {
   const [showResult, setShowResult] = useState(false);
 
   const layer = LAYERS[step];
-  const progress = showResult
-    ? 100
-    : Math.round((step / LAYERS.length) * 100);
+  const progress = showResult ? 100 : Math.round((step / LAYERS.length) * 100);
 
   const pick = (score: number) => {
     const next = { ...answers, [layer.id]: score };
@@ -200,9 +200,7 @@ export const GrowthBottleneckAudit = () => {
       score: answers[l.id] ?? 0,
     }));
     const overall = Math.round(
-      (scored.reduce((sum, s) => sum + s.score, 0) /
-        (LAYERS.length * 3)) *
-        100,
+      (scored.reduce((sum, s) => sum + s.score, 0) / (LAYERS.length * 3)) * 100,
     );
     const ranked = [...scored].sort((a, b) => a.score - b.score);
     const bottleneck = ranked[0].layer;
@@ -219,7 +217,9 @@ export const GrowthBottleneckAudit = () => {
               </span>
               <h3 className="text-2xl md:text-3xl font-bold text-foreground font-display">
                 Your growth machine is{" "}
-                <span className={health.tone}>{health.label.toLowerCase()}</span>
+                <span className={health.tone}>
+                  {health.label.toLowerCase()}
+                </span>
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">
                 Overall health across the six layers of your machine.
