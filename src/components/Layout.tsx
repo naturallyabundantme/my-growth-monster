@@ -113,7 +113,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               className="rounded-full shadow-lg shadow-primary/20"
               asChild
             >
-              <a href={BOOKING_LINK}>Book a Session</a>
+              <a href={BOOKING_LINK}>Book Audit</a>
             </Button>
           </nav>
 
@@ -162,7 +162,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
 
                 <SheetClose asChild>
                   <Button className="mt-4 w-full rounded-full" asChild>
-                    <a href={BOOKING_LINK}>Book a Session</a>
+                    <a href={BOOKING_LINK}>Book Audit</a>
                   </Button>
                 </SheetClose>
               </nav>
