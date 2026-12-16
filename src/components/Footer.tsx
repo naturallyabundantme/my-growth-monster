@@ -21,12 +21,12 @@ const LINKEDIN_URL = buildUtmUrl(
 );
 
 const RESOURCES = [
+  { label: "Growth Audit", href: "/#growth-audit" },
+  { label: "Growth Plan", href: "/growth-plan" },
   { label: "90-Day Growth Roadmap", href: "/roadmap-optin" },
   { label: "5-Day Client Growth Challenge", href: "/challenge-optin" },
   { label: "Ad Creative Performance", href: "/ad-audit-optin" },
   { label: "Funnel Audit", href: "/funnel-audit-optin" },
-  { label: "Growth Audit", href: "/#growth-audit" },
-  { label: "Growth Plan", href: "/growth-plan" },
 ];
 
 const QUICK_LINKS = [
