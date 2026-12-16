@@ -2,10 +2,6 @@ import { Link } from "react-router-dom";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { buildUtmUrl } from "@/lib/utm";
 
-const CHALLENGE_URL = buildUtmUrl("https://go.mygrowth.monster/challenge", {
-  campaign: "resources-challenge",
-  content: "footer-challenge",
-});
 const BOOKING_LINK = "/#book-session";
 const PLANETWILD_URL = buildUtmUrl("https://planetwild.com", {
   campaign: "footer-charity",
@@ -147,16 +143,6 @@ export const Footer = () => (
                     </a>
                   </li>
                 ))}
-                <li>
-                  <a
-                    href={CHALLENGE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-primary transition-colors"
-                  >
-                    5 Day Challenge
-                  </a>
-                </li>
               </ul>
             </div>
           </div>
