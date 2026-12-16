@@ -13,6 +13,7 @@ import { PricingTracks } from "@/components/mgm/PricingTracks";
 import { BuildPlanForm } from "@/components/mgm/BuildPlanForm";
 import { ProcessInfographsSection } from "@/components/mgm/ProcessInfographs";
 import { GrowthBottleneckAuditSection } from "@/components/mgm/GrowthBottleneckAudit";
+import { AgentHandoffSection } from "@/components/mgm/AgentHandoff";
 import { BookingSectionWrapper } from "@/components/mgm/BookingSection";
 import { ClientProof } from "@/components/mgm/ClientProof";
 import { MY_GROWTH_MONSTER_FAQS, buildFaqSchema } from "@/lib/faqSchema";
@@ -328,6 +329,7 @@ const MyGrowthMonster = () => {
 
       <ProcessInfographsSection />
       <GrowthBottleneckAuditSection />
+      <AgentHandoffSection />
       <BookingSectionWrapper />
 
       <BuildTimeline />

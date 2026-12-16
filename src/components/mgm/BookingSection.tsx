@@ -10,7 +10,13 @@ import {
   ShieldCheck,
   Video,
 } from "lucide-react";
-import { getTrackingSessionId } from "@/lib/tracking";
+import {
+  getTrackingSessionId,
+  postTrackingEvent,
+  TRACKING_IDS,
+} from "@/lib/tracking";
+import { useAuditResult } from "@/lib/growthAudit";
+import { buildResearchBrief } from "@/lib/researchBrief";
 
 const BOOKING_API_URL = "https://backend.leadconnectorhq.com";
 const VIBE_API_URL = "https://backend.leadconnectorhq.com/vibe-ai";
@@ -83,6 +89,7 @@ const timeLabel = (slot: string) =>
   });
 
 export const BookingSection = () => {
+  const audit = useAuditResult();
   const [days, setDays] = useState<string[]>([]);
   const [slotsByDay, setSlotsByDay] = useState<SlotMap>({});
   const [activeDay, setActiveDay] = useState<string | null>(null);
@@ -135,16 +142,92 @@ export const BookingSection = () => {
     setError(null);
     const trimmed = name.trim();
     const firstSpace = trimmed.indexOf(" ");
+    const firstName =
+      firstSpace === -1 ? trimmed : trimmed.slice(0, firstSpace);
+    const lastName = firstSpace === -1 ? "" : trimmed.slice(firstSpace + 1);
+
+    // The audit and its research brief ride along with the booking so the team
+    // arrives at the session with the findings already researched and checked.
+    const brief = audit ? buildResearchBrief(audit) : null;
+    const notes = brief
+      ? brief.bookingNotes
+      : "Free Growth Audit session — booked from My Growth Monster page. No audit attached: run intake research before the call.";
+
     try {
       await submitCalendarBooking({
-        firstName: firstSpace === -1 ? trimmed : trimmed.slice(0, firstSpace),
-        lastName: firstSpace === -1 ? "" : trimmed.slice(firstSpace + 1),
+        firstName,
+        lastName,
         email: email.trim(),
         phone: phone.trim(),
         selectedSlot: slot,
-        notes:
-          "Free Growth Audit session — booked from My Growth Monster page.",
+        notes,
       });
+
+      postTrackingEvent({
+        type: "external_form_submission",
+        timestamp: Date.now(),
+        formId: "my-growth-monster-audit-booking",
+        formData: {
+          first_name: firstName,
+          last_name: lastName,
+          email: email.trim(),
+          phone: phone.trim(),
+          booked_slot: slot,
+          ...(audit
+            ? {
+                audit_health_score: `${audit.overall}/100`,
+                audit_health: audit.health.label,
+                audit_bottleneck: `${audit.bottleneckLabel} — ${audit.bottleneckTitle}`,
+                audit_secondary: audit.secondaryLabels.length
+                  ? audit.secondaryLabels.join(", ")
+                  : "None",
+                audit_fix_first: audit.fixes[0],
+                audit_answers: Object.entries(audit.answerLabels)
+                  .map(([layerLabel, answer]) => `${layerLabel}: ${answer}`)
+                  .join(" | "),
+                research_status:
+                  "Queued — agent research, then QC/QA before the session",
+                research_brief: brief?.crmSummary ?? "",
+              }
+            : {
+                research_status:
+                  "No audit attached — intake research required before the session",
+              }),
+        },
+        formLabels: {
+          first_name: "First Name",
+          last_name: "Last Name",
+          email: "Email Address",
+          phone: "Phone / Mobile Number",
+          booked_slot: "Booked Slot",
+          audit_health_score: "Audit Health Score",
+          audit_health: "Audit Health",
+          audit_bottleneck: "Audit Bottleneck",
+          audit_secondary: "Audit Secondary Constraints",
+          audit_fix_first: "Audit Fix First",
+          audit_answers: "Audit Answers",
+          research_status: "Research Status",
+          research_brief: "Pre-Session Research Brief",
+        },
+        url: window.location.href,
+        title: document.title,
+        path: window.location.pathname,
+        trackingId: TRACKING_IDS.trackingId,
+        locationId: TRACKING_IDS.locationId,
+        projectId: TRACKING_IDS.projectId,
+        sessionId: getTrackingSessionId(),
+        properties: {
+          deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent)
+            ? "mobile"
+            : "desktop",
+          source: "ai_studio",
+          projectId: TRACKING_IDS.projectId,
+          formName: audit
+            ? `Growth Audit Session Booked (${audit.bottleneckLabel} bottleneck)`
+            : "Growth Audit Session Booked",
+        },
+      });
+
       setBooked(slot);
     } catch {
       setError("That time didn't go through. Please try another slot.");
@@ -162,7 +245,10 @@ export const BookingSection = () => {
         </h3>
         <p className="text-muted-foreground leading-relaxed">
           {dayLabel(booked.slice(0, 10))} at {timeLabel(booked)} (
-          {getBrowserTimezone()}). We'll email your intake form before we meet.
+          {getBrowserTimezone()}).{" "}
+          {audit
+            ? `Your audit and the ${audit.bottleneckLabel.toLowerCase()} research brief are attached — the agents research, we QC/QA the findings, and you walk in to the session with the plan ready.`
+            : "We'll email your intake form before we meet."}
         </p>
       </div>
     );
@@ -182,6 +268,12 @@ export const BookingSection = () => {
             One hour, live with our team. We walk the bottleneck with you and
             map the machine we'd build to remove it.
           </p>
+          {audit && (
+            <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              Audit attached — {audit.bottleneckLabel} ({audit.overall}/100)
+            </p>
+          )}
         </div>
       </div>
 

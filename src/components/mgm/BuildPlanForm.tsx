@@ -14,6 +14,8 @@ import {
   ArrowRight,
   Activity,
   AlertTriangle,
+  Bot,
+  ClipboardCheck,
 } from "lucide-react";
 import {
   postTrackingEvent,
@@ -24,6 +26,7 @@ import {
   isHoneypotFilled,
 } from "@/lib/tracking";
 import { useAuditResult } from "@/lib/growthAudit";
+import { buildResearchBrief } from "@/lib/researchBrief";
 
 const TRACK_OPTIONS = [
   "Growth Machine Continuity (done for you)",
@@ -39,6 +42,8 @@ export const BuildPlanForm = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [company, setCompany] = useState("");
+  const [website, setWebsite] = useState("");
   const [track, setTrack] = useState(TRACK_OPTIONS[0]);
   const [honeypot, setHoneypot] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -59,8 +64,12 @@ export const BuildPlanForm = () => {
       firstSpace === -1 ? trimmedName : trimmedName.slice(0, firstSpace);
     const lastName = firstSpace === -1 ? "" : trimmedName.slice(firstSpace + 1);
 
-    // Audit findings travel with the request so the plan is built around the
-    // bottleneck the visitor actually has, not a generic pitch.
+    // The audit findings and the generated research brief travel with the
+    // request so the agents start from the real bottleneck, not a blank page.
+    const brief = audit
+      ? buildResearchBrief(audit, { company, website, track })
+      : null;
+
     const auditFields = audit
       ? {
           audit_health_score: `${audit.overall}/100`,
@@ -74,6 +83,10 @@ export const BuildPlanForm = () => {
           audit_answers: Object.entries(audit.answerLabels)
             .map(([layerLabel, answer]) => `${layerLabel}: ${answer}`)
             .join(" | "),
+          research_status: brief
+            ? "Queued — agent research, then QC/QA before the session"
+            : "No audit attached — intake research required",
+          research_brief: brief?.crmSummary ?? "",
         }
       : {};
 
@@ -85,6 +98,8 @@ export const BuildPlanForm = () => {
           audit_secondary: "Audit Secondary Constraints",
           audit_fix_first: "Audit Fix First",
           audit_answers: "Audit Answers",
+          research_status: "Research Status",
+          research_brief: "Pre-Session Research Brief",
         }
       : {};
 
@@ -97,6 +112,8 @@ export const BuildPlanForm = () => {
         last_name: lastName,
         email: email.trim(),
         phone: phone.trim(),
+        company_name: company.trim(),
+        company_website: website.trim(),
         ...auditFields,
       },
       formLabels: {
@@ -104,6 +121,8 @@ export const BuildPlanForm = () => {
         last_name: "Last Name",
         email: "Email Address",
         phone: "Phone / Mobile Number",
+        company_name: "Company Name",
+        company_website: "Company Website",
         ...auditLabels,
       },
       url: window.location.href,
@@ -145,15 +164,16 @@ export const BuildPlanForm = () => {
           Request received
         </h3>
         <p className="text-muted-foreground leading-relaxed">
-          Thanks {name.trim().split(" ")[0] || "there"} — we'll be in touch
-          shortly with the plan to fix{" "}
+          Thanks {name.trim().split(" ")[0] || "there"} — your brief is queued.
+          The agents are researching{" "}
           {audit ? audit.bottleneckLabel.toLowerCase() : "your bottleneck"}{" "}
-          first, and the team we'd train to run it.
+          first, a strategist QC/QA's the findings, then we'll be in touch to
+          walk it through with you.
         </p>
         {audit && (
           <p className="mt-3 text-xs text-muted-foreground">
             Attached to your request: audit score {audit.overall}/100 ·{" "}
-            {audit.bottleneckTitle}.
+            {audit.bottleneckTitle} · research brief + QC checklist.
           </p>
         )}
       </div>
@@ -199,6 +219,15 @@ export const BuildPlanForm = () => {
             <span className="font-semibold text-foreground">Fix first:</span>{" "}
             {audit.fixes[0]}
           </p>
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5">
+              <Bot className="h-3.5 w-3.5 text-primary" /> Agent research queued
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <ClipboardCheck className="h-3.5 w-3.5 text-primary" /> QC/QA
+              before your session
+            </span>
+          </div>
           <a
             href="#growth-audit"
             className="mt-3 inline-block text-xs font-semibold text-primary underline-offset-4 hover:underline"
@@ -215,7 +244,8 @@ export const BuildPlanForm = () => {
           >
             Run the 2-minute growth audit
           </a>{" "}
-          and we'll attach your bottleneck to this request.
+          and we'll attach your bottleneck — plus the research brief the agents
+          run before your session.
         </p>
       )}
 
@@ -280,6 +310,39 @@ export const BuildPlanForm = () => {
             />
           </div>
         </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="mgm-company" className="text-sm font-semibold">
+              Company
+            </Label>
+            <Input
+              id="mgm-company"
+              type="text"
+              placeholder="e.g. Northline Roofing"
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+              className="rounded-lg bg-background border-border focus:border-primary"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="mgm-website" className="text-sm font-semibold">
+              Website
+            </Label>
+            <Input
+              id="mgm-website"
+              type="text"
+              placeholder="yourcompany.com"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              className="rounded-lg bg-background border-border focus:border-primary"
+            />
+          </div>
+        </div>
+        <p className="-mt-1 text-xs text-muted-foreground">
+          Company and website let the agents research your actual market — skip
+          them if you'd rather not share yet.
+        </p>
 
         <div className="space-y-1.5">
           <Label htmlFor="mgm-track" className="text-sm font-semibold">
