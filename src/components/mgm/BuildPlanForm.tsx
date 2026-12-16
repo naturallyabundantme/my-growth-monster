@@ -20,8 +20,8 @@ import {
 } from "@/lib/tracking";
 
 const TRACK_OPTIONS = [
-  "6-Month Growth Machine Build ($2,000/mo)",
-  "Continuity Plan ($197/mo after month 6)",
+  "Growth Machine Continuity (done for you)",
+  "Growth OS Continuity (software & support)",
   "Not sure yet",
 ];
 

@@ -39,7 +39,7 @@ const PAGE = "/my-growth-monster";
 
 const NAV_LINKS = [
   { label: "Growth Audit", href: `${PAGE}#growth-audit` },
-  { label: "The Program", href: `${PAGE}#pricing` },
+  { label: "The Program", href: `${PAGE}#continuity` },
   { label: "Results", href: `${PAGE}#testimonials` },
   { label: "FAQ", href: `${PAGE}#faq` },
 ];

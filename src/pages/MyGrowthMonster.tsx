@@ -104,7 +104,7 @@ const MyGrowthMonster = () => {
     <div className="w-full bg-background selection:bg-primary/20">
       <SEOHead
         title="My Growth Monster — In-House Growth Machine Architecture"
-        description="Run the free online growth audit to find your bottleneck, or book a session. We architect, build and staff your in-house growth machine in 6 months from $2,000/mo."
+        description="Run the free online growth audit to find your bottleneck, or book a session. We architect, build and staff your in-house growth machine in 6 months, then keep it improving."
         canonical="/my-growth-monster"
         schemaJson={[
           {
@@ -124,19 +124,15 @@ const MyGrowthMonster = () => {
             offers: [
               {
                 "@type": "Offer",
-                name: "Growth Machine Build",
-                priceCurrency: "USD",
-                price: "2000",
+                name: "Growth Machine Continuity",
                 description:
-                  "6-month in-house growth machine build, hiring and training, with ongoing 1-1s with your team. Starts at $2,000/mo.",
+                  "Post-program continuity: ongoing architecture and engineering, hiring and training, and 1-1s with your team.",
               },
               {
                 "@type": "Offer",
                 name: "Growth OS Continuity",
-                priceCurrency: "USD",
-                price: "197",
                 description:
-                  "Ongoing continuity after the 6-month program: software, learning hub, resource library, support portal and monthly accountability calls.",
+                  "Post-program continuity: software, learning hub, resource library, support portal and monthly accountability calls.",
               },
             ],
           },
@@ -199,10 +195,10 @@ const MyGrowthMonster = () => {
                 </a>{" "}
                 or{" "}
                 <a
-                  href="#pricing"
+                  href="#continuity"
                   className="font-semibold text-primary underline-offset-4 hover:underline"
                 >
-                  see pricing &amp; continuity
+                  see your continuity options
                 </a>
                 .
               </p>
@@ -348,7 +344,8 @@ const MyGrowthMonster = () => {
               Frequently asked questions
             </h2>
             <p className="text-lg text-muted-foreground">
-              Straight answers about the program, the team and the pricing.
+              Straight answers about the program, the team and what happens
+              after month six.
             </p>
           </div>
           <Accordion type="single" collapsible className="w-full space-y-4">

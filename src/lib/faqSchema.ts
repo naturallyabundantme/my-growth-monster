@@ -127,11 +127,11 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "How much does it cost?",
-    a: "The 6-month Growth Machine Build starts at $2,000/mo. When the program ends, continuity is $197/mo — the software, learning hub, resource library, support portal and monthly accountability calls that keep the machine running.",
+    a: "We don't publish a price list because the build is scoped to your business. On your Growth Audit call we walk through what the 6-month program involves and which continuity option fits your team, then you get the numbers in writing before anything starts.",
   },
   {
     q: "What happens after the 6 months are over?",
-    a: "You move onto the $197/mo continuity plan: the Growth Monster software (CRM, automations and AI), the learning hub, the resource library, the support portal and monthly accountability calls. Your team runs the machine — we keep the stack and the accountability behind them.",
+    a: "You pick one of two continuity options. Growth Machine Continuity keeps us as your growth architect and engineering department, building and coaching with ongoing 1-1s with your team. Growth OS Continuity gives your team the software, learning hub, resource library, support portal and monthly accountability calls. Either way your team runs the machine and you own everything.",
   },
   {
     q: "Do I own the system when it's done?",

@@ -94,10 +94,10 @@ export const Footer = () => (
             </li>
             <li>
               <a
-                href="/my-growth-monster#pricing"
+                href="/my-growth-monster#continuity"
                 className="hover:text-primary transition-colors"
               >
-                The Program &amp; Pricing
+                Program &amp; Continuity Options
               </a>
             </li>
             <li>
