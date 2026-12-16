@@ -27,7 +27,7 @@ const LINKEDIN_URL = buildUtmUrl(
 const OPT_IN_RESOURCES = [
   { label: "90-Day Growth Roadmap", href: "/roadmap-optin" },
   { label: "5-Day Client Growth Challenge", href: "/challenge-optin" },
-  { label: "Ad Performance Audit App", href: "/ad-audit-optin" },
+  { label: "Ad Creative Performance", href: "/ad-audit-optin" },
   { label: "Funnel Performance Audit", href: "/funnel-audit-optin" },
 ];
 
