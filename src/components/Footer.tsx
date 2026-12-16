@@ -37,6 +37,17 @@ const OPEN_RESOURCES = [
   { label: "Sales Funnel Audit", href: "/funnel-audit" },
 ];
 
+const QUICK_LINKS = [
+  { label: "Why", href: "/#process" },
+  { label: "Audit", href: "/#growth-audit" },
+  { label: "Solution", href: "/#build" },
+  { label: "Continuity", href: "/#continuity" },
+  { label: "Results", href: "/#testimonials" },
+  { label: "Growth Plan", href: "/#build-plan" },
+  { label: "Growth Session", href: BOOKING_LINK },
+  { label: "FAQ", href: "/#faq" },
+];
+
 export const Footer = () => (
   <footer className="bg-secondary text-secondary-foreground pt-16 pb-24 md:py-16">
     <div className="container mx-auto px-4">
@@ -86,67 +97,16 @@ export const Footer = () => (
         <div>
           <h3 className="font-semibold text-lg mb-4 text-white">Quick Links</h3>
           <ul className="space-y-3 text-sm text-secondary-foreground/70">
-            <li>
-              <a
-                href="/#process"
-                className="hover:text-primary transition-colors"
-              >
-                Why Us (Our Process)
-              </a>
-            </li>
-            <li>
-              <a
-                href="/#growth-audit"
-                className="hover:text-primary transition-colors"
-              >
-                Online Growth Audit
-              </a>
-            </li>
-            <li>
-              <a
-                href="/#build"
-                className="hover:text-primary transition-colors"
-              >
-                The 6-Month Program
-              </a>
-            </li>
-            <li>
-              <a
-                href="/#continuity"
-                className="hover:text-primary transition-colors"
-              >
-                Continuity Options
-              </a>
-            </li>
-            <li>
-              <a
-                href="/#testimonials"
-                className="hover:text-primary transition-colors"
-              >
-                Client Results
-              </a>
-            </li>
-            <li>
-              <a href="/#faq" className="hover:text-primary transition-colors">
-                FAQ
-              </a>
-            </li>
-            <li>
-              <a
-                href={BOOKING_LINK}
-                className="hover:text-primary transition-colors"
-              >
-                Book a Growth Audit Session
-              </a>
-            </li>
-            <li>
-              <a
-                href="/#build-plan"
-                className="hover:text-primary transition-colors"
-              >
-                Get Your Build Plan
-              </a>
-            </li>
+            {QUICK_LINKS.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  className="hover:text-primary transition-colors"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
 
