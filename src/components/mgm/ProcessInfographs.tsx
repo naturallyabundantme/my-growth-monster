@@ -381,7 +381,7 @@ export const ProcessInfographsSection = () => {
         <div className="text-center mb-14">
           <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-primary mb-4">
             <Sparkles className="w-3.5 h-3.5 mr-1.5" />
-            Our Process in 5 Infographics
+            Why Us — Our Process in 5 Infographics
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-foreground font-display">
             The architecture of a{" "}

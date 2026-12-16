@@ -22,7 +22,7 @@ const BOOKING_LINK = "/#book-session";
 const PAGE = "/";
 
 const NAV_LINKS = [
-  { label: "Our Process", href: `${PAGE}#process` },
+  { label: "Why Us", href: `${PAGE}#process` },
   { label: "Growth Audit", href: `${PAGE}#growth-audit` },
   { label: "The Program", href: `${PAGE}#build` },
   { label: "Results", href: `${PAGE}#testimonials` },

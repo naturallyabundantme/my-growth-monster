@@ -93,7 +93,7 @@ export const Footer = () => (
                 href="/#process"
                 className="hover:text-primary transition-colors"
               >
-                Our Process (5 Infographics)
+                Why Us (Our Process)
               </a>
             </li>
             <li>
