@@ -134,10 +134,7 @@ export const HowWeHelp = () => {
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4" />{" "}
-                  <a
-                    href="/my-growth-monster"
-                    className="hover:text-white transition-colors"
-                  >
+                  <a href="/" className="hover:text-white transition-colors">
                     My Growth Monster
                   </a>
                 </li>
@@ -147,7 +144,7 @@ export const HowWeHelp = () => {
                   className="w-full rounded-full bg-white text-primary hover:bg-white/90"
                   asChild
                 >
-                  <a href="/my-growth-monster">Get Started</a>
+                  <a href="/">Get Started</a>
                 </Button>
                 <Button
                   className="w-full rounded-full bg-white/10 text-primary-foreground border border-white/20 hover:bg-white/20"

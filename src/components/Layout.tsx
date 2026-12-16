@@ -17,9 +17,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Footer } from "@/components/Footer";
 
-const BOOKING_LINK = "/my-growth-monster#book-session";
+const BOOKING_LINK = "/#book-session";
 
-const PAGE = "/my-growth-monster";
+const PAGE = "/";
 
 const NAV_LINKS = [
   { label: "Our Process", href: `${PAGE}#process` },

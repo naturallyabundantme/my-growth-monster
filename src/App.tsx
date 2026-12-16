@@ -34,19 +34,26 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
+          {/* My Growth Monster is the home page. */}
           <Route
             path="/"
+            element={
+              <Layout>
+                <MyGrowthMonster />
+              </Layout>
+            }
+          />
+          {/* Legacy agency home, still reachable at /home. */}
+          <Route
+            path="/home"
             element={
               <Layout>
                 <Index />
               </Layout>
             }
           />
-          {/* The Accelerator is now My Growth Monster — old links land on the sales page. */}
-          <Route
-            path="/accelerator"
-            element={<Navigate to="/my-growth-monster" replace />}
-          />
+          {/* The Accelerator is now My Growth Monster — old links land on the home page. */}
+          <Route path="/accelerator" element={<Navigate to="/" replace />} />
           <Route path="/accelerator-optin" element={<AcceleratorOptin />} />
           <Route path="/roadmap-optin" element={<RoadmapOptin />} />
           <Route path="/roadmap" element={<Roadmap />} />

@@ -238,7 +238,7 @@ const AcceleratorOptin = () => {
               name={name}
               email={email.trim()}
               answers={answers}
-              continueHref="/my-growth-monster"
+              continueHref="/"
               continueLabel="Continue to My Growth Monster"
               dense
             />

@@ -404,7 +404,7 @@ const Roadmap = () => {
 
           <div className="pt-2">
             <a
-              href="/my-growth-monster"
+              href="/"
               onClick={handleAcceleratorClick}
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-primary text-primary-foreground font-bold text-sm hover:opacity-95 transition-all shadow-xl shadow-primary/25 cursor-pointer"
             >

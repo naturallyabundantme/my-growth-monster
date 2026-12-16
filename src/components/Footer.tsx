@@ -6,7 +6,7 @@ const CHALLENGE_URL = buildUtmUrl("https://go.mygrowth.monster/challenge", {
   campaign: "resources-challenge",
   content: "footer-challenge",
 });
-const BOOKING_LINK = "/my-growth-monster#book-session";
+const BOOKING_LINK = "/#book-session";
 const PLANETWILD_URL = buildUtmUrl("https://planetwild.com", {
   campaign: "footer-charity",
   content: "planetwild-logo",
@@ -34,7 +34,7 @@ const OPT_IN_RESOURCES = [
 ];
 
 const OPEN_RESOURCES = [
-  { label: "Online Growth Audit", href: "/my-growth-monster#growth-audit" },
+  { label: "Online Growth Audit", href: "/#growth-audit" },
   { label: "Growth Diagnostic Quiz", href: "/diagnostic" },
   { label: "Growth Plan Builder", href: "/growth-plan" },
   { label: "Traffic Light Ad Audit", href: "/ad-audit" },
@@ -92,7 +92,7 @@ export const Footer = () => (
           <ul className="space-y-3 text-sm text-secondary-foreground/70">
             <li>
               <a
-                href="/my-growth-monster#process"
+                href="/#process"
                 className="hover:text-primary transition-colors"
               >
                 Our Process (5 Infographics)
@@ -100,7 +100,7 @@ export const Footer = () => (
             </li>
             <li>
               <a
-                href="/my-growth-monster#growth-audit"
+                href="/#growth-audit"
                 className="hover:text-primary transition-colors"
               >
                 Online Growth Audit
@@ -108,7 +108,7 @@ export const Footer = () => (
             </li>
             <li>
               <a
-                href="/my-growth-monster#build"
+                href="/#build"
                 className="hover:text-primary transition-colors"
               >
                 The 6-Month Program
@@ -116,7 +116,7 @@ export const Footer = () => (
             </li>
             <li>
               <a
-                href="/my-growth-monster#continuity"
+                href="/#continuity"
                 className="hover:text-primary transition-colors"
               >
                 Continuity Options
@@ -124,17 +124,14 @@ export const Footer = () => (
             </li>
             <li>
               <a
-                href="/my-growth-monster#testimonials"
+                href="/#testimonials"
                 className="hover:text-primary transition-colors"
               >
                 Client Results
               </a>
             </li>
             <li>
-              <a
-                href="/my-growth-monster#faq"
-                className="hover:text-primary transition-colors"
-              >
+              <a href="/#faq" className="hover:text-primary transition-colors">
                 FAQ
               </a>
             </li>
@@ -148,7 +145,7 @@ export const Footer = () => (
             </li>
             <li>
               <a
-                href="/my-growth-monster#build-plan"
+                href="/#build-plan"
                 className="hover:text-primary transition-colors"
               >
                 Get Your Build Plan

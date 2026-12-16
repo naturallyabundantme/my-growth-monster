@@ -277,7 +277,7 @@ const OFFERS: Record<string, Offer> = {
     description:
       "Our 6-month program where we architect and engineer your growth machine, hire and train your team, then keep improving it with them.",
     cta: "Explore My Growth Monster",
-    href: "/my-growth-monster",
+    href: "/",
   },
   "custom-website": {
     name: "Custom Website",

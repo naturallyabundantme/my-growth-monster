@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -102,12 +103,30 @@ const COMPARE = [
 ];
 
 const MyGrowthMonster = () => {
+  // Deep links like /#growth-audit land here — scroll once the sections mount.
+  useEffect(() => {
+    const scrollToHash = () => {
+      const hash = window.location.hash;
+      if (!hash || hash.length < 2) return;
+      const el = document.getElementById(hash.slice(1));
+      if (!el) return;
+      const y = el.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    };
+    const timer = window.setTimeout(scrollToHash, 120);
+    window.addEventListener("hashchange", scrollToHash);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("hashchange", scrollToHash);
+    };
+  }, []);
+
   return (
     <div className="w-full bg-background selection:bg-primary/20">
       <SEOHead
         title="My Growth Monster — In-House Growth Machine Architecture"
         description="Run the free online growth audit to find your bottleneck, or book a session. We architect, build and staff your in-house growth machine in 6 months, then keep it improving."
-        canonical="/my-growth-monster"
+        canonical="/"
         schemaJson={[
           {
             "@context": "https://schema.org",

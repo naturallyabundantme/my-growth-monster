@@ -76,7 +76,7 @@ const Index = () => {
       <SEOHead
         title="Growth Monster — Self-Improving Growth Systems for Predictable, Profitable Growth"
         description="Growth Monster creates and manages self-improving growth systems — data-driven engines that learn and compound results over time. Stop guessing and start growing with predictable leads, automated follow-up and a proven Core 5 methodology."
-        canonical="/"
+        canonical="/home"
         ogImage="https://vibe.filesafe.space/1797406855886078559/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
         schemaJson={[
           {
