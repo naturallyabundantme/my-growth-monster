@@ -17,7 +17,6 @@ import GrowthAudit from "./pages/GrowthAudit";
 import CustomWebsite from "./pages/CustomWebsite";
 import Saas from "./pages/Saas";
 import IntroPricing from "./pages/IntroPricing";
-import Diagnostic from "./pages/Diagnostic";
 import GrowthPlan from "./pages/GrowthPlan";
 import ProcessPage from "./pages/Process";
 import MyGrowthMonster from "./pages/MyGrowthMonster";
@@ -62,7 +61,6 @@ const App = () => (
           <Route path="/custom-website" element={<CustomWebsite />} />
           <Route path="/saas" element={<Saas />} />
           <Route path="/intro-pricing" element={<IntroPricing />} />
-          <Route path="/diagnostic" element={<Diagnostic />} />
           <Route path="/process" element={<ProcessPage />} />
           <Route
             path="/growth-plan"

@@ -374,14 +374,6 @@ const GrowthPlan = () => {
                   Book a Growth Audit <ArrowRight className="ml-2 h-5 w-5" />
                 </a>
               </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                asChild
-                className="rounded-full border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-white/10 hover:text-primary-foreground px-8 py-6 text-base font-semibold w-full sm:w-auto"
-              >
-                <a href="/diagnostic">Take the Growth Diagnostic</a>
-              </Button>
             </div>
           </div>
         </div>
