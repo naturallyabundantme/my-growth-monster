@@ -29,39 +29,39 @@ const STEPS = [
     subtitle: "So the plan and the research brief go to the right person.",
   },
   {
-    letter: "C",
-    short: "Clarify",
-    title: "Clarify the pain",
-    subtitle: "What number isn't moving the way it should?",
+    letter: "02",
+    short: "Focus",
+    title: "What number isn't moving?",
+    subtitle: "The one metric you'd fix first if you could.",
   },
   {
-    letter: "L",
-    short: "Label",
-    title: "Label the pain",
-    subtitle: "Let's name what's actually happening — precisely.",
+    letter: "03",
+    short: "Reality",
+    title: "Here's what we think is really happening",
+    subtitle: "Name it precisely — then it can be fixed.",
   },
   {
-    letter: "O",
-    short: "Overview",
-    title: "What's happening — and what has happened",
-    subtitle: "The context behind where the business is today.",
+    letter: "04",
+    short: "History",
+    title: "Where you are — and how you got here",
+    subtitle: "The context behind the numbers today.",
   },
   {
-    letter: "S",
-    short: "Opportunity",
-    title: "The opportunity",
-    subtitle: "Three things change once the machine is built.",
+    letter: "05",
+    short: "Upside",
+    title: "What changes once it's built",
+    subtitle: "Three things that move when the machine is running.",
   },
   {
-    letter: "E",
-    short: "Explain",
-    title: "Let's handle the concerns",
-    subtitle: "The honest answers to what you're weighing up.",
+    letter: "06",
+    short: "Concerns",
+    title: "What you're weighing up",
+    subtitle: "The honest answers before you decide anything.",
   },
   {
-    letter: "R",
-    short: "Reinforce",
-    title: "Reinforce the decision",
+    letter: "07",
+    short: "Confirm",
+    title: "Confirm and send",
     subtitle: "Here's what you've told us — and what happens next.",
   },
 ];
@@ -346,6 +346,7 @@ export const CloserSurvey = () => {
 
         {step < STEPS.length - 1 ? (
           <Button
+            key="next"
             type="button"
             onClick={next}
             className="rounded-full px-6 font-semibold"
@@ -355,6 +356,7 @@ export const CloserSurvey = () => {
           </Button>
         ) : (
           <Button
+            key="submit"
             type="submit"
             size="lg"
             className="rounded-full px-6 py-5 text-base font-semibold shadow-[0_0_30px_-5px_hsl(var(--primary))] transition-all hover:shadow-[0_0_40px_-5px_hsl(var(--primary))]"

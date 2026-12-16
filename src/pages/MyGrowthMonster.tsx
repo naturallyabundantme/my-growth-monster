@@ -402,7 +402,7 @@ const MyGrowthMonster = () => {
         <div className="container relative z-10 mx-auto px-4 text-center max-w-3xl">
           <div className="inline-flex items-center justify-center px-4 py-1.5 mb-6 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
             <Sparkles className="w-4 h-4 mr-2" />
-            Build it in-house
+            Request your growth plan
           </div>
           <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight text-foreground font-display">
             Your own growth machine.{" "}
@@ -410,11 +410,24 @@ const MyGrowthMonster = () => {
               Built in 6 months.
             </span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-9">
-            Run the audit above, then walk the six steps. We'll map the plan
-            around the bottleneck it found — and the team we'd train to run the
-            machine.
+          <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-6">
+            Seven quick questions and we'll send your growth plan — mapped to
+            the bottleneck the audit found, with the team we'd hire and train to
+            run it. Two minutes, no obligation.
           </p>
+          <div className="mb-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5">
+              <Check className="h-4 w-4 text-primary" /> Plan built on your
+              bottleneck
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Bot className="h-4 w-4 text-primary" /> Agents research it first
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-4 w-4 text-primary" /> QC/QA'd before
+              your session
+            </span>
+          </div>
           <CloserSurvey />
           <p className="mt-8 text-sm text-muted-foreground">
             Prefer to talk it through?{" "}

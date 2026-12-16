@@ -11,6 +11,10 @@ export interface InterestOption {
 
 export const DEFAULT_INTEREST_OPTIONS: InterestOption[] = [
   {
+    value: "The 6-month program — build my growth machine",
+    hint: "We architect, engineer, hire and train your team, then hand the machine over.",
+  },
+  {
     value: "Growth Machine Continuity (done for you)",
     hint: "We keep architecting and engineering it with your team after month six.",
   },
@@ -47,7 +51,7 @@ export const buildInterestOptions = (
 
   options.push(
     {
-      value: "Build all six layers — the full growth machine",
+      value: "The 6-month program — build all six layers",
       hint: "The complete 6-month build, not just the bottleneck.",
     },
     {
