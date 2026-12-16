@@ -10,7 +10,7 @@ import { ArchitectureStack } from "@/components/mgm/ArchitectureStack";
 import { BuildTimeline } from "@/components/mgm/BuildTimeline";
 import { TeamBuild } from "@/components/mgm/TeamBuild";
 import { PricingTracks } from "@/components/mgm/PricingTracks";
-import { BuildPlanForm } from "@/components/mgm/BuildPlanForm";
+import { CloserSurvey } from "@/components/mgm/CloserSurvey";
 import { ProcessInfographsSection } from "@/components/mgm/ProcessInfographs";
 import { GrowthBottleneckAuditSection } from "@/components/mgm/GrowthBottleneckAudit";
 import { AgentHandoffSection } from "@/components/mgm/AgentHandoff";
@@ -392,11 +392,11 @@ const MyGrowthMonster = () => {
             </span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-9">
-            Run the audit above, then send it over. We'll map the plan around
-            the bottleneck it found — and the team we'd train to run the
+            Run the audit above, then walk the six steps. We'll map the plan
+            around the bottleneck it found — and the team we'd train to run the
             machine.
           </p>
-          <BuildPlanForm />
+          <CloserSurvey />
           <p className="mt-8 text-sm text-muted-foreground">
             Prefer to talk it through?{" "}
             <a
