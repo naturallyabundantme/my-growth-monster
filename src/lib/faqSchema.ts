@@ -115,7 +115,7 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "What happens during the 6-month program?",
-    a: "We move through six phases: audit and architecture, foundation build, launching acquisition, automating and optimising, hiring and training your team, then handover. By month six your team runs the machine and you own everything — accounts, data, SOPs and training library.",
+    a: "We move through six phases: audit and architecture, hiring and training your team, foundation build, launching acquisition, automating and optimising, then handover. By month six your team runs the machine and you own everything — accounts, data, SOPs and training library.",
   },
   {
     q: "Do you really hire and train our team?",

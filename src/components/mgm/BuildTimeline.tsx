@@ -13,8 +13,18 @@ const PHASES = [
   },
   {
     month: "Month 02",
+    title: "Hire & train your team",
+    copy: "We write the role scorecards, sit in on interviews, and start training your people on the system they're about to own — so the team is in place before the build lands.",
+    deliverables: [
+      "Role scorecards & hiring",
+      "Hands-on training",
+      "SOP library",
+    ],
+  },
+  {
+    month: "Month 03",
     title: "Foundation build",
-    copy: "Tracking, CRM, pipelines and attribution go in first — so every dollar and every lead is measured from day one.",
+    copy: "Tracking, CRM, pipelines and attribution go in next — so every dollar and every lead is measured from the start.",
     deliverables: [
       "CRM & pipeline build",
       "Tracking & attribution",
@@ -22,7 +32,7 @@ const PHASES = [
     ],
   },
   {
-    month: "Month 03",
+    month: "Month 04",
     title: "Acquisition live",
     copy: "We launch your acquisition engine — offers, creative, landing pages and campaigns — inside your own accounts.",
     deliverables: [
@@ -32,23 +42,13 @@ const PHASES = [
     ],
   },
   {
-    month: "Month 04",
+    month: "Month 05",
     title: "Automate & optimize",
     copy: "We wire the follow-up, nurture and reporting loops, then tune the machine against real conversion data.",
     deliverables: [
       "Nurture sequences",
       "AI agents & reporting",
       "Conversion optimisation",
-    ],
-  },
-  {
-    month: "Month 05",
-    title: "Hire & train your team",
-    copy: "We write the role scorecards, sit in on interviews, and train your people on the system they're about to own.",
-    deliverables: [
-      "Role scorecards & hiring",
-      "Hands-on training",
-      "SOP library",
     ],
   },
   {
