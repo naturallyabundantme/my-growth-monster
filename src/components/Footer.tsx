@@ -33,7 +33,7 @@ const OPT_IN_RESOURCES = [
 
 const OPEN_RESOURCES = [
   { label: "Online Growth Audit", href: "/#growth-audit" },
-  { label: "Growth Plan Builder", href: "/growth-plan" },
+  { label: "Growth Plan", href: "/growth-plan" },
   { label: "Sales Funnel Audit", href: "/funnel-audit" },
 ];
 
