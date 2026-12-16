@@ -1,18 +1,7 @@
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
-import {
-  LEAD_GEN_OFFER_URL,
-  AUTOMATION_OFFER_URL,
-  REAL_ESTATE_LEADS_URL,
-  MANAGED_AGENTS_URL,
-  MEMBERSHIP_URL,
-  buildUtmUrl,
-} from "@/lib/utm";
+import { buildUtmUrl } from "@/lib/utm";
 
-const PORTAL_URL = buildUtmUrl(
-  "https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6ae2c2d02d2fc13b87ac3dba",
-  { campaign: "resources-portal", content: "nav-portal" },
-);
 const CHALLENGE_URL = buildUtmUrl("https://go.mygrowth.monster/challenge", {
   campaign: "resources-challenge",
   content: "footer-challenge",
@@ -34,6 +23,23 @@ const LINKEDIN_URL = buildUtmUrl(
   "https://www.linkedin.com/company/growthmonsterorg",
   { campaign: "footer-social", content: "linkedin" },
 );
+
+const OPT_IN_RESOURCES = [
+  { label: "90-Day Growth Roadmap", href: "/roadmap-optin" },
+  { label: "5-Day Client Growth Challenge", href: "/challenge-optin" },
+  { label: "Accelerator One-Pager", href: "/accelerator-optin" },
+  { label: "Ad Performance Audit App", href: "/ad-audit-optin" },
+  { label: "Funnel Performance Audit", href: "/funnel-audit-optin" },
+  { label: "Intro Pricing Unlock", href: "/intro-pricing-optin" },
+];
+
+const OPEN_RESOURCES = [
+  { label: "Online Growth Audit", href: "/my-growth-monster#growth-audit" },
+  { label: "Growth Diagnostic Quiz", href: "/diagnostic" },
+  { label: "Growth Plan Builder", href: "/growth-plan" },
+  { label: "Traffic Light Ad Audit", href: "/ad-audit" },
+  { label: "Sales Funnel Audit", href: "/funnel-audit" },
+];
 
 export const Footer = () => (
   <footer className="bg-secondary text-secondary-foreground pt-16 pb-24 md:py-16">
@@ -125,79 +131,8 @@ export const Footer = () => (
               </a>
             </li>
             <li>
-              <a href="/saas" className="hover:text-primary transition-colors">
-                Growth App
-              </a>
-            </li>
-            <li>
-              <a
-                href={LEAD_GEN_OFFER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-primary transition-colors"
-              >
-                Lead Generation
-              </a>
-            </li>
-            <li>
-              <a
-                href={AUTOMATION_OFFER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-primary transition-colors"
-              >
-                Growth System
-              </a>
-            </li>
-            <li>
-              <a
-                href={MANAGED_AGENTS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-primary transition-colors"
-              >
-                Managed Agents
-              </a>
-            </li>
-            <li>
-              <a
-                href={REAL_ESTATE_LEADS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-primary transition-colors"
-              >
-                Real Estate Pay Per Deal
-              </a>
-            </li>
-            <li>
-              <a
-                href={MEMBERSHIP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-primary transition-colors"
-              >
-                Growth Membership
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="font-semibold text-lg mb-4 text-white">Resources</h3>
-          <ul className="space-y-3 text-sm text-secondary-foreground/70">
-            <li>
-              <a
-                href="/my-growth-monster#growth-audit"
-                className="hover:text-primary transition-colors"
-              >
-                Online Growth Audit
-              </a>
-            </li>
-            <li>
               <a
                 href={BOOKING_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="hover:text-primary transition-colors"
               >
                 Book a Growth Audit Session
@@ -211,27 +146,59 @@ export const Footer = () => (
                 Get Your Build Plan
               </a>
             </li>
-            <li>
-              <a
-                href={CHALLENGE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-primary transition-colors"
-              >
-                5 Day Challenge
-              </a>
-            </li>
-            <li>
-              <a
-                href={PORTAL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-primary transition-colors"
-              >
-                Personal Growth Portal
-              </a>
-            </li>
           </ul>
+        </div>
+
+        <div>
+          <h3 className="font-semibold text-lg mb-4 text-white">
+            Free Resources
+          </h3>
+          <div className="space-y-4 text-sm text-secondary-foreground/70">
+            <div>
+              <h4 className="text-xs font-bold uppercase tracking-wider text-primary mb-2">
+                With opt-in
+              </h4>
+              <ul className="space-y-3">
+                {OPT_IN_RESOURCES.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      className="hover:text-primary transition-colors"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="pt-2 border-t border-border/20">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-primary mb-2">
+                No opt-in
+              </h4>
+              <ul className="space-y-3">
+                {OPEN_RESOURCES.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      className="hover:text-primary transition-colors"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a
+                    href={CHALLENGE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-primary transition-colors"
+                  >
+                    5 Day Challenge
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
 
         <div>

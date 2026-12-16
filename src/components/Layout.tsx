@@ -11,27 +11,11 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Footer } from "@/components/Footer";
-import {
-  LEAD_GEN_OFFER_URL,
-  AUTOMATION_OFFER_URL,
-  REAL_ESTATE_LEADS_URL,
-  MANAGED_AGENTS_URL,
-  MEMBERSHIP_URL,
-  buildUtmUrl,
-} from "@/lib/utm";
-
-const PORTAL_URL = buildUtmUrl(
-  "https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6ae2c2d02d2fc13b87ac3dba",
-  { campaign: "resources-portal", content: "nav-portal" },
-);
-export const LEADERSHIP_URL = buildUtmUrl("https://naturallyabundant.me", {
-  campaign: "services-leadership",
-  content: "services-dropdown-leadership",
-  medium: "referral",
-});
 
 const BOOKING_LINK = "/my-growth-monster#book-session";
 
@@ -44,19 +28,30 @@ const NAV_LINKS = [
   { label: "FAQ", href: `${PAGE}#faq` },
 ];
 
-const SOLUTIONS = [
-  { label: "My Growth Monster", href: PAGE, external: false },
-  { label: "Growth App", href: "/saas", external: false },
-  { label: "Lead Generation", href: LEAD_GEN_OFFER_URL, external: true },
-  { label: "Growth System", href: AUTOMATION_OFFER_URL, external: true },
-  { label: "Managed Agents", href: MANAGED_AGENTS_URL, external: true },
+const FREE_RESOURCES = [
   {
-    label: "Real Estate Pay Per Deal",
-    href: REAL_ESTATE_LEADS_URL,
-    external: true,
+    heading: "With opt-in",
+    note: "Email unlocks the resource",
+    items: [
+      { label: "90-Day Growth Roadmap", href: "/roadmap-optin" },
+      { label: "5-Day Client Growth Challenge", href: "/challenge-optin" },
+      { label: "Accelerator One-Pager", href: "/accelerator-optin" },
+      { label: "Ad Performance Audit App", href: "/ad-audit-optin" },
+      { label: "Funnel Performance Audit", href: "/funnel-audit-optin" },
+      { label: "Intro Pricing Unlock", href: "/intro-pricing-optin" },
+    ],
   },
-  { label: "Growth Membership", href: MEMBERSHIP_URL, external: true },
-  { label: "Personal Growth Portal", href: PORTAL_URL, external: true },
+  {
+    heading: "No opt-in",
+    note: "Use instantly, no email",
+    items: [
+      { label: "Online Growth Audit", href: `${PAGE}#growth-audit` },
+      { label: "Growth Diagnostic Quiz", href: "/diagnostic" },
+      { label: "Growth Plan Builder", href: "/growth-plan" },
+      { label: "Traffic Light Ad Audit", href: "/ad-audit" },
+      { label: "Sales Funnel Audit", href: "/funnel-audit" },
+    ],
+  },
 ];
 
 export const Layout = ({ children }: { children: ReactNode }) => {
@@ -90,21 +85,28 @@ export const Layout = ({ children }: { children: ReactNode }) => {
 
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-1 transition-colors hover:text-primary text-muted-foreground outline-none">
-                Solutions <ChevronDown className="h-4 w-4" />
+                Free Resources <ChevronDown className="h-4 w-4" />
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-56">
-                {SOLUTIONS.map((item) => (
-                  <DropdownMenuItem key={item.label} asChild>
-                    <a
-                      href={item.href}
-                      className="cursor-pointer"
-                      {...(item.external
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
-                    >
-                      {item.label}
-                    </a>
-                  </DropdownMenuItem>
+              <DropdownMenuContent align="start" className="w-64">
+                {FREE_RESOURCES.map((group, index) => (
+                  <div key={group.heading}>
+                    {index > 0 && <DropdownMenuSeparator />}
+                    <DropdownMenuLabel className="pb-1">
+                      <span className="block text-xs font-bold uppercase tracking-wider text-foreground">
+                        {group.heading}
+                      </span>
+                      <span className="block text-[11px] font-normal text-muted-foreground">
+                        {group.note}
+                      </span>
+                    </DropdownMenuLabel>
+                    {group.items.map((item) => (
+                      <DropdownMenuItem key={item.label} asChild>
+                        <a href={item.href} className="cursor-pointer">
+                          {item.label}
+                        </a>
+                      </DropdownMenuItem>
+                    ))}
+                  </div>
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
@@ -141,22 +143,29 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </SheetClose>
                 ))}
 
-                <div className="flex flex-col gap-2 mt-2 border-t border-border/50 pt-4">
+                <div className="flex flex-col gap-4 mt-2 border-t border-border/50 pt-4">
                   <span className="text-sm font-bold text-foreground uppercase tracking-wider">
-                    Solutions
+                    Free Resources
                   </span>
-                  {SOLUTIONS.map((item) => (
-                    <SheetClose asChild key={item.label}>
-                      <a
-                        href={item.href}
-                        className="text-base font-medium transition-colors hover:text-primary text-muted-foreground"
-                        {...(item.external
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                      >
-                        {item.label}
-                      </a>
-                    </SheetClose>
+                  {FREE_RESOURCES.map((group) => (
+                    <div key={group.heading} className="flex flex-col gap-2">
+                      <span className="text-xs font-bold uppercase tracking-wider text-primary">
+                        {group.heading}
+                      </span>
+                      <span className="-mt-1 text-xs text-muted-foreground">
+                        {group.note}
+                      </span>
+                      {group.items.map((item) => (
+                        <SheetClose asChild key={item.label}>
+                          <a
+                            href={item.href}
+                            className="text-base font-medium transition-colors hover:text-primary text-muted-foreground"
+                          >
+                            {item.label}
+                          </a>
+                        </SheetClose>
+                      ))}
+                    </div>
                   ))}
                 </div>
 
