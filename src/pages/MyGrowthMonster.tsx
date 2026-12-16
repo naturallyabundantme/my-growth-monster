@@ -11,6 +11,7 @@ import { BuildTimeline } from "@/components/mgm/BuildTimeline";
 import { TeamBuild } from "@/components/mgm/TeamBuild";
 import { PricingTracks } from "@/components/mgm/PricingTracks";
 import { BuildPlanForm } from "@/components/mgm/BuildPlanForm";
+import { ProcessInfographsSection } from "@/components/mgm/ProcessInfographs";
 import { GrowthBottleneckAuditSection } from "@/components/mgm/GrowthBottleneckAudit";
 import { BookingSectionWrapper } from "@/components/mgm/BookingSection";
 import { ClientProof } from "@/components/mgm/ClientProof";
@@ -325,6 +326,7 @@ const MyGrowthMonster = () => {
         </div>
       </section>
 
+      <ProcessInfographsSection />
       <GrowthBottleneckAuditSection />
       <BookingSectionWrapper />
 

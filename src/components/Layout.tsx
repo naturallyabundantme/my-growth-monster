@@ -22,6 +22,7 @@ const BOOKING_LINK = "/my-growth-monster#book-session";
 const PAGE = "/my-growth-monster";
 
 const NAV_LINKS = [
+  { label: "Our Process", href: `${PAGE}#process` },
   { label: "Growth Audit", href: `${PAGE}#growth-audit` },
   { label: "The Program", href: `${PAGE}#build` },
   { label: "Results", href: `${PAGE}#testimonials` },

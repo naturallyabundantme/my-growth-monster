@@ -92,6 +92,14 @@ export const Footer = () => (
           <ul className="space-y-3 text-sm text-secondary-foreground/70">
             <li>
               <a
+                href="/my-growth-monster#process"
+                className="hover:text-primary transition-colors"
+              >
+                Our Process (5 Infographics)
+              </a>
+            </li>
+            <li>
+              <a
                 href="/my-growth-monster#growth-audit"
                 className="hover:text-primary transition-colors"
               >

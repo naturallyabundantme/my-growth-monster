@@ -1,23 +1,25 @@
 import { Process } from "@/components/Process";
+import { ProcessInfographsSection } from "@/components/mgm/ProcessInfographs";
 import { SEOHead } from "@/components/SEOHead";
 import { Layout } from "@/components/Layout";
 
 const ProcessPage = () => (
   <Layout>
     <SEOHead
-      title="Our Step-by-Step Growth Implementation | Growth Monster"
-      description="We follow a rigorous methodology to ensure every component of your growth system is built effectively — from foundation and strategy through to launch, optimisation and scaling."
+      title="Our Process in 5 Infographics — Self-Improving Systems | Growth Monster"
+      description="The architecture of a self-improving growth system in 5 infographics: why everything runs through the owner, the law of constraints, strategic focus, the speed flywheel, and compounding cycles."
       canonical="/process"
       schemaJson={[
         {
           "@context": "https://schema.org",
           "@type": "HowTo",
-          name: "Our Step-by-Step Growth Implementation",
+          name: "Our Process in 5 Infographics — Self-Improving Systems",
           description:
-            "We follow a rigorous methodology to ensure every component of your growth system is built effectively.",
+            "The architecture of a self-improving growth system in 5 infographics: why everything runs through the owner, the law of constraints, strategic focus, the speed flywheel, and compounding cycles.",
         },
       ]}
     />
+    <ProcessInfographsSection />
     <Process />
   </Layout>
 );
