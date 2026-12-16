@@ -64,8 +64,9 @@ export const Footer = () => (
             GROWTH<span className="text-primary">MONSTER</span>
           </Link>
           <p className="text-secondary-foreground/70 text-sm leading-relaxed">
-            Your dedicated partner for profitable, scalable, data-driven growth
-            using ethical automation and proven strategies.
+            Self Improving System Architects &amp; Engineers helping
+            entrepreneurs have more influence, impact and income without burning
+            out or gambling away the family home.
           </p>
           <div className="pt-4 border-t border-border/20">
             <h4 className="text-sm font-semibold text-white mb-3">
