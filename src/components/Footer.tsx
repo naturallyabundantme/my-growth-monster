@@ -17,6 +17,8 @@ const CHALLENGE_URL = buildUtmUrl("https://go.mygrowth.monster/challenge", {
   campaign: "resources-challenge",
   content: "footer-challenge",
 });
+const BOOKING_LINK =
+  "https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu";
 const PLANETWILD_URL = buildUtmUrl("https://planetwild.com", {
   campaign: "footer-charity",
   content: "planetwild-logo",
@@ -84,40 +86,35 @@ export const Footer = () => (
           <h3 className="font-semibold text-lg mb-4 text-white">Quick Links</h3>
           <ul className="space-y-3 text-sm text-secondary-foreground/70">
             <li>
-              <a href="#about" className="hover:text-primary transition-colors">
-                About Us
+              <a
+                href="/my-growth-monster#growth-audit"
+                className="hover:text-primary transition-colors"
+              >
+                Online Growth Audit
               </a>
             </li>
             <li>
               <a
-                href="#testimonials"
+                href="/my-growth-monster#pricing"
                 className="hover:text-primary transition-colors"
               >
-                Testimonials
+                The Program &amp; Pricing
               </a>
             </li>
             <li>
               <a
-                href="/process"
+                href="/my-growth-monster#testimonials"
                 className="hover:text-primary transition-colors"
               >
-                Our Process
+                Client Results
               </a>
             </li>
             <li>
               <a
-                href="/accelerator-optin"
+                href="/my-growth-monster#faq"
                 className="hover:text-primary transition-colors"
               >
-                Accelerator
-              </a>
-            </li>
-            <li>
-              <a
-                href="#how-we-help"
-                className="hover:text-primary transition-colors"
-              >
-                Solutions
+                FAQ
               </a>
             </li>
             <li>
@@ -183,34 +180,28 @@ export const Footer = () => (
           <ul className="space-y-3 text-sm text-secondary-foreground/70">
             <li>
               <a
-                href="/diagnostic"
+                href="/my-growth-monster#growth-audit"
                 className="hover:text-primary transition-colors"
               >
-                Growth Diagnostic
+                Online Growth Audit
               </a>
             </li>
             <li>
               <a
-                href="/growth-audit"
+                href={BOOKING_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hover:text-primary transition-colors"
               >
-                Growth Audit
+                Book a Growth Audit Session
               </a>
             </li>
             <li>
               <a
-                href="/roadmap-optin"
+                href="/my-growth-monster#build-plan"
                 className="hover:text-primary transition-colors"
               >
-                Growth Roadmap
-              </a>
-            </li>
-            <li>
-              <a
-                href="/ad-audit-optin"
-                className="hover:text-primary transition-colors"
-              >
-                Ad Performance Audit
+                Get Your Build Plan
               </a>
             </li>
             <li>
@@ -231,14 +222,6 @@ export const Footer = () => (
                 className="hover:text-primary transition-colors"
               >
                 Personal Growth Portal
-              </a>
-            </li>
-            <li>
-              <a
-                href="#roi-calculator"
-                className="hover:text-primary transition-colors"
-              >
-                ROI Calculator
               </a>
             </li>
           </ul>

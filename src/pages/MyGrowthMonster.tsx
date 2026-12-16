@@ -11,6 +11,8 @@ import { BuildTimeline } from "@/components/mgm/BuildTimeline";
 import { TeamBuild } from "@/components/mgm/TeamBuild";
 import { PricingTracks } from "@/components/mgm/PricingTracks";
 import { BuildPlanForm } from "@/components/mgm/BuildPlanForm";
+import { GrowthBottleneckAuditSection } from "@/components/mgm/GrowthBottleneckAudit";
+import { ClientProof } from "@/components/mgm/ClientProof";
 import { MY_GROWTH_MONSTER_FAQS, buildFaqSchema } from "@/lib/faqSchema";
 import {
   ArrowRight,
@@ -102,7 +104,7 @@ const MyGrowthMonster = () => {
     <div className="w-full bg-background selection:bg-primary/20">
       <SEOHead
         title="My Growth Monster — In-House Growth Machine Architecture"
-        description="We architect, build and staff your self-improving growth machine. A 6-month in-house program from $2,000/mo, then $197/mo continuity for the software, learning hub and support portal."
+        description="Run the free online growth audit to find your bottleneck, or book a session. We architect, build and staff your in-house growth machine in 6 months from $2,000/mo."
         canonical="/my-growth-monster"
         schemaJson={[
           {
@@ -167,7 +169,7 @@ const MyGrowthMonster = () => {
                 keep coaching your team so it keeps improving.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-8">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-4">
                 <Button
                   size="lg"
                   asChild
@@ -184,9 +186,26 @@ const MyGrowthMonster = () => {
                   asChild
                   className="rounded-full text-base px-8 py-6 font-semibold border-primary/20 bg-background/50 backdrop-blur-sm hover:bg-primary/10 hover:text-primary"
                 >
-                  <a href="#pricing">See pricing & continuity</a>
+                  <a href="#growth-audit">Take the 2-minute audit</a>
                 </Button>
               </div>
+              <p className="mb-8 text-sm text-muted-foreground">
+                Not ready to talk?{" "}
+                <a
+                  href="#growth-audit"
+                  className="font-semibold text-primary underline-offset-4 hover:underline"
+                >
+                  Run the online growth audit
+                </a>{" "}
+                or{" "}
+                <a
+                  href="#pricing"
+                  className="font-semibold text-primary underline-offset-4 hover:underline"
+                >
+                  see pricing &amp; continuity
+                </a>
+                .
+              </p>
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground font-medium">
                 <span className="flex items-center gap-1.5">
@@ -310,12 +329,18 @@ const MyGrowthMonster = () => {
         </div>
       </section>
 
+      <GrowthBottleneckAuditSection />
+
       <BuildTimeline />
       <TeamBuild />
       <PricingTracks />
+      <ClientProof />
 
       {/* FAQ */}
-      <section className="py-16 md:py-24 border-b border-border/40">
+      <section
+        id="faq"
+        className="scroll-mt-24 py-16 md:py-24 border-b border-border/40"
+      >
         <div className="container mx-auto px-4 max-w-3xl">
           <div className="text-center mb-14">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground font-display">
@@ -348,7 +373,10 @@ const MyGrowthMonster = () => {
       </section>
 
       {/* Final CTA */}
-      <section className="py-20 md:py-28 relative overflow-hidden">
+      <section
+        id="build-plan"
+        className="scroll-mt-24 py-20 md:py-28 relative overflow-hidden"
+      >
         <div className="absolute inset-0 bg-background bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,hsl(var(--primary)/0.15),transparent)]" />
         <div className="container relative z-10 mx-auto px-4 text-center max-w-3xl">
           <div className="inline-flex items-center justify-center px-4 py-1.5 mb-6 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">

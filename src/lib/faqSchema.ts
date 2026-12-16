@@ -138,8 +138,16 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
     a: "Yes. Everything we build lives in your accounts and belongs to you — pipelines, automations, data, SOPs and training library. You're never renting your growth.",
   },
   {
+    q: "What is the online growth audit?",
+    a: "Six questions across the six layers of a growth machine — data, acquisition, conversion, CRM, AI and team. It scores each layer out of 100, names the bottleneck capping your growth, and gives you the first three fixes. It takes about two minutes and needs no email.",
+  },
+  {
+    q: "Do I have to book a call to get my result?",
+    a: "No. The online audit is free and instant. If you want the bottleneck walked through with you, book a free Growth Audit session — one hour, no obligation, and you keep the plan either way.",
+  },
+  {
     q: "How do we get started?",
-    a: "Book a Growth Audit. We'll review your funnel, map the machine we'd build for your business, and confirm whether the 6-month build is the right fit — and what continuity looks like for your team afterwards.",
+    a: "Run the online growth audit or book a Growth Audit session. We'll review your funnel, map the machine we'd build for your business, and confirm whether the 6-month build is the right fit — and what continuity looks like for your team afterwards.",
   },
 ];
 
