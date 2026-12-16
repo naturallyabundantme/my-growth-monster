@@ -121,7 +121,7 @@ export const RoadmapCardsSection: React.FC<CardsSectionProps> = ({
               </div>
 
               <h3 className="text-2xl font-bold text-foreground mb-2">
-                VIP Accelerator Membership
+                VIP Growth Monster Membership
               </h3>
               <p className="text-xs text-muted-foreground mb-6">
                 Everything in the free 90-Day Blueprint plus the full software
@@ -186,7 +186,7 @@ export const RoadmapCardsSection: React.FC<CardsSectionProps> = ({
               className="w-full rounded-2xl font-bold py-6 border border-border hover:bg-secondary"
             >
               <a href="/accelerator-optin">
-                Join VIP Accelerator
+                Join VIP Growth Monster
                 <ArrowRight className="w-4 h-4 ml-2" />
               </a>
             </Button>

@@ -106,7 +106,7 @@ const AcceleratorOptin = () => {
           : "desktop",
         source: "ai_studio",
         projectId: TRACKING_IDS.projectId,
-        formName: "Accelerator Opt-In",
+        formName: "My Growth Monster Opt-In",
       },
     };
 
@@ -121,8 +121,8 @@ const AcceleratorOptin = () => {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col justify-between selection:bg-primary/20">
       <SEOHead
-        title="Get The Accelerator One-Pager | Growth Monster"
-        description="Get a steady flow of qualified, ready-to-invest clients every week. Enter your info and we'll send you the one-pager on how this works."
+        title="Get the My Growth Monster One-Pager | Growth Monster"
+        description="Your self-improving in-house growth machine, built for you in 6 months. Enter your info and we'll send you the one-pager on how it works."
         canonical="/accelerator-optin"
         noIndex
         ogImage="https://vibe.filesafe.space/1797406855886078559/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
@@ -223,11 +223,12 @@ const AcceleratorOptin = () => {
               <ArrowRight className="w-6 h-6" />
             </div>
             <DialogTitle className="text-2xl font-bold font-display text-foreground">
-              Get The Accelerator One-Pager
+              Get the My Growth Monster One-Pager
             </DialogTitle>
             <DialogDescription className="text-sm text-muted-foreground">
               Enter your contact info below and we'll instantly send you the
-              breakdown on how to automate your client acquisition.
+              breakdown on how we build your self-improving in-house growth
+              machine.
             </DialogDescription>
           </DialogHeader>
 
@@ -237,8 +238,8 @@ const AcceleratorOptin = () => {
               name={name}
               email={email.trim()}
               answers={answers}
-              continueHref="/accelerator"
-              continueLabel="Continue to the Accelerator"
+              continueHref="/my-growth-monster"
+              continueLabel="Continue to My Growth Monster"
               dense
             />
           ) : (

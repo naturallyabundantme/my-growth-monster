@@ -272,12 +272,12 @@ const OFFERS: Record<string, Offer> = {
     href: "/funnel-audit-optin",
   },
   accelerator: {
-    name: "The Accelerator",
-    tagline: "We Build Your Growth Machine With You",
+    name: "My Growth Monster",
+    tagline: "Your Self-Improving In-House Growth Machine",
     description:
-      "Our done-with-you programme where we build your lead generation, automations, and sales systems alongside you for scalable growth.",
-    cta: "Explore the Accelerator",
-    href: "/accelerator-optin",
+      "Our 6-month program where we architect and engineer your growth machine, hire and train your team, then keep improving it with them.",
+    cta: "Explore My Growth Monster",
+    href: "/my-growth-monster",
   },
   "custom-website": {
     name: "Custom Website",

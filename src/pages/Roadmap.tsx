@@ -390,25 +390,25 @@ const Roadmap = () => {
           </div>
 
           <h3 className="text-3xl md:text-4xl font-extrabold font-display text-foreground tracking-tight max-w-2xl mx-auto">
-            The Accelerator — We Build Your Business Growth Machine With You
+            My Growth Monster — We Build Your Self-Improving Growth Machine With
+            You
           </h3>
 
           <p className="text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            A 6-month done-with-you build where our team works alongside you to
-            engineer your client acquisition machine in-house — strategy,
-            software, systems, and SOPs fully installed. Then keep it running
-            with ongoing software &amp; support at{" "}
-            <strong className="text-foreground">$197/mo</strong> after the
-            build.
+            A 6-month program where we architect and engineer your growth
+            machine in-house — strategy, software, systems and SOPs fully
+            installed, with your team hired and trained to run it. After month
+            six you pick a continuity option and your team keeps improving the
+            machine with our ongoing 1-1s.
           </p>
 
           <div className="pt-2">
             <a
-              href="/accelerator"
+              href="/my-growth-monster"
               onClick={handleAcceleratorClick}
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-primary text-primary-foreground font-bold text-sm hover:opacity-95 transition-all shadow-xl shadow-primary/25 cursor-pointer"
             >
-              <span>Book a Strategy Session</span>
+              <span>See My Growth Monster</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>

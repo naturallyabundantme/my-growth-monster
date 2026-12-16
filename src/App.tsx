@@ -2,10 +2,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import Index from "./pages/Index";
-import Accelerator from "./pages/Accelerator";
 import AcceleratorOptin from "./pages/AcceleratorOptin";
 import RoadmapOptin from "./pages/RoadmapOptin";
 import Roadmap from "./pages/Roadmap";
@@ -43,7 +42,11 @@ const App = () => (
               </Layout>
             }
           />
-          <Route path="/accelerator" element={<Accelerator />} />
+          {/* The Accelerator is now My Growth Monster — old links land on the sales page. */}
+          <Route
+            path="/accelerator"
+            element={<Navigate to="/my-growth-monster" replace />}
+          />
           <Route path="/accelerator-optin" element={<AcceleratorOptin />} />
           <Route path="/roadmap-optin" element={<RoadmapOptin />} />
           <Route path="/roadmap" element={<Roadmap />} />

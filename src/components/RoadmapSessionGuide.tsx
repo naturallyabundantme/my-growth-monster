@@ -63,7 +63,7 @@ export const SESSION_STEPS: SessionStep[] = [
     image:
       "https://vibe.filesafe.space/1797406855886078559/assets/96310610-f5b5-4ec8-95d4-92ac26675468.png",
     description:
-      "With your pillars reviewed, we narrow the noise down to three sharp 90-day goals. Each one gets an owner, a due date, the concrete actions behind it, and the KPI that proves it's working. This is the heart of the Goal Builder below — and the exact format we use with every Accelerator client.",
+      "With your pillars reviewed, we narrow the noise down to three sharp 90-day goals. Each one gets an owner, a due date, the concrete actions behind it, and the KPI that proves it's working. This is the heart of the Goal Builder below — and the exact format we use with every My Growth Monster client.",
     icon: Target,
     tips: [
       "Choose goals across all three pillars, not just one",

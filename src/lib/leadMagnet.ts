@@ -84,9 +84,9 @@ export const TEAM_OPTIONS = [
 export const LEAD_MAGNETS: Record<MagnetId, MagnetConfig> = {
   accelerator: {
     id: "accelerator",
-    title: "The Accelerator One-Pager",
+    title: "My Growth Monster One-Pager",
     subtitle:
-      "How to get a steady flow of qualified, ready-to-invest clients every week — without relying on referrals.",
+      "How we architect, build and staff your self-improving in-house growth machine in 6 months — then keep improving it with your team.",
     questions: [
       {
         id: "bottleneck",

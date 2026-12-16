@@ -54,37 +54,6 @@ export const HOME_FAQS: FaqItem[] = [
   },
 ];
 
-export const ACCELERATOR_FAQS: FaqItem[] = [
-  {
-    q: "Who is the Accelerator for?",
-    a: "The Accelerator is engineered specifically for service-based business owners, consultants, coaches, and trade specialists who are gifted at what they do, but want their growth to live inside their own business — not inside an agency. If you want your team to own and run a complete client acquisition machine, this was built for you.",
-  },
-  {
-    q: "How does the 6-month build work?",
-    a: "Over 6 months we work side-by-side with you to engineer, install, and hand over your complete client growth machine. We build it in your account, with your team — strategy, marketing, sales, technology, and culture. By the end your team owns the system and runs it themselves.",
-  },
-  {
-    q: "What happens after the 6 months?",
-    a: "Once the build is complete and handed over, your ongoing software and support portal continues from just $197/month. That keeps your CRM engine, automations, and on-demand support running while your team operates the machine.",
-  },
-  {
-    q: "What type of ongoing support do I get?",
-    a: "You are never left to figure things out on your own. Throughout the build you get continuous access to our dedicated support portal where you can message us anytime. Our Live Support Guarantee: if we can't solve your challenge or answer your question via chat, our team will jump on a live video session with you to diagnose and fix whatever issues you might be facing on your screen.",
-  },
-  {
-    q: "How do we get started?",
-    a: "Book a strategy session using the link on this page. We'll confirm whether your business is a fit, walk through the 6-month build plan together, and map out your rollout before anything begins.",
-  },
-  {
-    q: "Do I own the system when it's done?",
-    a: "Yes — everything we build lives in your account and is owned by you. Your CRM, pipelines, automations, SOPs, and training library stay with your business. You're never renting your growth.",
-  },
-  {
-    q: "What if it's not the right fit?",
-    a: "Book the strategy session first. If after the call we're not the right fit for your business, we'll tell you straight — no pressure, no obligation. We only partner with businesses we can genuinely build for.",
-  },
-];
-
 export const GROWTH_AUDIT_FAQS: FaqItem[] = [
   {
     q: "Is the Growth Audit session really free?",
