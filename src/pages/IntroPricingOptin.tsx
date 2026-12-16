@@ -19,14 +19,25 @@ import {
   isHoneypotFilled,
 } from "@/lib/tracking";
 import { SEOHead } from "@/components/SEOHead";
+import { QuestionFields } from "@/components/leadmagnet/QuestionFields";
+import { AnswersSuccess } from "@/components/leadmagnet/AnswersSuccess";
+import {
+  LEAD_MAGNETS,
+  isAnswersComplete,
+  buildAnswerCustomFields,
+} from "@/lib/leadMagnet";
 
 const WAVING_MONSTER =
   "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/32b0721e-91f9-44c2-90ce-c170959627a0.png";
 const SAAS_URL = "/saas";
 
+const MAGNET = LEAD_MAGNETS["intro-pricing"];
+
 const IntroPricingOptin = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [honeypot, setHoneypot] = useState("");
 
@@ -37,15 +48,24 @@ const IntroPricingOptin = () => {
     // never send to the CRM, so blank/spam submissions never reach analytics.
     if (isHoneypotFilled(honeypot)) {
       setSubmitted(true);
-      sessionStorage.setItem("intro_pricing_access", "granted");
-      setTimeout(() => {
-        window.location.href = SAAS_URL;
-      }, 1200);
       return;
     }
 
     // Block empty / invalid submissions from ever hitting the CRM.
-    if (!isValidOptinSubmission(name, email, "")) return;
+    if (!isValidOptinSubmission(name, email, "")) {
+      setError("Please add your name and a valid email address.");
+      return;
+    }
+
+    // Every question must be answered so the PDF is actually useful.
+    if (!isAnswersComplete(MAGNET.questions, answers)) {
+      setError(
+        "Answer the three questions above so we can personalise your PDF.",
+      );
+      return;
+    }
+
+    setError("");
 
     const trimmedName = name.trim();
     const firstSpace = trimmedName.indexOf(" ");
@@ -84,13 +104,12 @@ const IntroPricingOptin = () => {
       },
     };
 
-    postTrackingEvent(trackingPayload);
+    postTrackingEvent(trackingPayload, {
+      customFields: buildAnswerCustomFields(MAGNET.questions, answers),
+    });
 
     setSubmitted(true);
     sessionStorage.setItem("intro_pricing_access", "granted");
-    setTimeout(() => {
-      window.location.href = SAAS_URL;
-    }, 1200);
   };
 
   return (
@@ -156,15 +175,15 @@ const IntroPricingOptin = () => {
 
           <div className="rounded-2xl border-2 border-border/50 bg-card shadow-xl p-6 sm:p-8">
             {submitted ? (
-              <div className="py-8 text-center space-y-3">
-                <CheckCircle2 className="w-12 h-12 text-primary mx-auto animate-bounce" />
-                <h2 className="text-lg font-bold text-foreground">
-                  Pricing Unlocked! Redirecting...
-                </h2>
-                <p className="text-sm text-muted-foreground">
-                  Taking you straight to the intro plans...
-                </p>
-              </div>
+              <AnswersSuccess
+                magnet={MAGNET}
+                name={name}
+                email={email.trim()}
+                answers={answers}
+                continueHref={SAAS_URL}
+                continueLabel="Continue to Intro Pricing"
+                dense
+              />
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Honeypot — hidden from humans, bots fill it */}
@@ -213,6 +232,21 @@ const IntroPricingOptin = () => {
                     className="rounded-lg bg-background border-border focus:border-primary"
                   />
                 </div>
+
+                <QuestionFields
+                  questions={MAGNET.questions}
+                  answers={answers}
+                  onChange={(id, value) =>
+                    setAnswers((prev) => ({ ...prev, [id]: value }))
+                  }
+                  className="pt-1"
+                />
+
+                {error && (
+                  <p className="text-xs font-semibold text-destructive">
+                    {error}
+                  </p>
+                )}
 
                 <Button
                   type="submit"

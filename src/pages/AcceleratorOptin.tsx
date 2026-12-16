@@ -20,17 +20,28 @@ import {
   isHoneypotFilled,
 } from "@/lib/tracking";
 import { SEOHead } from "@/components/SEOHead";
+import { QuestionFields } from "@/components/leadmagnet/QuestionFields";
+import { AnswersSuccess } from "@/components/leadmagnet/AnswersSuccess";
+import {
+  LEAD_MAGNETS,
+  isAnswersComplete,
+  buildAnswerCustomFields,
+} from "@/lib/leadMagnet";
 
 const WAVING_MONSTER =
   "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/32b0721e-91f9-44c2-90ce-c170959627a0.png";
 const PAYMENT_LINK =
   "https://link.growthmonster.app/payment-link/6ae25be15b49394de8f57a5b";
 
+const MAGNET = LEAD_MAGNETS.accelerator;
+
 const AcceleratorOptin = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [honeypot, setHoneypot] = useState("");
 
@@ -41,15 +52,24 @@ const AcceleratorOptin = () => {
     // never send to the CRM, so blank/spam submissions never reach analytics.
     if (isHoneypotFilled(honeypot)) {
       setSubmitted(true);
-      sessionStorage.setItem("accelerator_access", "granted");
-      setTimeout(() => {
-        window.location.href = "/accelerator";
-      }, 1200);
       return;
     }
 
     // Block empty / invalid submissions from ever hitting the CRM.
-    if (!isValidOptinSubmission(name, email, phone)) return;
+    if (!isValidOptinSubmission(name, email, phone)) {
+      setError("Please add your name, a valid email and a phone number.");
+      return;
+    }
+
+    // Every question must be answered so the PDF is actually useful.
+    if (!isAnswersComplete(MAGNET.questions, answers)) {
+      setError(
+        "Answer the three questions above so we can personalise your PDF.",
+      );
+      return;
+    }
+
+    setError("");
 
     const trimmedName = name.trim();
     const firstSpace = trimmedName.indexOf(" ");
@@ -90,13 +110,12 @@ const AcceleratorOptin = () => {
       },
     };
 
-    postTrackingEvent(trackingPayload);
+    postTrackingEvent(trackingPayload, {
+      customFields: buildAnswerCustomFields(MAGNET.questions, answers),
+    });
 
     setSubmitted(true);
     sessionStorage.setItem("accelerator_access", "granted");
-    setTimeout(() => {
-      window.location.href = "/accelerator";
-    }, 1200);
   };
 
   return (
@@ -213,15 +232,15 @@ const AcceleratorOptin = () => {
           </DialogHeader>
 
           {submitted ? (
-            <div className="py-8 text-center space-y-3">
-              <CheckCircle2 className="w-12 h-12 text-primary mx-auto animate-bounce" />
-              <h3 className="text-lg font-bold text-foreground">
-                Thank you! Redirecting...
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                Sending your one-pager details now...
-              </p>
-            </div>
+            <AnswersSuccess
+              magnet={MAGNET}
+              name={name}
+              email={email.trim()}
+              answers={answers}
+              continueHref="/accelerator"
+              continueLabel="Continue to the Accelerator"
+              dense
+            />
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4 pt-2">
               {/* Honeypot — hidden from humans, bots fill it */}
@@ -282,6 +301,21 @@ const AcceleratorOptin = () => {
                   className="rounded-lg bg-background border-border focus:border-primary"
                 />
               </div>
+
+              <QuestionFields
+                questions={MAGNET.questions}
+                answers={answers}
+                onChange={(id, value) =>
+                  setAnswers((prev) => ({ ...prev, [id]: value }))
+                }
+                className="pt-1"
+              />
+
+              {error && (
+                <p className="text-xs font-semibold text-destructive">
+                  {error}
+                </p>
+              )}
 
               <Button
                 type="submit"

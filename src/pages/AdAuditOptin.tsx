@@ -15,8 +15,23 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
-import { postTrackingEvent, isValidOptinSubmission } from "@/lib/tracking";
+import {
+  postTrackingEvent,
+  isValidOptinSubmission,
+  getTrackingSessionId,
+  TRACKING_IDS,
+} from "@/lib/tracking";
 import { SEOHead } from "@/components/SEOHead";
+import { QuestionFields } from "@/components/leadmagnet/QuestionFields";
+import { AnswersSuccess } from "@/components/leadmagnet/AnswersSuccess";
+import {
+  LEAD_MAGNETS,
+  CUSTOM_FIELD_IDS,
+  isAnswersComplete,
+  buildAnswerCustomFields,
+} from "@/lib/leadMagnet";
+
+const MAGNET = LEAD_MAGNETS["ad-audit"];
 
 export const AdAuditOptin: React.FC = () => {
   const navigate = useNavigate();
@@ -25,6 +40,9 @@ export const AdAuditOptin: React.FC = () => {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [monthlySpend, setMonthlySpend] = useState("$2,500 - $10,000 / mo");
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [error, setError] = useState("");
+  const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [botTrap, setBotTrap] = useState("");
 
@@ -43,42 +61,59 @@ export const AdAuditOptin: React.FC = () => {
       return;
     }
 
+    if (!isAnswersComplete(MAGNET.questions, answers)) {
+      setError("Answer the three questions so we can personalise your PDF.");
+      return;
+    }
+
+    setError("");
     setIsSubmitting(true);
 
     try {
-      postTrackingEvent({
-        type: "external_form_submission",
-        timestamp: Date.now(),
-        formId: "ad-traffic-light-audit-optin",
-        formData: {
-          first_name: firstName.trim(),
-          last_name: lastName.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
+      postTrackingEvent(
+        {
+          type: "external_form_submission",
+          timestamp: Date.now(),
+          formId: "ad-traffic-light-audit-optin",
+          formData: {
+            first_name: firstName.trim(),
+            last_name: lastName.trim(),
+            email: email.trim(),
+            phone: phone.trim(),
+          },
+          formLabels: {
+            first_name: "First Name",
+            last_name: "Last Name",
+            email: "Email",
+            phone: "Phone",
+          },
+          url: window.location.href,
+          title: document.title,
+          path: window.location.pathname,
+          userAgent: navigator.userAgent,
+          trackingId: TRACKING_IDS.trackingId,
+          locationId: TRACKING_IDS.locationId,
+          projectId: TRACKING_IDS.projectId,
+          sessionId: getTrackingSessionId(),
+          properties: {
+            deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent)
+              ? "mobile"
+              : "desktop",
+            source: "ai_studio",
+            projectId: TRACKING_IDS.projectId,
+            formName: "Ad Performance Audit Optin",
+          },
         },
-        formLabels: {
-          first_name: "First Name",
-          last_name: "Last Name",
-          email: "Email",
-          phone: "Phone",
+        {
+          customFields: {
+            ...buildAnswerCustomFields(MAGNET.questions, answers),
+            [CUSTOM_FIELD_IDS.adSpend]: {
+              value: monthlySpend,
+              label: "Monthly Ad Spend",
+            },
+          },
         },
-        url: window.location.href,
-        title: document.title,
-        path: window.location.pathname,
-        userAgent: navigator.userAgent,
-        trackingId: "tk_c9eb03839611442b9162ed534f9d5684",
-        locationId: "uDrkCUWr9CIY1iBpi0Qc",
-        projectId: "1797406855886078559",
-        sessionId: crypto.randomUUID(),
-        properties: {
-          deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent)
-            ? "mobile"
-            : "desktop",
-          source: "ai_studio",
-          projectId: "1797406855886078559",
-          formName: "Ad Performance Audit Optin",
-        },
-      });
+      );
     } catch (err) {
       console.warn("Tracking failed:", err);
     }
@@ -89,10 +124,8 @@ export const AdAuditOptin: React.FC = () => {
       sessionStorage.setItem("ad_audit_email", email.trim());
     } catch {}
 
-    toast.success("Access Granted! Launching your Traffic Light Audit...");
-    setTimeout(() => {
-      navigate("/ad-audit");
-    }, 400);
+    setIsSubmitting(false);
+    setSubmitted(true);
   };
 
   return (
@@ -240,113 +273,144 @@ export const AdAuditOptin: React.FC = () => {
                   Get Instant Free Access
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-                  We'll instantly redirect you to the live Ad Audit Web App.
+                  Answer three quick questions and we'll build your personalised
+                  audit PDF.
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Honeypot field */}
-                <input
-                  type="text"
-                  name="website_audit_trap"
-                  value={botTrap}
-                  onChange={(e) => setBotTrap(e.target.value)}
-                  tabIndex={-1}
-                  autoComplete="off"
-                  className="hidden"
-                  aria-hidden="true"
+              {submitted ? (
+                <AnswersSuccess
+                  magnet={MAGNET}
+                  name={`${firstName} ${lastName}`.trim()}
+                  email={email.trim()}
+                  answers={answers}
+                  continueHref="/ad-audit"
+                  continueLabel="Continue to the Ad Audit App"
+                  dense
                 />
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Honeypot field */}
+                  <input
+                    type="text"
+                    name="website_audit_trap"
+                    value={botTrap}
+                    onChange={(e) => setBotTrap(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    className="hidden"
+                    aria-hidden="true"
+                  />
 
-                <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-semibold text-foreground/80 mb-1">
+                        First Name *
+                      </label>
+                      <Input
+                        type="text"
+                        required
+                        placeholder="Jane"
+                        value={firstName}
+                        onChange={(e) => setFirstName(e.target.value)}
+                        className="bg-background/80"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-foreground/80 mb-1">
+                        Last Name
+                      </label>
+                      <Input
+                        type="text"
+                        placeholder="Doe"
+                        value={lastName}
+                        onChange={(e) => setLastName(e.target.value)}
+                        className="bg-background/80"
+                      />
+                    </div>
+                  </div>
+
                   <div>
                     <label className="block text-xs font-semibold text-foreground/80 mb-1">
-                      First Name *
+                      Work Email *
                     </label>
                     <Input
-                      type="text"
+                      type="email"
                       required
-                      placeholder="Jane"
-                      value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
+                      placeholder="jane@company.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
                       className="bg-background/80"
                     />
                   </div>
+
                   <div>
                     <label className="block text-xs font-semibold text-foreground/80 mb-1">
-                      Last Name
+                      Phone Number *
                     </label>
                     <Input
-                      type="text"
-                      placeholder="Doe"
-                      value={lastName}
-                      onChange={(e) => setLastName(e.target.value)}
+                      type="tel"
+                      required
+                      placeholder="+1 (555) 000-0000"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
                       className="bg-background/80"
                     />
                   </div>
-                </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-foreground/80 mb-1">
-                    Work Email *
-                  </label>
-                  <Input
-                    type="email"
-                    required
-                    placeholder="jane@company.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="bg-background/80"
+                  <div>
+                    <label className="block text-xs font-semibold text-foreground/80 mb-1">
+                      Monthly Paid Ad Spend
+                    </label>
+                    <select
+                      value={monthlySpend}
+                      onChange={(e) => setMonthlySpend(e.target.value)}
+                      className="w-full h-10 px-3 rounded-md border border-input bg-background/80 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <option value="Under $2,500 / mo">
+                        Under $2,500 / mo
+                      </option>
+                      <option value="$2,500 - $10,000 / mo">
+                        $2,500 - $10,000 / mo
+                      </option>
+                      <option value="$10,000 - $30,000 / mo">
+                        $10,000 - $30,000 / mo
+                      </option>
+                      <option value="$30,000+ / mo">$30,000+ / mo</option>
+                    </select>
+                  </div>
+
+                  <QuestionFields
+                    questions={MAGNET.questions}
+                    answers={answers}
+                    onChange={(id, value) =>
+                      setAnswers((prev) => ({ ...prev, [id]: value }))
+                    }
+                    dense
+                    className="pt-1"
                   />
-                </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-foreground/80 mb-1">
-                    Phone Number *
-                  </label>
-                  <Input
-                    type="tel"
-                    required
-                    placeholder="+1 (555) 000-0000"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    className="bg-background/80"
-                  />
-                </div>
+                  {error && (
+                    <p className="text-[11px] font-semibold text-destructive">
+                      {error}
+                    </p>
+                  )}
 
-                <div>
-                  <label className="block text-xs font-semibold text-foreground/80 mb-1">
-                    Monthly Paid Ad Spend
-                  </label>
-                  <select
-                    value={monthlySpend}
-                    onChange={(e) => setMonthlySpend(e.target.value)}
-                    className="w-full h-10 px-3 rounded-md border border-input bg-background/80 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  <Button
+                    type="submit"
+                    size="lg"
+                    disabled={isSubmitting}
+                    className="w-full text-base font-bold shadow-lg shadow-primary/25 cursor-pointer mt-2"
                   >
-                    <option value="Under $2,500 / mo">Under $2,500 / mo</option>
-                    <option value="$2,500 - $10,000 / mo">
-                      $2,500 - $10,000 / mo
-                    </option>
-                    <option value="$10,000 - $30,000 / mo">
-                      $10,000 - $30,000 / mo
-                    </option>
-                    <option value="$30,000+ / mo">$30,000+ / mo</option>
-                  </select>
-                </div>
+                    {isSubmitting ? "Unlocking..." : "Launch Ad Audit Web App"}
+                  </Button>
 
-                <Button
-                  type="submit"
-                  size="lg"
-                  disabled={isSubmitting}
-                  className="w-full text-base font-bold shadow-lg shadow-primary/25 cursor-pointer mt-2"
-                >
-                  {isSubmitting ? "Unlocking..." : "Launch Ad Audit Web App"}
-                </Button>
-
-                <div className="flex items-center justify-center gap-2 text-[11px] text-muted-foreground pt-1">
-                  <Lock className="w-3.5 h-3.5 text-primary" />
-                  <span>Instant Access · No Credit Card · 100% Free</span>
-                </div>
-              </form>
+                  <div className="flex items-center justify-center gap-2 text-[11px] text-muted-foreground pt-1">
+                    <Lock className="w-3.5 h-3.5 text-primary" />
+                    <span>Instant Access · No Credit Card · 100% Free</span>
+                  </div>
+                </form>
+              )}
             </div>
           </div>
         </div>
