@@ -66,7 +66,29 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               alt="Growth Monster"
               className="w-10 h-10 object-contain"
             />
-            GROWTH<span className="text-primary">MONSTER</span>
+            {/* Hand-scrawled "my" sitting in front of the wordmark. */}
+            <span className="relative inline-flex items-baseline mr-1">
+              <span className="font-hand -rotate-[9deg] translate-y-[1px] text-[2rem] leading-none text-primary">
+                my
+              </span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 40 8"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute -bottom-[3px] left-0 h-[7px] w-full text-primary/70"
+                fill="none"
+              >
+                <path
+                  d="M1 5.5C8 2.5 16 6.5 24 4.5C30 3 35 5 39 3.5"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </span>
+            <span>
+              GROWTH<span className="text-primary">MONSTER</span>
+            </span>
           </a>
 
           {/* Desktop Nav */}

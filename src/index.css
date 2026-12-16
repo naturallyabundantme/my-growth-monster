@@ -101,3 +101,9 @@ All colors MUST be HSL.
     BlinkMacSystemFont,
     sans-serif;
 }
+
+/* Hand-written marker accent (the "my" scrawled onto the logo). */
+.font-hand {
+  font-family: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+  font-weight: 700;
+}
