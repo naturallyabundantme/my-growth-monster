@@ -29,25 +29,14 @@ const NAV_LINKS = [
   { label: "FAQ", href: `${PAGE}#faq` },
 ];
 
+// Mirrors the footer's Free Resources list exactly (same order, same links).
 const FREE_RESOURCES = [
-  {
-    heading: "With opt-in",
-    note: "Email unlocks the resource",
-    items: [
-      { label: "90-Day Growth Roadmap", href: "/roadmap-optin" },
-      { label: "5-Day Client Growth Challenge", href: "/challenge-optin" },
-      { label: "Ad Creative Performance", href: "/ad-audit-optin" },
-      { label: "Funnel Audit", href: "/funnel-audit-optin" },
-    ],
-  },
-  {
-    heading: "No opt-in",
-    note: "Use instantly, no email",
-    items: [
-      { label: "Growth Audit", href: `${PAGE}#growth-audit` },
-      { label: "Growth Plan", href: "/growth-plan" },
-    ],
-  },
+  { label: "Growth Audit", href: `${PAGE}#growth-audit` },
+  { label: "Growth Plan", href: "/growth-plan" },
+  { label: "Funnel Audit", href: "/funnel-audit-optin" },
+  { label: "90-Day Growth Roadmap", href: "/roadmap-optin" },
+  { label: "5-Day Client Growth Challenge", href: "/challenge-optin" },
+  { label: "Ad Creative Performance", href: "/ad-audit-optin" },
 ];
 
 export const Layout = ({ children }: { children: ReactNode }) => {
@@ -106,24 +95,19 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 Free Resources <ChevronDown className="h-4 w-4" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-64">
-                {FREE_RESOURCES.map((group, index) => (
-                  <div key={group.heading}>
-                    {index > 0 && <DropdownMenuSeparator />}
-                    <DropdownMenuLabel className="pb-1">
-                      <span className="block text-xs font-bold uppercase tracking-wider text-foreground">
-                        {group.heading}
-                      </span>
-                      <span className="block text-[11px] font-normal text-muted-foreground">
-                        {group.note}
-                      </span>
-                    </DropdownMenuLabel>
-                    {group.items.map((item) => (
-                      <DropdownMenuItem key={item.label} asChild>
-                        <a href={item.href} className="cursor-pointer">
-                          {item.label}
-                        </a>
-                      </DropdownMenuItem>
-                    ))}
+                <DropdownMenuLabel className="pb-1">
+                  <span className="block text-xs font-bold uppercase tracking-wider text-foreground">
+                    Free Resources
+                  </span>
+                </DropdownMenuLabel>
+                {FREE_RESOURCES.map((item, index) => (
+                  <div key={item.label}>
+                    {index === 2 && <DropdownMenuSeparator />}
+                    <DropdownMenuItem asChild>
+                      <a href={item.href} className="cursor-pointer">
+                        {item.label}
+                      </a>
+                    </DropdownMenuItem>
                   </div>
                 ))}
               </DropdownMenuContent>
@@ -165,25 +149,15 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   <span className="text-sm font-bold text-foreground uppercase tracking-wider">
                     Free Resources
                   </span>
-                  {FREE_RESOURCES.map((group) => (
-                    <div key={group.heading} className="flex flex-col gap-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                        {group.heading}
-                      </span>
-                      <span className="-mt-1 text-xs text-muted-foreground">
-                        {group.note}
-                      </span>
-                      {group.items.map((item) => (
-                        <SheetClose asChild key={item.label}>
-                          <a
-                            href={item.href}
-                            className="text-base font-medium transition-colors hover:text-primary text-muted-foreground"
-                          >
-                            {item.label}
-                          </a>
-                        </SheetClose>
-                      ))}
-                    </div>
+                  {FREE_RESOURCES.map((item) => (
+                    <SheetClose asChild key={item.label}>
+                      <a
+                        href={item.href}
+                        className="text-base font-medium transition-colors hover:text-primary text-muted-foreground"
+                      >
+                        {item.label}
+                      </a>
+                    </SheetClose>
                   ))}
                 </div>
 
