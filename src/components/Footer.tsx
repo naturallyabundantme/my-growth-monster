@@ -20,14 +20,11 @@ const LINKEDIN_URL = buildUtmUrl(
   { campaign: "footer-social", content: "linkedin" },
 );
 
-const OPT_IN_RESOURCES = [
+const RESOURCES = [
   { label: "90-Day Growth Roadmap", href: "/roadmap-optin" },
   { label: "5-Day Client Growth Challenge", href: "/challenge-optin" },
   { label: "Ad Creative Performance", href: "/ad-audit-optin" },
   { label: "Funnel Audit", href: "/funnel-audit-optin" },
-];
-
-const OPEN_RESOURCES = [
   { label: "Growth Audit", href: "/#growth-audit" },
   { label: "Growth Plan", href: "/growth-plan" },
 ];
@@ -39,7 +36,7 @@ const QUICK_LINKS = [
   { label: "Solution", href: "/#build" },
   { label: "Continuity", href: "/#continuity" },
   { label: "Results", href: "/#testimonials" },
-  { label: "Growth Session", href: BOOKING_LINK },
+  { label: "Book Audit", href: BOOKING_LINK },
   { label: "FAQ", href: "/#faq" },
 ];
 
@@ -110,42 +107,18 @@ export const Footer = () => (
           <h3 className="font-semibold text-lg mb-4 text-white">
             Free Resources
           </h3>
-          <div className="space-y-4 text-sm text-secondary-foreground/70">
-            <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-primary mb-2">
-                With opt-in
-              </h4>
-              <ul className="space-y-3">
-                {OPT_IN_RESOURCES.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      className="hover:text-primary transition-colors"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="pt-2 border-t border-border/20">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-primary mb-2">
-                No opt-in
-              </h4>
-              <ul className="space-y-3">
-                {OPEN_RESOURCES.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      className="hover:text-primary transition-colors"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <ul className="space-y-3 text-sm text-secondary-foreground/70">
+            {RESOURCES.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  className="hover:text-primary transition-colors"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div>
