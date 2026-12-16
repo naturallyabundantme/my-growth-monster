@@ -35,10 +35,10 @@ const OPEN_RESOURCES = [
 const QUICK_LINKS = [
   { label: "Why", href: "/#process" },
   { label: "Audit", href: "/#growth-audit" },
+  { label: "Plan", href: "/#build-plan" },
   { label: "Solution", href: "/#build" },
   { label: "Continuity", href: "/#continuity" },
   { label: "Results", href: "/#testimonials" },
-  { label: "Growth Plan", href: "/#build-plan" },
   { label: "Growth Session", href: BOOKING_LINK },
   { label: "FAQ", href: "/#faq" },
 ];
