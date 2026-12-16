@@ -47,7 +47,6 @@ const FREE_RESOURCES = [
       { label: "Online Growth Audit", href: `${PAGE}#growth-audit` },
       { label: "Growth Diagnostic Quiz", href: "/diagnostic" },
       { label: "Growth Plan Builder", href: "/growth-plan" },
-      { label: "Traffic Light Ad Audit", href: "/ad-audit" },
       { label: "Sales Funnel Audit", href: "/funnel-audit" },
     ],
   },
