@@ -66,7 +66,9 @@ export const PricingTracks = () => {
             </div>
 
             <div className="flex items-end gap-2 mb-2">
-              <span className="text-sm text-muted-foreground pb-2">starts at</span>
+              <span className="text-sm text-muted-foreground pb-2">
+                starts at
+              </span>
               <span className="text-5xl font-extrabold tracking-tight text-foreground font-display">
                 $2,000
               </span>
@@ -81,7 +83,9 @@ export const PricingTracks = () => {
               {BUILD_INCLUDES.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm">
                   <Check className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-                  <span className="text-foreground leading-relaxed">{item}</span>
+                  <span className="text-foreground leading-relaxed">
+                    {item}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -108,7 +112,9 @@ export const PricingTracks = () => {
                 <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
                   Track 02
                 </p>
-                <h3 className="text-2xl font-bold text-foreground">Growth OS</h3>
+                <h3 className="text-2xl font-bold text-foreground">
+                  Growth OS
+                </h3>
               </div>
             </div>
 
@@ -127,7 +133,9 @@ export const PricingTracks = () => {
               {SOFTWARE_INCLUDES.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm">
                   <Check className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-                  <span className="text-foreground leading-relaxed">{item}</span>
+                  <span className="text-foreground leading-relaxed">
+                    {item}
+                  </span>
                 </li>
               ))}
             </ul>

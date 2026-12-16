@@ -10,6 +10,7 @@ import { ArchitectureStack } from "@/components/mgm/ArchitectureStack";
 import { BuildTimeline } from "@/components/mgm/BuildTimeline";
 import { TeamBuild } from "@/components/mgm/TeamBuild";
 import { PricingTracks } from "@/components/mgm/PricingTracks";
+import { BuildPlanForm } from "@/components/mgm/BuildPlanForm";
 import { MY_GROWTH_MONSTER_FAQS, buildFaqSchema } from "@/lib/faqSchema";
 import {
   ArrowRight,
@@ -193,7 +194,8 @@ const MyGrowthMonster = () => {
                   program
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Users className="h-4 w-4 text-primary" /> Team hired & trained
+                  <Users className="h-4 w-4 text-primary" /> Team hired &
+                  trained
                 </span>
                 <span className="flex items-center gap-1.5">
                   <ShieldCheck className="h-4 w-4 text-primary" /> You own
@@ -360,19 +362,19 @@ const MyGrowthMonster = () => {
             </span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-9">
-            Book a Growth Audit and we'll map the system we'd build for your
-            business — and the team we'd train to run it.
+            Tell us where you want to start and we'll map the system we'd build
+            for your business — and the team we'd train to run it.
           </p>
-          <Button
-            size="lg"
-            asChild
-            className="rounded-full text-base px-8 py-6 shadow-[0_0_30px_-5px_hsl(var(--primary))] hover:shadow-[0_0_40px_-5px_hsl(var(--primary))] transition-all font-semibold"
-          >
-            <a href={BOOKING_LINK}>
+          <BuildPlanForm />
+          <p className="mt-8 text-sm text-muted-foreground">
+            Prefer to talk it through?{" "}
+            <a
+              href={BOOKING_LINK}
+              className="font-semibold text-primary underline-offset-4 hover:underline"
+            >
               Book a Growth Audit
-              <ArrowRight className="ml-2 h-4 w-4" />
             </a>
-          </Button>
+          </p>
         </div>
       </section>
     </div>

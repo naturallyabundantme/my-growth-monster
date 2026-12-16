@@ -5,37 +5,61 @@ const PHASES = [
     month: "Month 01",
     title: "Audit & architecture",
     copy: "We map your funnel from click to close, audit your data, and draw the blueprint for the system we're going to build.",
-    deliverables: ["Growth diagnostic", "System architecture map", "90-day build plan"],
+    deliverables: [
+      "Growth diagnostic",
+      "System architecture map",
+      "90-day build plan",
+    ],
   },
   {
     month: "Month 02",
     title: "Foundation build",
     copy: "Tracking, CRM, pipelines and attribution go in first — so every dollar and every lead is measured from day one.",
-    deliverables: ["CRM & pipeline build", "Tracking & attribution", "Core automations"],
+    deliverables: [
+      "CRM & pipeline build",
+      "Tracking & attribution",
+      "Core automations",
+    ],
   },
   {
     month: "Month 03",
     title: "Acquisition live",
     copy: "We launch your acquisition engine — offers, creative, landing pages and campaigns — inside your own accounts.",
-    deliverables: ["Offer & funnel build", "Campaign launch", "Speed-to-lead follow-up"],
+    deliverables: [
+      "Offer & funnel build",
+      "Campaign launch",
+      "Speed-to-lead follow-up",
+    ],
   },
   {
     month: "Month 04",
     title: "Automate & optimize",
     copy: "We wire the follow-up, nurture and reporting loops, then tune the machine against real conversion data.",
-    deliverables: ["Nurture sequences", "AI agents & reporting", "Conversion optimisation"],
+    deliverables: [
+      "Nurture sequences",
+      "AI agents & reporting",
+      "Conversion optimisation",
+    ],
   },
   {
     month: "Month 05",
     title: "Hire & train your team",
     copy: "We write the role scorecards, sit in on interviews, and train your people on the system they're about to own.",
-    deliverables: ["Role scorecards & hiring", "Hands-on training", "SOP library"],
+    deliverables: [
+      "Role scorecards & hiring",
+      "Hands-on training",
+      "SOP library",
+    ],
   },
   {
     month: "Month 06",
     title: "Handover & operate",
     copy: "Your team runs the machine. We shadow, certify and move into ongoing 1-1s with them — you don't need to attend.",
-    deliverables: ["Team certification", "Ownership handover", "Ongoing 1-1 cadence"],
+    deliverables: [
+      "Team certification",
+      "Ownership handover",
+      "Ongoing 1-1 cadence",
+    ],
   },
 ];
 
