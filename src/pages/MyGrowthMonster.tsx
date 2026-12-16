@@ -1,0 +1,382 @@
+import { Button } from "@/components/ui/button";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { SEOHead } from "@/components/SEOHead";
+import { ArchitectureStack } from "@/components/mgm/ArchitectureStack";
+import { BuildTimeline } from "@/components/mgm/BuildTimeline";
+import { TeamBuild } from "@/components/mgm/TeamBuild";
+import { PricingTracks } from "@/components/mgm/PricingTracks";
+import { MY_GROWTH_MONSTER_FAQS, buildFaqSchema } from "@/lib/faqSchema";
+import {
+  ArrowRight,
+  Check,
+  Database,
+  Magnet,
+  MousePointerClick,
+  Workflow,
+  Bot,
+  BookOpenCheck,
+  CalendarClock,
+  Users,
+  ShieldCheck,
+  Sparkles,
+  Minus,
+} from "lucide-react";
+
+const BOOKING_LINK =
+  "https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu";
+
+const MODULES = [
+  {
+    icon: Database,
+    title: "Data & attribution",
+    copy: "One source of truth. Tracking, UTMs, call and lead attribution wired so you know what every dollar returns.",
+  },
+  {
+    icon: Magnet,
+    title: "Acquisition engine",
+    copy: "Offers, creative, landing pages and campaigns built to produce qualified conversations predictably.",
+  },
+  {
+    icon: MousePointerClick,
+    title: "Conversion & follow-up",
+    copy: "Speed-to-lead, nurture sequences and booking flows that stop good leads from going cold.",
+  },
+  {
+    icon: Workflow,
+    title: "CRM & pipeline ops",
+    copy: "Pipelines, stages, tasks and handoffs designed so nothing depends on someone remembering.",
+  },
+  {
+    icon: Bot,
+    title: "AI agents & reporting",
+    copy: "Agents that qualify, follow up and surface the numbers that matter — decisions, not dashboards.",
+  },
+  {
+    icon: BookOpenCheck,
+    title: "SOPs & training library",
+    copy: "Every process documented and recorded, so your team can run the machine without us.",
+  },
+];
+
+const COMPARE = [
+  {
+    label: "Rent an agency",
+    tone: "muted" as const,
+    points: [
+      "Growth lives in their accounts",
+      "You pay forever for execution",
+      "Your team never learns the system",
+      "Leaving means starting over",
+    ],
+  },
+  {
+    label: "Hire in-house",
+    tone: "muted" as const,
+    points: [
+      "Expensive to hire and train",
+      "Months of trial and error",
+      "No blueprint to build from",
+      "Hard to know who to hire first",
+    ],
+  },
+  {
+    label: "My Growth Monster",
+    tone: "primary" as const,
+    points: [
+      "Architected and built in your accounts",
+      "We hire and train your team for you",
+      "6-month program, then you own it",
+      "Ongoing 1-1s with your team, not you",
+    ],
+  },
+];
+
+const MyGrowthMonster = () => {
+  return (
+    <div className="w-full bg-background selection:bg-primary/20">
+      <SEOHead
+        title="My Growth Monster — In-House Growth System Architecture"
+        description="We architect, build and staff your self-improving growth system. A 6-month in-house program from $2,000/mo — or the $197/mo software, learning hub and support portal."
+        canonical="/my-growth-monster"
+        schemaJson={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: "My Growth Monster — Self-Improving Growth System Architecture & Engineering",
+            serviceType:
+              "In-house growth system architecture, engineering, hiring and training",
+            provider: {
+              "@type": "Organization",
+              name: "Growth Monster",
+              url: "https://growthmonster.org",
+            },
+            areaServed: "Worldwide",
+            description:
+              "We build your growth systems for you in-house, hire and train your team, and hand over your own self-improving growth machine after a 6-month program.",
+            offers: [
+              {
+                "@type": "Offer",
+                name: "Growth Machine Build",
+                priceCurrency: "USD",
+                price: "2000",
+                description:
+                  "6-month in-house growth system build, hiring and training, with ongoing 1-1s with your team. Starts at $2,000/mo.",
+              },
+              {
+                "@type": "Offer",
+                name: "Growth OS",
+                priceCurrency: "USD",
+                price: "197",
+                description:
+                  "Software, learning hub, resource library, support portal and monthly accountability calls.",
+              },
+            ],
+          },
+          buildFaqSchema(MY_GROWTH_MONSTER_FAQS),
+        ]}
+      />
+
+      {/* Hero */}
+      <section className="relative pt-20 pb-16 md:pt-28 md:pb-24 overflow-hidden border-b border-border/40">
+        <div className="absolute inset-0 bg-background bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,hsl(var(--primary)/0.15),transparent)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.5)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.5)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_60%,transparent_100%)]" />
+
+        <div className="container relative z-10 mx-auto px-4 max-w-6xl">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div>
+              <div className="inline-flex items-center justify-center px-4 py-1.5 mb-6 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
+                <Sparkles className="w-4 h-4 mr-2" />
+                My Growth Monster · System Architect & Engineering
+              </div>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.08] mb-6 tracking-tight text-foreground font-display">
+                We architect and engineer your{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
+                  self-improving growth system
+                </span>
+              </h1>
+              <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
+                Growth Monster is your in-house growth architect and engineering
+                department. We build the systems for you, hire and train your
+                team, and hand over your own growth machine in 6 months — then
+                keep coaching your team so it keeps improving.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-8">
+                <Button
+                  size="lg"
+                  asChild
+                  className="rounded-full text-base px-8 py-6 shadow-[0_0_30px_-5px_hsl(var(--primary))] hover:shadow-[0_0_40px_-5px_hsl(var(--primary))] transition-all font-semibold"
+                >
+                  <a href={BOOKING_LINK}>
+                    Book a Growth Audit
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  asChild
+                  className="rounded-full text-base px-8 py-6 font-semibold border-primary/20 bg-background/50 backdrop-blur-sm hover:bg-primary/10 hover:text-primary"
+                >
+                  <a href="#pricing">See the two ways to start</a>
+                </Button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground font-medium">
+                <span className="flex items-center gap-1.5">
+                  <CalendarClock className="h-4 w-4 text-primary" /> 6-month
+                  program
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Users className="h-4 w-4 text-primary" /> Team hired & trained
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <ShieldCheck className="h-4 w-4 text-primary" /> You own
+                  everything
+                </span>
+              </div>
+            </div>
+
+            <ArchitectureStack />
+          </div>
+        </div>
+      </section>
+
+      {/* The shift */}
+      <section className="py-16 md:py-24 border-b border-border/40">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="text-center mb-14">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-foreground font-display">
+              Stop renting growth.{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
+                Own the machine.
+              </span>
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Agencies rent you results. Hiring in-house is a gamble. We build
+              the system and the team that runs it — inside your business.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {COMPARE.map((col) => (
+              <div
+                key={col.label}
+                className={
+                  col.tone === "primary"
+                    ? "relative rounded-3xl border-2 border-primary bg-card p-8 shadow-xl"
+                    : "rounded-3xl border border-border/50 bg-secondary/5 p-8"
+                }
+              >
+                {col.tone === "primary" && (
+                  <div className="absolute -top-3 left-8 rounded-full bg-primary px-4 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground">
+                    The difference
+                  </div>
+                )}
+                <h3 className="text-xl font-bold text-foreground mb-5">
+                  {col.label}
+                </h3>
+                <ul className="space-y-3">
+                  {col.points.map((p) => (
+                    <li key={p} className="flex items-start gap-3 text-sm">
+                      {col.tone === "primary" ? (
+                        <Check className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+                      ) : (
+                        <Minus className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
+                      )}
+                      <span
+                        className={
+                          col.tone === "primary"
+                            ? "text-foreground leading-relaxed"
+                            : "text-muted-foreground leading-relaxed"
+                        }
+                      >
+                        {p}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* What we engineer */}
+      <section className="py-16 md:py-24 bg-secondary/5 border-b border-border/40">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="text-center mb-14">
+            <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-primary mb-5">
+              What we build
+            </span>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-foreground font-display">
+              Six layers of your{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
+                growth system
+              </span>
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              We engineer the whole stack — not one campaign or one funnel. Each
+              layer is built in your accounts, documented, and handed to your
+              team.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {MODULES.map((m) => (
+              <div
+                key={m.title}
+                className="group rounded-2xl border border-border/50 bg-card p-7 transition-all hover:border-primary/40 hover:shadow-md"
+              >
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 transition-transform group-hover:scale-110">
+                  <m.icon className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-lg font-bold text-foreground mb-2">
+                  {m.title}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {m.copy}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <BuildTimeline />
+      <TeamBuild />
+      <PricingTracks />
+
+      {/* FAQ */}
+      <section className="py-16 md:py-24 border-b border-border/40">
+        <div className="container mx-auto px-4 max-w-3xl">
+          <div className="text-center mb-14">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-foreground font-display">
+              Frequently asked questions
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              Straight answers about the program, the team and the pricing.
+            </p>
+          </div>
+          <Accordion type="single" collapsible className="w-full space-y-4">
+            {MY_GROWTH_MONSTER_FAQS.map((f, i) => (
+              <AccordionItem
+                key={i}
+                value={`item-${i}`}
+                className="bg-card border border-border/50 rounded-2xl px-2 overflow-hidden"
+              >
+                <AccordionTrigger className="text-left font-semibold text-lg hover:text-primary px-4 py-5">
+                  <span className="flex items-center gap-3">
+                    <ShieldCheck className="h-5 w-5 text-primary shrink-0" />
+                    {f.q}
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground leading-relaxed text-base px-4 pb-5">
+                  {f.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-20 md:py-28 relative overflow-hidden">
+        <div className="absolute inset-0 bg-background bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,hsl(var(--primary)/0.15),transparent)]" />
+        <div className="container relative z-10 mx-auto px-4 text-center max-w-3xl">
+          <div className="inline-flex items-center justify-center px-4 py-1.5 mb-6 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
+            <Sparkles className="w-4 h-4 mr-2" />
+            Build it in-house
+          </div>
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight text-foreground font-display">
+            Your own growth machine.{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
+              Built in 6 months.
+            </span>
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-9">
+            Book a Growth Audit and we'll map the system we'd build for your
+            business — and the team we'd train to run it.
+          </p>
+          <Button
+            size="lg"
+            asChild
+            className="rounded-full text-base px-8 py-6 shadow-[0_0_30px_-5px_hsl(var(--primary))] hover:shadow-[0_0_40px_-5px_hsl(var(--primary))] transition-all font-semibold"
+          >
+            <a href={BOOKING_LINK}>
+              Book a Growth Audit
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </a>
+          </Button>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default MyGrowthMonster;

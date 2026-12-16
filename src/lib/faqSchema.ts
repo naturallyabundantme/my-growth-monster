@@ -108,6 +108,41 @@ export const GROWTH_AUDIT_FAQS: FaqItem[] = [
   },
 ];
 
+export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
+  {
+    q: "What exactly is My Growth Monster?",
+    a: "It's our done-for-you growth system architecture and engineering service. We design the growth system your business needs, build it inside your accounts, hire and train your in-house team to run it, and hand over your own growth machine at the end of a 6-month program.",
+  },
+  {
+    q: "What happens during the 6-month program?",
+    a: "We move through six phases: audit and architecture, foundation build, launching acquisition, automating and optimising, hiring and training your team, then handover. By month six your team runs the machine and you own everything — accounts, data, SOPs and training library.",
+  },
+  {
+    q: "Do you really hire and train our team?",
+    a: "Yes. We define the roles and scorecards, help you source and interview candidates, then train your people inside your live system with SOPs and recorded walkthroughs. We certify them before handover so you know the capability stays in your business.",
+  },
+  {
+    q: "What does the ongoing support look like after 6 months?",
+    a: "We continue with ongoing 1-1s with your team. You don't need to attend — your team is running things now. The sessions are for them: reviewing numbers, solving bottlenecks and keeping the system improving.",
+  },
+  {
+    q: "How much does it cost?",
+    a: "The 6-month Growth Machine Build starts at $2,000/mo. If you just want the software, learning hub, resource library, support portal and monthly accountability calls, that's $197/mo.",
+  },
+  {
+    q: "What's included in the $197/mo option?",
+    a: "The Growth Monster software (CRM, automations and AI), the learning hub, the resource library, the support portal and monthly accountability calls. It's the same stack that powers every build — you run it yourself.",
+  },
+  {
+    q: "Do I own the system when it's done?",
+    a: "Yes. Everything we build lives in your accounts and belongs to you — pipelines, automations, data, SOPs and training library. You're never renting your growth.",
+  },
+  {
+    q: "How do we get started?",
+    a: "Book a Growth Audit. We'll review your funnel, map the system we'd build for your business, and confirm whether the 6-month build or the $197/mo Growth OS is the right place to start.",
+  },
+];
+
 /**
  * Build a schema.org FAQPage JSON-LD object from a list of Q&As.
  */

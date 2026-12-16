@@ -23,6 +23,7 @@ import IntroPricing from "./pages/IntroPricing";
 import Diagnostic from "./pages/Diagnostic";
 import GrowthPlan from "./pages/GrowthPlan";
 import ProcessPage from "./pages/Process";
+import MyGrowthMonster from "./pages/MyGrowthMonster";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -64,6 +65,14 @@ const App = () => (
             element={
               <Layout>
                 <GrowthPlan />
+              </Layout>
+            }
+          />
+          <Route
+            path="/my-growth-monster"
+            element={
+              <Layout>
+                <MyGrowthMonster />
               </Layout>
             }
           />
