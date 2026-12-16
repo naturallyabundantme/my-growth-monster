@@ -79,7 +79,8 @@ export const GrowthBottleneckAudit = () => {
 
           <div className="space-y-3 mb-9">
             {result.scored.map((s) => {
-              const isBottleneck = s.id === result.bottleneckId;
+              const isBottleneck =
+                result.hasBottleneck && s.id === result.bottleneckId;
               return (
                 <div key={s.id} className="flex items-center gap-3">
                   <s.icon
@@ -110,31 +111,79 @@ export const GrowthBottleneckAudit = () => {
             })}
           </div>
 
-          <div className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6 md:p-7">
-            <div className="mb-3 flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-destructive" />
-              <span className="font-mono text-xs uppercase tracking-widest text-destructive">
-                Your bottleneck
-              </span>
+          {result.hasBottleneck ? (
+            <div className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6 md:p-7">
+              <div className="mb-3 flex items-center gap-2">
+                <AlertTriangle className="h-5 w-5 text-destructive" />
+                <span className="font-mono text-xs uppercase tracking-widest text-destructive">
+                  Your bottleneck
+                </span>
+              </div>
+              <h4 className="text-xl md:text-2xl font-bold text-foreground mb-2">
+                {result.bottleneckTitle}
+              </h4>
+              <p className="text-sm leading-relaxed text-muted-foreground mb-5">
+                {result.bottleneckWhy}
+              </p>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-foreground">
+                Fix this first
+              </p>
+              <ul className="space-y-2.5">
+                {result.fixes.map((fix) => (
+                  <li key={fix} className="flex items-start gap-2.5 text-sm">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span className="leading-relaxed text-foreground">
+                      {fix}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 border-t border-destructive/20 pt-3 text-xs text-muted-foreground">
+                Built in the program:{" "}
+                <span className="font-semibold text-foreground">
+                  {result.bottleneckPhase}
+                </span>
+              </p>
             </div>
-            <h4 className="text-xl md:text-2xl font-bold text-foreground mb-2">
-              {result.bottleneckTitle}
-            </h4>
-            <p className="text-sm leading-relaxed text-muted-foreground mb-5">
-              {result.bottleneckWhy}
-            </p>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-foreground">
-              Fix this first
-            </p>
-            <ul className="space-y-2.5">
-              {result.fixes.map((fix) => (
-                <li key={fix} className="flex items-start gap-2.5 text-sm">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  <span className="leading-relaxed text-foreground">{fix}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          ) : (
+            <div className="rounded-2xl border border-primary/30 bg-primary/5 p-6 md:p-7">
+              <div className="mb-3 flex items-center gap-2">
+                <CheckCircle2 className="h-5 w-5 text-primary" />
+                <span className="font-mono text-xs uppercase tracking-widest text-primary">
+                  No critical bottleneck
+                </span>
+              </div>
+              <h4 className="text-xl md:text-2xl font-bold text-foreground mb-2">
+                {result.bottleneckTitle}
+              </h4>
+              <p className="text-sm leading-relaxed text-muted-foreground mb-5">
+                {result.bottleneckWhy}
+              </p>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-foreground">
+                Next move
+              </p>
+              <ul className="space-y-2.5">
+                {result.fixes.map((fix) => (
+                  <li key={fix} className="flex items-start gap-2.5 text-sm">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span className="leading-relaxed text-foreground">
+                      {fix}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 border-t border-primary/20 pt-3 text-xs text-muted-foreground">
+                Thinnest layer:{" "}
+                <span className="font-semibold text-foreground">
+                  {result.bottleneckLabel}
+                </span>{" "}
+                · built in{" "}
+                <span className="font-semibold text-foreground">
+                  {result.bottleneckPhase}
+                </span>
+              </p>
+            </div>
+          )}
 
           {result.secondaryLabels.length > 0 && (
             <p className="mt-5 text-sm text-muted-foreground">
@@ -167,8 +216,9 @@ export const GrowthBottleneckAudit = () => {
             </Button>
           </div>
           <p className="mt-4 text-xs text-muted-foreground">
-            Your audit results are attached to the plan request — we'll map the
-            machine around {bottleneck?.label.toLowerCase()} first.
+            {result.hasBottleneck
+              ? `Your audit results are attached to the plan request — we'll map the machine around ${bottleneck?.label.toLowerCase()} first.`
+              : "Your audit results are attached to the plan request — we'll map the capacity plan around your thinnest layer first."}
           </p>
 
           <button

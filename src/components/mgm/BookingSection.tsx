@@ -15,7 +15,11 @@ import {
   postTrackingEvent,
   TRACKING_IDS,
 } from "@/lib/tracking";
-import { useAuditResult } from "@/lib/growthAudit";
+import {
+  auditFocusLine,
+  auditFocusShort,
+  useAuditResult,
+} from "@/lib/growthAudit";
 import { buildResearchBrief } from "@/lib/researchBrief";
 
 const BOOKING_API_URL = "https://backend.leadconnectorhq.com";
@@ -177,7 +181,7 @@ export const BookingSection = () => {
             ? {
                 audit_health_score: `${audit.overall}/100`,
                 audit_health: audit.health.label,
-                audit_bottleneck: `${audit.bottleneckLabel} — ${audit.bottleneckTitle}`,
+                audit_bottleneck: auditFocusLine(audit),
                 audit_secondary: audit.secondaryLabels.length
                   ? audit.secondaryLabels.join(", ")
                   : "None",
@@ -223,7 +227,7 @@ export const BookingSection = () => {
           source: "ai_studio",
           projectId: TRACKING_IDS.projectId,
           formName: audit
-            ? `Growth Audit Session Booked (${audit.bottleneckLabel} bottleneck)`
+            ? `Growth Audit Session Booked (${auditFocusShort(audit)})`
             : "Growth Audit Session Booked",
         },
       });
@@ -247,7 +251,7 @@ export const BookingSection = () => {
           {dayLabel(booked.slice(0, 10))} at {timeLabel(booked)} (
           {getBrowserTimezone()}).{" "}
           {audit
-            ? `Your audit and the ${audit.bottleneckLabel.toLowerCase()} research brief are attached — the agents research, we QC/QA the findings, and you walk in to the session with the plan ready.`
+            ? `Your audit and the ${auditFocusShort(audit).toLowerCase()} research brief are attached — the agents research, we QC/QA the findings, and you walk in to the session with the plan ready.`
             : "We'll email your intake form before we meet."}
         </p>
       </div>
@@ -271,7 +275,11 @@ export const BookingSection = () => {
           {audit && (
             <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">
               <CheckCircle2 className="h-3.5 w-3.5" />
-              Audit attached — {audit.bottleneckLabel} ({audit.overall}/100)
+              Audit attached —{" "}
+              {audit.hasBottleneck
+                ? audit.bottleneckLabel
+                : "no critical bottleneck"}{" "}
+              ({audit.overall}/100)
             </p>
           )}
         </div>

@@ -44,7 +44,12 @@ export const ReinforceStep = ({
           value={`${audit.overall}/100 · ${audit.health.label}`}
         />
       )}
-      {audit && <RecapRow label="Bottleneck" value={audit.bottleneckLabel} />}
+      {audit && (
+        <RecapRow
+          label={audit.hasBottleneck ? "Bottleneck" : "Thinnest layer"}
+          value={audit.bottleneckLabel}
+        />
+      )}
       <RecapRow label="Stuck for" value={painDuration} />
       <RecapRow
         label="Already tried"

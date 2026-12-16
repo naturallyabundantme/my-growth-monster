@@ -3,7 +3,11 @@ import {
   getTrackingSessionId,
   TRACKING_IDS,
 } from "@/lib/tracking";
-import type { AuditResult } from "@/lib/growthAudit";
+import {
+  auditFocusLine,
+  auditFocusShort,
+  type AuditResult,
+} from "@/lib/growthAudit";
 import { buildResearchBrief } from "@/lib/researchBrief";
 import { buildCloserSummary, type CloserAnswers } from "@/lib/closerFramework";
 
@@ -61,7 +65,7 @@ export const submitCloserSurvey = ({
     ? {
         audit_health_score: `${audit.overall}/100`,
         audit_health: audit.health.label,
-        audit_bottleneck: `${audit.bottleneckLabel} — ${audit.bottleneckTitle}`,
+        audit_bottleneck: auditFocusLine(audit),
         audit_secondary:
           audit.secondaryLabels.length > 0
             ? audit.secondaryLabels.join(", ")
@@ -127,7 +131,7 @@ export const submitCloserSurvey = ({
         source: "ai_studio",
         projectId: TRACKING_IDS.projectId,
         formName: audit
-          ? `My Growth Monster — CLOSER Survey (${audit.bottleneckLabel} bottleneck)`
+          ? `My Growth Monster — CLOSER Survey (${auditFocusShort(audit)})`
           : "My Growth Monster — CLOSER Survey",
       },
     },

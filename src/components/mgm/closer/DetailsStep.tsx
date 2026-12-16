@@ -7,7 +7,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Activity, AlertTriangle, Bot, ClipboardCheck } from "lucide-react";
+import {
+  Activity,
+  AlertTriangle,
+  Bot,
+  CheckCircle2,
+  ClipboardCheck,
+} from "lucide-react";
 import type { AuditResult } from "@/lib/growthAudit";
 import type { InterestOption } from "@/lib/closerFramework";
 
@@ -157,16 +163,26 @@ export const DetailsStep = ({
           </span>
         </div>
         <p className="mt-2.5 flex items-start gap-2 text-sm font-semibold text-foreground">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+          {audit.hasBottleneck ? (
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+          ) : (
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          )}
           <span>
-            {audit.bottleneckLabel}
+            {audit.hasBottleneck
+              ? audit.bottleneckLabel
+              : "No critical bottleneck"}
             <span className="block text-xs font-normal text-muted-foreground">
-              {audit.bottleneckTitle}
+              {audit.hasBottleneck
+                ? audit.bottleneckTitle
+                : `Thinnest layer: ${audit.bottleneckLabel} · ${audit.bottleneckPhase}`}
             </span>
           </span>
         </p>
         <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
-          <span className="font-semibold text-foreground">Fix first:</span>{" "}
+          <span className="font-semibold text-foreground">
+            {audit.hasBottleneck ? "Fix first:" : "Next move:"}
+          </span>{" "}
           {audit.fixes[0]}
         </p>
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-muted-foreground">

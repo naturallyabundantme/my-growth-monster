@@ -1,4 +1,4 @@
-import type { AuditResult } from "@/lib/growthAudit";
+import { auditFocusLine, type AuditResult } from "@/lib/growthAudit";
 
 /* ------------------------------------------------------------------ */
 /* 1. "I'm interested in" — options built from the audit result        */
@@ -33,19 +33,27 @@ export const buildInterestOptions = (
 ): InterestOption[] => {
   if (!audit) return DEFAULT_INTEREST_OPTIONS;
 
-  const options: InterestOption[] = [
-    {
+  const options: InterestOption[] = [];
+
+  if (audit.hasBottleneck) {
+    options.push({
       value: `Start with my bottleneck — ${audit.bottleneckLabel}`,
       hint: `Recommended from your audit: ${audit.bottleneckTitle}`,
-    },
-  ];
+    });
 
-  if (audit.secondaryLabels.length > 0) {
+    if (audit.secondaryLabels.length > 0) {
+      options.push({
+        value: `Fix my secondary constraints — ${audit.secondaryLabels
+          .slice(0, 2)
+          .join(" + ")}`,
+        hint: "The next layers your audit flagged as constraining growth.",
+      });
+    }
+  } else {
+    // Nothing is broken — the audit points at capacity, not repair.
     options.push({
-      value: `Fix my secondary constraints — ${audit.secondaryLabels
-        .slice(0, 2)
-        .join(" + ")}`,
-      hint: "The next layers your audit flagged as constraining growth.",
+      value: `Scale what's working — ${audit.bottleneckLabel} is my thinnest layer`,
+      hint: `Your audit found no critical bottleneck (${audit.overall}/100). The next move is capacity, starting with ${audit.bottleneckLabel.toLowerCase()}.`,
     });
   }
 
@@ -131,15 +139,27 @@ const BOTTLENECK_PAIN_LABEL: Record<string, PainLabel> = {
   },
 };
 
+const FALLBACK_PAIN_LABEL: PainLabel = {
+  label: "You're not short on effort. You're short on a system.",
+  meaning:
+    "The work is happening, but it isn't connected — so the same problems keep coming back.",
+};
+
+const SCALE_PAIN_LABEL: PainLabel = {
+  label: "You're not broken — you're capped.",
+  meaning:
+    "Nothing in the machine is failing, so the next gain comes from capacity and leverage, not from fixing a leak.",
+};
+
 export const buildPainLabel = (
   audit: AuditResult | null,
   painTarget: string,
 ): PainLabel => {
-  const resolved = (audit && BOTTLENECK_PAIN_LABEL[audit.bottleneckId]) || {
-    label: "You're not short on effort. You're short on a system.",
-    meaning:
-      "The work is happening, but it isn't connected — so the same problems keep coming back.",
-  };
+  const resolved = !audit
+    ? FALLBACK_PAIN_LABEL
+    : audit.hasBottleneck
+      ? (BOTTLENECK_PAIN_LABEL[audit.bottleneckId] ?? FALLBACK_PAIN_LABEL)
+      : SCALE_PAIN_LABEL;
 
   const target = painTarget.trim().replace(/\.$/, "");
   if (!target) return resolved;
@@ -447,8 +467,11 @@ const OPPORTUNITY: Record<string, OpportunityPoint[]> = {
 
 export const buildOpportunityPoints = (
   audit: AuditResult | null,
-): OpportunityPoint[] =>
-  (audit && OPPORTUNITY[audit.bottleneckId]) || DEFAULT_OPPORTUNITY;
+): OpportunityPoint[] => {
+  // With no bottleneck the pitch is capacity and leverage, not repair.
+  if (!audit || !audit.hasBottleneck) return DEFAULT_OPPORTUNITY;
+  return OPPORTUNITY[audit.bottleneckId] ?? DEFAULT_OPPORTUNITY;
+};
 
 /* ------------------------------------------------------------------ */
 /* 6. E — Explain away concerns                                        */
@@ -535,7 +558,7 @@ export const buildCloserSummary = (
     "GROWTH MONSTER — CLOSER SALES SURVEY",
     `Interest: ${answers.interest}`,
     audit
-      ? `Audit: ${audit.overall}/100 · ${audit.health.label} · bottleneck ${audit.bottleneckLabel}`
+      ? `Audit: ${audit.overall}/100 · ${audit.health.label} · ${auditFocusLine(audit)}`
       : "Audit: not taken",
     "",
     "C — CLARIFY PAIN",

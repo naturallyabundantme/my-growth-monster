@@ -6,7 +6,11 @@ import {
   HONEYPOT_FIELD,
   isHoneypotFilled,
 } from "@/lib/tracking";
-import { useAuditResult } from "@/lib/growthAudit";
+import {
+  auditFocusLine,
+  auditFocusShort,
+  useAuditResult,
+} from "@/lib/growthAudit";
 import {
   buildInterestOptions,
   buildPainLabel,
@@ -181,15 +185,15 @@ export const CloserSurvey = () => {
         <p className="leading-relaxed text-muted-foreground">
           Thanks {name.trim().split(" ")[0] || "there"} — your brief is queued.
           The agents are researching{" "}
-          {audit ? audit.bottleneckLabel.toLowerCase() : "your bottleneck"}{" "}
-          first, a strategist QC/QA's the findings, then we'll be in touch to
-          walk it through with you.
+          {audit ? auditFocusShort(audit) : "your bottleneck"} first, a
+          strategist QC/QA's the findings, then we'll be in touch to walk it
+          through with you.
         </p>
         {audit && (
           <p className="mt-3 text-xs text-muted-foreground">
             Attached to your request: audit score {audit.overall}/100 ·{" "}
-            {audit.bottleneckTitle} · your CLOSER answers · research brief + QC
-            checklist.
+            {auditFocusLine(audit)} · {audit.bottleneckPhase} · your CLOSER
+            answers · research brief + QC checklist.
           </p>
         )}
       </div>

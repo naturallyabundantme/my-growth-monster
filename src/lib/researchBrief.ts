@@ -1,4 +1,4 @@
-import type { AuditResult } from "@/lib/growthAudit";
+import { auditFocusLine, type AuditResult } from "@/lib/growthAudit";
 
 // Turns an audit result into the pre-session research brief the Growth Monster
 // agents run, the QC/QA checklist a strategist signs off on, and the agenda for
@@ -203,6 +203,37 @@ const PLAYBOOK: Record<string, Playbook> = {
   },
 };
 
+// Used when the audit finds no critical bottleneck: the research shifts from
+// repair to capacity, which is the Month 05–06 work in the program.
+const SCALE_PLAYBOOK: Playbook = {
+  researchTasks: [
+    {
+      title: "Ceiling analysis",
+      detail:
+        "Model what breaks first if volume doubles — people, budget, tooling or fulfilment — and quantify the headroom left in each.",
+    },
+    {
+      title: "Top-quartile benchmark",
+      detail:
+        "Compare your numbers against the top quartile in your category so the next target is a real number, not a feeling.",
+    },
+    {
+      title: "Capacity and leverage map",
+      detail:
+        "Identify the repeatable work an agent or a new hire should own first, and the cost of each option.",
+    },
+  ],
+  marketChecks: [
+    "What top-quartile operators in your category spend and produce per month",
+    "Where comparable teams add capacity first — people, media or automation",
+    "Benchmarks for the thinnest layer your audit flagged",
+  ],
+  hypotheses: [
+    "Nothing is broken — the constraint is capacity, not execution",
+    "The same machine with more capacity compounds faster than a rebuild",
+  ],
+};
+
 const AGENDA = [
   {
     time: "0–10 min",
@@ -245,14 +276,21 @@ export const buildResearchBrief = (
   audit: AuditResult,
   context: { company?: string; website?: string; track?: string } = {},
 ): ResearchBrief => {
-  const playbook = PLAYBOOK[audit.bottleneckId] ?? PLAYBOOK.data;
+  // A broken layer gets its repair playbook; a healthy machine gets the
+  // capacity playbook for its thinnest layer.
+  const playbook = audit.hasBottleneck
+    ? (PLAYBOOK[audit.bottleneckId] ?? PLAYBOOK.data)
+    : SCALE_PLAYBOOK;
   const now = new Date();
   const company = context.company?.trim() || "Not provided";
   const website = context.website?.trim() || "Not provided";
   const track = context.track?.trim() || "Not specified";
 
-  const headline = `Pre-session research brief — ${audit.bottleneckLabel} bottleneck`;
+  const headline = audit.hasBottleneck
+    ? `Pre-session research brief — ${audit.bottleneckLabel} bottleneck`
+    : `Pre-session research brief — scaling ${audit.bottleneckLabel}`;
   const scoreLine = `${audit.overall}/100 · ${audit.health.label}`;
+  const moveLabel = audit.hasBottleneck ? "Fix first" : "Next move";
 
   const crmSummary = [
     "GROWTH MONSTER — PRE-SESSION RESEARCH BRIEF",
@@ -261,12 +299,13 @@ export const buildResearchBrief = (
     `Website: ${website}`,
     `Track interest: ${track}`,
     `Audit score: ${scoreLine}`,
-    `Bottleneck: ${audit.bottleneckLabel} — ${audit.bottleneckTitle}`,
+    `Diagnosis: ${auditFocusLine(audit)}`,
     `Why: ${audit.bottleneckWhy}`,
+    `Program phase: ${audit.bottleneckPhase}`,
     `Secondary constraints: ${
       audit.secondaryLabels.length ? audit.secondaryLabels.join(", ") : "None"
     }`,
-    `Fix first: ${audit.fixes[0]}`,
+    `${moveLabel}: ${audit.fixes[0]}`,
     "",
     "AGENT RESEARCH QUEUE",
     ...playbook.researchTasks.map(
@@ -292,8 +331,9 @@ export const buildResearchBrief = (
   const bookingNotes = [
     "Growth Audit session — audit + research brief attached.",
     `Score: ${scoreLine}`,
-    `Bottleneck: ${audit.bottleneckLabel} — ${audit.bottleneckTitle}`,
-    `Fix first: ${audit.fixes[0]}`,
+    `Diagnosis: ${auditFocusLine(audit)}`,
+    `Program phase: ${audit.bottleneckPhase}`,
+    `${moveLabel}: ${audit.fixes[0]}`,
     `Secondary: ${
       audit.secondaryLabels.length ? audit.secondaryLabels.join(", ") : "None"
     }`,

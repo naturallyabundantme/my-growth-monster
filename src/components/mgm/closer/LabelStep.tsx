@@ -42,7 +42,9 @@ export const LabelStep = ({
         <p className="mt-3 border-t border-primary/20 pt-3 text-xs text-muted-foreground">
           Labelled from your audit:{" "}
           <span className="font-semibold text-foreground">
-            {audit.bottleneckLabel}
+            {audit.hasBottleneck
+              ? audit.bottleneckLabel
+              : `no critical bottleneck (thinnest layer: ${audit.bottleneckLabel})`}
           </span>{" "}
           · {audit.overall}/100 · {audit.health.label}
         </p>
