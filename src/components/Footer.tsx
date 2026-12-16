@@ -23,10 +23,10 @@ const LINKEDIN_URL = buildUtmUrl(
 const RESOURCES = [
   { label: "Growth Audit", href: "/#growth-audit" },
   { label: "Growth Plan", href: "/growth-plan" },
+  { label: "Funnel Audit", href: "/funnel-audit-optin" },
   { label: "90-Day Growth Roadmap", href: "/roadmap-optin" },
   { label: "5-Day Client Growth Challenge", href: "/challenge-optin" },
   { label: "Ad Creative Performance", href: "/ad-audit-optin" },
-  { label: "Funnel Audit", href: "/funnel-audit-optin" },
 ];
 
 const QUICK_LINKS = [
@@ -59,7 +59,7 @@ export const Footer = () => (
           <p className="text-secondary-foreground/70 text-sm leading-relaxed">
             Self Improving System Architects &amp; Engineers helping
             entrepreneurs have more influence, impact and income without burning
-            out or gambling away the family home.
+            out or playing guessing games hoping for the best.
           </p>
           <div className="pt-4 border-t border-border/20">
             <h4 className="text-sm font-semibold text-white mb-3">
