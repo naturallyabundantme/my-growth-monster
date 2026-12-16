@@ -422,7 +422,7 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 border-b border-border bg-secondary/30">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-foreground/70">
               Full Funnel Tracking Sheet
             </span>
             <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/15 text-primary border border-primary/30">
@@ -501,7 +501,7 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse min-w-[760px]">
           <thead>
-            <tr className="bg-secondary/60 text-muted-foreground font-semibold uppercase tracking-wider text-[10px] border-b border-border">
+            <tr className="bg-secondary text-secondary-foreground font-semibold uppercase tracking-wider text-[10px] border-b border-border">
               <th className="py-3 px-3 w-12 text-center">#</th>
               <th className="py-3 px-3">Metric &amp; Benchmark Status</th>
               <th className="py-3 px-3">KPI Target Range</th>

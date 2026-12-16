@@ -3,6 +3,7 @@ import { Plus, RotateCcw, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FunnelStage, FunnelStageStatus } from "./types";
+import { FunnelVisual } from "./FunnelVisual";
 
 interface FunnelAuditTableProps {
   stages: FunnelStage[];
@@ -22,20 +23,6 @@ const STATUS_STYLES: Record<FunnelStageStatus, string> = {
   CRITICAL: "bg-rose-500/20 text-rose-400 border-rose-500/40",
 };
 
-const STATUS_DOT: Record<FunnelStageStatus, string> = {
-  HEALTHY: "bg-emerald-500",
-  WATCH: "bg-amber-500",
-  BOTTLENECK: "bg-orange-500",
-  CRITICAL: "bg-rose-500",
-};
-
-const STATUS_HEX: Record<FunnelStageStatus, string> = {
-  HEALTHY: "#10b981",
-  WATCH: "#f59e0b",
-  BOTTLENECK: "#f97316",
-  CRITICAL: "#f43f5e",
-};
-
 export const FunnelAuditTable: React.FC<FunnelAuditTableProps> = ({
   stages,
   filteredStages,
@@ -46,15 +33,13 @@ export const FunnelAuditTable: React.FC<FunnelAuditTableProps> = ({
   onUpdateStage,
   onDeleteStage,
 }) => {
-  const maxVolume = Math.max(...stages.map((s) => s.volume), 1);
-
   return (
     <div className="space-y-6">
       {/* Filter and Actions Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl border border-border bg-card">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold text-muted-foreground mr-1">
-            Filter by Status:
+            Show:
           </span>
           {(["ALL", "HEALTHY", "WATCH", "BOTTLENECK", "CRITICAL"] as const).map(
             (st) => (
@@ -68,7 +53,7 @@ export const FunnelAuditTable: React.FC<FunnelAuditTableProps> = ({
                     : "bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border"
                 }`}
               >
-                {st}
+                {st === "ALL" ? "All steps" : st}
               </button>
             ),
           )}
@@ -96,77 +81,19 @@ export const FunnelAuditTable: React.FC<FunnelAuditTableProps> = ({
         </div>
       </div>
 
-      {/* Funnel Visualization — true funnel shape */}
-      <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-lg">
-        <div className="text-xs font-extrabold uppercase text-muted-foreground mb-5">
-          Funnel Visualisation
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 items-center">
-          {/* Funnel shape */}
-          <div className="flex flex-col items-center w-full max-w-[560px] mx-auto">
-            {stages.map((s, i) => {
-              const topW = Math.max(8, (s.volume / maxVolume) * 100);
-              const nextVol = stages[i + 1]?.volume ?? s.volume * 0.45;
-              const botW = Math.max(6, (nextVol / maxVolume) * 100);
-              const clip = `polygon(${50 - topW / 2}% 0, ${50 + topW / 2}% 0, ${50 + botW / 2}% 100%, ${50 - botW / 2}% 100%)`;
-              return (
-                <div
-                  key={s.id}
-                  className="relative w-full"
-                  style={{ height: 52 }}
-                >
-                  <div
-                    className="absolute inset-0 transition-all"
-                    style={{
-                      clipPath: clip,
-                      backgroundColor: STATUS_HEX[s.status],
-                    }}
-                  />
-                  {/* inner label */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-xs font-black text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
-                      {s.volume.toLocaleString()}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Stage legend / labels */}
-          <div className="space-y-1.5 lg:min-w-[260px] w-full">
-            {stages.map((s, i) => (
-              <div
-                key={s.id}
-                className="flex items-center gap-2.5 p-2 rounded-lg border border-border/60 bg-background/40"
-              >
-                <span
-                  className="w-3 h-3 rounded-sm shrink-0"
-                  style={{ backgroundColor: STATUS_HEX[s.status] }}
-                />
-                <span className="text-xs font-bold text-foreground flex-1 truncate">
-                  {s.stageName}
-                </span>
-                <span className="text-xs font-mono font-bold text-foreground">
-                  {s.volume.toLocaleString()}
-                </span>
-                {i > 0 && (
-                  <span className="text-[11px] font-mono text-muted-foreground w-14 text-right">
-                    {s.conversionRate > 0 ? `${s.conversionRate}%` : "—"}
-                  </span>
-                )}
-                {i === 0 && <span className="w-14" />}
-              </div>
-            ))}
-            <div className="text-[10px] text-muted-foreground pt-1 pl-1">
-              % shown is conversion from the previous stage.
-            </div>
-          </div>
-        </div>
-      </div>
+      <FunnelVisual stages={stages} />
 
       {/* Main Interactive Table */}
       <div className="rounded-2xl border border-border bg-card overflow-hidden shadow-lg">
+        <div className="px-4 py-3 border-b border-border bg-secondary/30">
+          <h3 className="text-sm font-extrabold font-display text-foreground">
+            Edit every step in detail
+          </h3>
+          <p className="text-[11px] text-muted-foreground mt-0.5">
+            Change a volume and the conversion rates, statuses and priorities
+            recalculate instantly.
+          </p>
+        </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse min-w-[1000px]">
             <thead>

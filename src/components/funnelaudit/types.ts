@@ -194,22 +194,24 @@ export const buildInitialStages = (
     benchmarks.targetCloseRate,
   ];
   const stamp = Date.now();
-  return STAGE_KEYS.map((key, i) => {
-    const prevVolume = i === 0 ? volumes[i] : volumes[i - 1];
-    const conv = computeConversionRate(volumes[i], prevVolume);
-    const status = recommendStageStatus(conv, targets[i]);
-    return {
-      id: `stage-${stamp}-${i}`,
-      stageName: key,
-      volume: volumes[i],
-      conversionRate: Math.round(conv * 10) / 10,
-      targetRate: targets[i],
-      status,
-      priority: 0,
-      nextStep: getStageNextStep(key, status),
-      notes: "",
-    } as FunnelStage;
-  });
+  return computePriorities(
+    STAGE_KEYS.map((key, i) => {
+      const prevVolume = i === 0 ? volumes[i] : volumes[i - 1];
+      const conv = computeConversionRate(volumes[i], prevVolume);
+      const status = recommendStageStatus(conv, targets[i]);
+      return {
+        id: `stage-${stamp}-${i}`,
+        stageName: key,
+        volume: volumes[i],
+        conversionRate: Math.round(conv * 10) / 10,
+        targetRate: targets[i],
+        status,
+        priority: 0,
+        nextStep: getStageNextStep(key, status),
+        notes: "",
+      } as FunnelStage;
+    }),
+  );
 };
 
 // --- Full VSL Funnel Tracking Metrics (26 metrics across 4 sections) ---
