@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Growth Monster">
+  <defs>
+    <linearGradient id="gmBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c6f74a"/>
+      <stop offset="1" stop-color="#5fbf2e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- rounded backdrop -->
+  <rect width="64" height="64" rx="14" fill="#0b1f0b"/>
+
+  <!-- horns -->
+  <path d="M17 15 L13 4 L23 11 Z" fill="url(#gmBody)"/>
+  <path d="M47 15 L51 4 L41 11 Z" fill="url(#gmBody)"/>
+
+  <!-- monster head -->
+  <path d="M14 20 C14 12 22 9 32 9 C42 9 50 12 50 20 L50 38 C50 49 42 55 32 55 C22 55 14 49 14 38 Z" fill="url(#gmBody)"/>
+
+  <!-- eye whites -->
+  <ellipse cx="24" cy="26" rx="6.5" ry="7.5" fill="#ffffff"/>
+  <ellipse cx="40" cy="26" rx="6.5" ry="7.5" fill="#ffffff"/>
+
+  <!-- dark pupils -->
+  <circle cx="25" cy="27" r="3.4" fill="#0b1f0b"/>
+  <circle cx="41" cy="27" r="3.4" fill="#0b1f0b"/>
+  <!-- pupil shine -->
+  <circle cx="26.2" cy="25.6" r="1.1" fill="#ffffff"/>
+  <circle cx="42.2" cy="25.6" r="1.1" fill="#ffffff"/>
+
+  <!-- mouth -->
+  <path d="M22 40 C26 46 38 46 42 40 Z" fill="#0b1f0b"/>
+  <!-- teeth -->
+  <path d="M24 40.5 L25.5 44 L27 40.5 Z" fill="#ffffff"/>
+  <path d="M28.5 40.5 L30 45 L31.5 40.5 Z" fill="#ffffff"/>
+  <path d="M33 40.5 L34.5 45 L36 40.5 Z" fill="#ffffff"/>
+  <path d="M37.5 40.5 L39 44 L40.5 40.5 Z" fill="#ffffff"/>
+</svg>

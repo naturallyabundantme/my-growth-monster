@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 215 24% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 24% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 24% 15%;
+
+    --primary: 105 85% 48%;
+    --primary-foreground: 215 24% 15%;
+
+    --secondary: 215 24% 24%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 215 24% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 105 85% 48%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 220 40% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 40% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 40% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 105 85% 48%;
+    --primary-foreground: 215 24% 15%;
+
+    --secondary: 215 24% 24%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 215 24% 24%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 215 24% 24%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 24% 20%;
+    --input: 215 24% 20%;
+    --ring: 105 85% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+}
+
+.font-display {
+  font-family:
+    "Montserrat",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
