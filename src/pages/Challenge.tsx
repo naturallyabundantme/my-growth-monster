@@ -20,6 +20,7 @@ import {
   postTrackingEvent,
   getTrackingSessionId,
   TRACKING_IDS,
+  SUBMIT_FAILED_MESSAGE,
 } from "@/lib/tracking";
 import { SEOHead } from "@/components/SEOHead";
 
@@ -35,8 +36,9 @@ const Challenge = () => {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
 
@@ -73,7 +75,14 @@ const Challenge = () => {
       },
     };
 
-    postTrackingEvent(trackingPayload);
+    const sent = await postTrackingEvent(trackingPayload);
+
+    if (!sent) {
+      setError(SUBMIT_FAILED_MESSAGE);
+      return;
+    }
+
+    setError("");
     setSubmitted(true);
   };
 
@@ -497,6 +506,12 @@ const Challenge = () => {
                       className="h-12 bg-background border-border focus:border-primary"
                     />
                   </div>
+
+                  {error && (
+                    <p className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs font-semibold text-destructive">
+                      {error}
+                    </p>
+                  )}
 
                   <Button
                     type="submit"

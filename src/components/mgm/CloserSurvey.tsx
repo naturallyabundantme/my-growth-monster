@@ -5,6 +5,7 @@ import {
   isValidOptinSubmission,
   HONEYPOT_FIELD,
   isHoneypotFilled,
+  SUBMIT_FAILED_MESSAGE,
 } from "@/lib/tracking";
 import {
   auditFocusLine,
@@ -98,6 +99,7 @@ export const CloserSurvey = () => {
   const [honeypot, setHoneypot] = useState("");
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   // Interest options are built from the audit, so keep the selection in sync
   // when the visitor (re)takes it.
@@ -134,7 +136,7 @@ export const CloserSurvey = () => {
     setStep((s) => Math.max(s - 1, 0));
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
     if (isHoneypotFilled(honeypot)) {
@@ -148,7 +150,10 @@ export const CloserSurvey = () => {
       return;
     }
 
-    submitCloserSurvey({
+    setError("");
+    setSubmitting(true);
+
+    const sent = await submitCloserSurvey({
       name,
       email,
       phone,
@@ -171,6 +176,13 @@ export const CloserSurvey = () => {
         concern,
       },
     });
+
+    setSubmitting(false);
+
+    if (!sent) {
+      setError(SUBMIT_FAILED_MESSAGE);
+      return;
+    }
 
     setSubmitted(true);
   };
@@ -363,9 +375,10 @@ export const CloserSurvey = () => {
             key="submit"
             type="submit"
             size="lg"
+            disabled={submitting}
             className="rounded-full px-6 py-5 text-base font-semibold shadow-[0_0_30px_-5px_hsl(var(--primary))] transition-all hover:shadow-[0_0_40px_-5px_hsl(var(--primary))]"
           >
-            Send my growth plan
+            {submitting ? "Sending…" : "Send my growth plan"}
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
         )}

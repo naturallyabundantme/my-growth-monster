@@ -177,6 +177,12 @@ export const Footer = () => (
             services recommended on this page.*
           </strong>
         </p>
+        <p className="max-w-4xl mx-auto leading-relaxed text-center">
+          First National and Ray White are shown because our clients were agents
+          at First National Moreton and Ray White Windsor. Their inclusion does
+          not imply any relationship with, sponsorship by, or endorsement from
+          those offices or their franchise networks.
+        </p>
         <p className="max-w-4xl mx-auto leading-relaxed text-center italic">
           We acknowledge the Traditional Custodians of the lands we live on. We
           pay our respects to all Elders, past and present, of all Aboriginal

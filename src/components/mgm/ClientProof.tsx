@@ -64,7 +64,7 @@ const TESTIMONIALS: Testimonial[] = [
   },
   {
     name: "Reisha Terene",
-    company: "Private Practice Partner",
+    company: "Coaching client",
     initials: "RT",
     quote:
       "Hi Josh, when we first started these sessions I was still very much caught up in the reactiveness. I accept that I am 100% in control of how I allow events, comments and external factors to create my experience. Thanks to you and your willingness to listen without judgement, and grounding through simple strategies and ways of thinking that have assisted me in getting to the place that I am.",

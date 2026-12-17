@@ -20,6 +20,7 @@ import {
   isValidOptinSubmission,
   getTrackingSessionId,
   TRACKING_IDS,
+  SUBMIT_FAILED_MESSAGE,
 } from "@/lib/tracking";
 import { SEOHead } from "@/components/SEOHead";
 import { QuestionFields } from "@/components/leadmagnet/QuestionFields";
@@ -50,7 +51,7 @@ export const AdAuditOptin: React.FC = () => {
     navigate("/");
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (botTrap) return;
 
@@ -69,53 +70,55 @@ export const AdAuditOptin: React.FC = () => {
     setError("");
     setIsSubmitting(true);
 
-    try {
-      postTrackingEvent(
-        {
-          type: "external_form_submission",
-          timestamp: Date.now(),
-          formId: "ad-traffic-light-audit-optin",
-          formData: {
-            first_name: firstName.trim(),
-            last_name: lastName.trim(),
-            email: email.trim(),
-            phone: phone.trim(),
-          },
-          formLabels: {
-            first_name: "First Name",
-            last_name: "Last Name",
-            email: "Email",
-            phone: "Phone",
-          },
-          url: window.location.href,
-          title: document.title,
-          path: window.location.pathname,
-          userAgent: navigator.userAgent,
-          trackingId: TRACKING_IDS.trackingId,
-          locationId: TRACKING_IDS.locationId,
+    const sent = await postTrackingEvent(
+      {
+        type: "external_form_submission",
+        timestamp: Date.now(),
+        formId: "ad-traffic-light-audit-optin",
+        formData: {
+          first_name: firstName.trim(),
+          last_name: lastName.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+        },
+        formLabels: {
+          first_name: "First Name",
+          last_name: "Last Name",
+          email: "Email",
+          phone: "Phone",
+        },
+        url: window.location.href,
+        title: document.title,
+        path: window.location.pathname,
+        userAgent: navigator.userAgent,
+        trackingId: TRACKING_IDS.trackingId,
+        locationId: TRACKING_IDS.locationId,
+        projectId: TRACKING_IDS.projectId,
+        sessionId: getTrackingSessionId(),
+        properties: {
+          deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent)
+            ? "mobile"
+            : "desktop",
+          source: "ai_studio",
           projectId: TRACKING_IDS.projectId,
-          sessionId: getTrackingSessionId(),
-          properties: {
-            deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent)
-              ? "mobile"
-              : "desktop",
-            source: "ai_studio",
-            projectId: TRACKING_IDS.projectId,
-            formName: "Ad Performance Audit Optin",
+          formName: "Ad Performance Audit Optin",
+        },
+      },
+      {
+        customFields: {
+          ...buildAnswerCustomFields(MAGNET.questions, answers),
+          [CUSTOM_FIELD_IDS.adSpend]: {
+            value: monthlySpend,
+            label: "Monthly Ad Spend",
           },
         },
-        {
-          customFields: {
-            ...buildAnswerCustomFields(MAGNET.questions, answers),
-            [CUSTOM_FIELD_IDS.adSpend]: {
-              value: monthlySpend,
-              label: "Monthly Ad Spend",
-            },
-          },
-        },
-      );
-    } catch (err) {
-      console.warn("Tracking failed:", err);
+      },
+    );
+
+    if (!sent) {
+      setIsSubmitting(false);
+      setError(SUBMIT_FAILED_MESSAGE);
+      return;
     }
 
     try {

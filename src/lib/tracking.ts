@@ -23,7 +23,7 @@ export const postTrackingEvent = (
     fileFields?: Record<RegisteredCustomFieldId, TrackingFileField>;
     imageDataFields?: Record<RegisteredCustomFieldId, TrackingImageDataField>;
   } = {},
-) => {
+): Promise<boolean> => {
   // Guard: analytics-only events (A/B test impressions/conversions, roadmap
   // milestones, diagnostic CTA clicks) are sent as "external_form_submission"
   // but carry no contact identity. LeadConnector creates a contact for every
@@ -43,7 +43,7 @@ export const postTrackingEvent = (
       const v = fd[k];
       return typeof v === "string" && v.trim().length > 0;
     });
-    if (!hasIdentity) return;
+    if (!hasIdentity) return Promise.resolve(false);
   }
 
   const { customFields = {}, fileFields = {}, imageDataFields = {} } = options;
@@ -91,14 +91,23 @@ export const postTrackingEvent = (
 
   body.append("event", JSON.stringify(eventPayload));
 
-  fetch("https://backend.leadconnectorhq.com/external-tracking/events", {
+  // Resolves true only when the CRM actually accepted the event, so callers can
+  // avoid showing a success message for a submission that never arrived.
+  return fetch("https://backend.leadconnectorhq.com/external-tracking/events", {
     method: "POST",
     headers: {
       version: "2021-07-28",
     },
     body,
-  }).catch(() => {});
+  })
+    .then((response) => response.ok)
+    .catch(() => false);
 };
+
+// Shown when a submission could not be delivered, so a visitor is never told
+// "request received" for a request that never arrived.
+export const SUBMIT_FAILED_MESSAGE =
+  "We couldn't send your details just now — nothing was saved. Please check your connection and try again.";
 
 export const getTrackingSessionId = () => {
   try {

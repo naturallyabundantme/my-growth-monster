@@ -44,7 +44,7 @@ export const submitCloserSurvey = ({
   website,
   answers,
   audit,
-}: CloserSubmissionInput) => {
+}: CloserSubmissionInput): Promise<boolean> => {
   const trimmedName = name.trim();
   const firstSpace = trimmedName.indexOf(" ");
   const firstName =
@@ -94,7 +94,7 @@ export const submitCloserSurvey = ({
       }
     : {};
 
-  postTrackingEvent(
+  return postTrackingEvent(
     {
       type: "external_form_submission",
       timestamp: Date.now(),

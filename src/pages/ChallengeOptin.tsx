@@ -25,6 +25,7 @@ import {
   isValidOptinSubmission,
   HONEYPOT_FIELD,
   isHoneypotFilled,
+  SUBMIT_FAILED_MESSAGE,
 } from "@/lib/tracking";
 import { SEOHead } from "@/components/SEOHead";
 import { QuestionFields } from "@/components/leadmagnet/QuestionFields";
@@ -51,7 +52,7 @@ const ChallengeOptin = () => {
   const [submitted, setSubmitted] = useState(false);
   const [honeypot, setHoneypot] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     // Honeypot: a bot filled the hidden field — silently pretend success but
@@ -116,9 +117,14 @@ const ChallengeOptin = () => {
       },
     };
 
-    postTrackingEvent(trackingPayload, {
+    const sent = await postTrackingEvent(trackingPayload, {
       customFields: buildAnswerCustomFields(MAGNET.questions, answers),
     });
+
+    if (!sent) {
+      setError(SUBMIT_FAILED_MESSAGE);
+      return;
+    }
 
     setSubmitted(true);
     sessionStorage.setItem("challenge_access", "granted");

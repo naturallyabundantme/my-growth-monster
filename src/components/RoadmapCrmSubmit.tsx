@@ -13,6 +13,7 @@ import {
   getTrackingSessionId,
   TRACKING_IDS,
   trackRoadmapMilestone,
+  SUBMIT_FAILED_MESSAGE,
 } from "@/lib/tracking";
 import { GoalItem } from "./RoadmapGoalsStep";
 
@@ -59,7 +60,7 @@ const RoadmapCrmSubmit: React.FC<CrmSubmitProps> = ({
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) {
       toast.error("Please enter your email so we can send this to your coach.");
@@ -106,7 +107,7 @@ const RoadmapCrmSubmit: React.FC<CrmSubmitProps> = ({
       },
     };
 
-    postTrackingEvent(trackingPayload, {
+    const sent = await postTrackingEvent(trackingPayload, {
       customFields: {
         [CUSTOM_FIELD_IDS.strategyNotes]: {
           value: strategyNotes.trim() || "(no notes)",
@@ -136,6 +137,12 @@ const RoadmapCrmSubmit: React.FC<CrmSubmitProps> = ({
     });
 
     setSubmitting(false);
+
+    if (!sent) {
+      toast.error(SUBMIT_FAILED_MESSAGE);
+      return;
+    }
+
     setSubmitted(true);
     toast.success("Workspace sent to your Growth Coach!");
     trackRoadmapMilestone("sent_to_coach");
