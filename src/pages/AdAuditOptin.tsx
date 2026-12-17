@@ -23,6 +23,7 @@ import {
   SUBMIT_FAILED_MESSAGE,
 } from "@/lib/tracking";
 import { SEOHead } from "@/components/SEOHead";
+import { SubmitFallback } from "@/components/leadmagnet/SubmitFallback";
 import { QuestionFields } from "@/components/leadmagnet/QuestionFields";
 import { AnswersSuccess } from "@/components/leadmagnet/AnswersSuccess";
 import {
@@ -393,10 +394,14 @@ export const AdAuditOptin: React.FC = () => {
                     className="pt-1"
                   />
 
-                  {error && (
-                    <p className="text-[11px] font-semibold text-destructive">
-                      {error}
-                    </p>
+                  {error === SUBMIT_FAILED_MESSAGE ? (
+                    <SubmitFallback />
+                  ) : (
+                    error && (
+                      <p className="text-[11px] font-semibold text-destructive">
+                        {error}
+                      </p>
+                    )
                   )}
 
                   <Button

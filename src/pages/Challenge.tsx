@@ -23,6 +23,7 @@ import {
   SUBMIT_FAILED_MESSAGE,
 } from "@/lib/tracking";
 import { SEOHead } from "@/components/SEOHead";
+import { SubmitFallback } from "@/components/leadmagnet/SubmitFallback";
 
 const WAVING_MONSTER =
   "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/32b0721e-91f9-44c2-90ce-c170959627a0.png";
@@ -507,10 +508,14 @@ const Challenge = () => {
                     />
                   </div>
 
-                  {error && (
-                    <p className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs font-semibold text-destructive">
-                      {error}
-                    </p>
+                  {error === SUBMIT_FAILED_MESSAGE ? (
+                    <SubmitFallback />
+                  ) : (
+                    error && (
+                      <p className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs font-semibold text-destructive">
+                        {error}
+                      </p>
+                    )
                   )}
 
                   <Button

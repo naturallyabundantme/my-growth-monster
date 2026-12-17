@@ -15,6 +15,7 @@ import {
   trackRoadmapMilestone,
   SUBMIT_FAILED_MESSAGE,
 } from "@/lib/tracking";
+import { SubmitFallback } from "@/components/leadmagnet/SubmitFallback";
 import { GoalItem } from "./RoadmapGoalsStep";
 
 // Registered CRM custom-field IDs (form_tracking integration)
@@ -59,6 +60,7 @@ const RoadmapCrmSubmit: React.FC<CrmSubmitProps> = ({
   const [phone, setPhone] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -67,6 +69,7 @@ const RoadmapCrmSubmit: React.FC<CrmSubmitProps> = ({
       return;
     }
     setSubmitting(true);
+    setFailed(false);
 
     const trimmedName = name.trim();
     const firstSpace = trimmedName.indexOf(" ");
@@ -139,10 +142,12 @@ const RoadmapCrmSubmit: React.FC<CrmSubmitProps> = ({
     setSubmitting(false);
 
     if (!sent) {
+      setFailed(true);
       toast.error(SUBMIT_FAILED_MESSAGE);
       return;
     }
 
+    setFailed(false);
     setSubmitted(true);
     toast.success("Workspace sent to your Growth Coach!");
     trackRoadmapMilestone("sent_to_coach");
@@ -219,6 +224,8 @@ const RoadmapCrmSubmit: React.FC<CrmSubmitProps> = ({
               />
             </div>
           </div>
+
+          {failed && <SubmitFallback />}
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
             <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">

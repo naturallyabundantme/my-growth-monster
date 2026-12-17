@@ -18,6 +18,7 @@ import {
   buildOpportunityPoints,
 } from "@/lib/closerFramework";
 import { submitCloserSurvey } from "@/lib/closerPayload";
+import { SubmitFallback } from "@/components/leadmagnet/SubmitFallback";
 import { DetailsStep } from "@/components/mgm/closer/DetailsStep";
 import { ClarifyStep } from "@/components/mgm/closer/ClarifyStep";
 import { LabelStep } from "@/components/mgm/closer/LabelStep";
@@ -136,14 +137,7 @@ export const CloserSurvey = () => {
     setStep((s) => Math.max(s - 1, 0));
   };
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-
-    if (isHoneypotFilled(honeypot)) {
-      setSubmitted(true);
-      return;
-    }
-
+  const send = async () => {
     if (!isValidOptinSubmission(name, email, phone)) {
       setError(DETAILS_ERROR);
       setStep(0);
@@ -185,6 +179,17 @@ export const CloserSurvey = () => {
     }
 
     setSubmitted(true);
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+
+    if (isHoneypotFilled(honeypot)) {
+      setSubmitted(true);
+      return;
+    }
+
+    void send();
   };
 
   if (submitted) {
@@ -338,10 +343,14 @@ export const CloserSurvey = () => {
 
       {renderStep()}
 
-      {error && (
-        <p className="mt-4 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-2.5 text-xs font-medium text-destructive">
-          {error}
-        </p>
+      {error === SUBMIT_FAILED_MESSAGE ? (
+        <SubmitFallback onRetry={() => void send()} />
+      ) : (
+        error && (
+          <p className="mt-4 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-2.5 text-xs font-medium text-destructive">
+            {error}
+          </p>
+        )
       )}
 
       <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-border/50 pt-5">

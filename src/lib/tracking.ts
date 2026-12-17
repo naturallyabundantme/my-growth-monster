@@ -93,6 +93,8 @@ export const postTrackingEvent = (
 
   // Resolves true only when the CRM actually accepted the event, so callers can
   // avoid showing a success message for a submission that never arrived.
+  // Every failure is logged with the form id so a lost lead is traceable in the
+  // browser console instead of vanishing silently.
   return fetch("https://backend.leadconnectorhq.com/external-tracking/events", {
     method: "POST",
     headers: {
@@ -100,8 +102,28 @@ export const postTrackingEvent = (
     },
     body,
   })
-    .then((response) => response.ok)
-    .catch(() => false);
+    .then((response) => {
+      if (!response.ok) {
+        console.error("[tracking] submission rejected by CRM", {
+          formId: trackingPayload.formId,
+          formName: (trackingPayload.properties as { formName?: string })
+            ?.formName,
+          status: response.status,
+          statusText: response.statusText,
+        });
+        return false;
+      }
+      return true;
+    })
+    .catch((error: unknown) => {
+      console.error("[tracking] submission failed to send", {
+        formId: trackingPayload.formId,
+        formName: (trackingPayload.properties as { formName?: string })
+          ?.formName,
+        error,
+      });
+      return false;
+    });
 };
 
 // Shown when a submission could not be delivered, so a visitor is never told
