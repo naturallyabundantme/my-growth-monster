@@ -104,6 +104,13 @@ const TESTIMONIALS: Testimonial[] = [
       "Beautiful little taste of the quality heartfelt work that Kushner does. Even in a short time I was helped gain clarity and perspective and felt so heard. Very grateful for such an experience.",
   },
   {
+    name: "Daniel Fuerst",
+    company: "NeuralScoops",
+    initials: "DF",
+    quote:
+      "Josh has already been super helpful - I highly recommend reaching out",
+  },
+  {
     name: "Lainie",
     initials: "LA",
     quote: "…Very informative and knowledgeable…",
