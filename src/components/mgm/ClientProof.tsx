@@ -188,17 +188,18 @@ export const ClientProof = () => (
 
       <div className="mx-auto mb-14 max-w-3xl space-y-4 text-center">
         <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-primary">
-          <BadgeCheck className="h-3.5 w-3.5" /> Verified outcomes
+          <BadgeCheck className="h-3.5 w-3.5" /> Our clients
         </span>
         <h2 className="text-3xl font-bold tracking-tight text-foreground font-display md:text-4xl lg:text-5xl">
-          Real partners.{" "}
+          Real clients.{" "}
           <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-            Real machines.
+            Real work.
           </span>
         </h2>
         <p className="text-lg text-muted-foreground">
-          Businesses we've built growth machines for — and the teams that now
-          run them.
+          Businesses and individuals we've worked with across Growth Monster's
+          services, from lead generation and automation to coaching. Not all of
+          them have been through the 6-month build, which is our newest program.
         </p>
       </div>
 
