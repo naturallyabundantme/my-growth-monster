@@ -145,7 +145,7 @@ const MyGrowthMonster = () => {
             },
             audience: {
               "@type": "BusinessAudience",
-              name: "Australian trade and service businesses",
+              name: "Service-based business owners",
             },
             description:
               "We build your growth machine for you in-house, hire and train your team, and hand it over — self-improving and fully owned — after a 6-month program.",
@@ -180,7 +180,7 @@ const MyGrowthMonster = () => {
             <div>
               <div className="inline-flex items-center justify-center px-4 py-1.5 mb-6 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
                 <Sparkles className="w-4 h-4 mr-2" />
-                For Australian trade &amp; service businesses
+                For service-based business owners
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.08] mb-6 tracking-tight text-foreground font-display">
                 Your enquiries depend on you.{" "}

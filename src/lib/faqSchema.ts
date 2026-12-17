@@ -80,7 +80,7 @@ export const GROWTH_AUDIT_FAQS: FaqItem[] = [
 export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   {
     q: "Who is My Growth Monster for?",
-    a: "One audience: Australian trade and service businesses — plumbers, electricians, builders, landscapers, clinics and similar — that have outgrown word of mouth and need a system instead of more hustle. If you already have a team, or are ready to hire one, the 6-month build fits.",
+    a: "Service-based business owners — trades, clinics, professional services, agencies and similar — who have outgrown word of mouth and need a system instead of more hustle. If you already have a team, or are ready to hire one, the 6-month build fits.",
   },
   {
     q: "What exactly is My Growth Monster?",
