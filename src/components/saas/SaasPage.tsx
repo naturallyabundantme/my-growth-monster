@@ -10,7 +10,6 @@ import {
 import {
   ArrowRight,
   CircleCheck,
-  Star,
   PlayCircle,
   CalendarCheck,
 } from "lucide-react";
@@ -20,11 +19,11 @@ import {
   INTRO_PLANS_LINK,
   WAVING_MONSTER,
   FEATURES,
-  TESTIMONIALS,
   FAQS,
   ADDONS,
 } from "./data";
 import { Charity } from "@/components/Charity";
+import { ClientProof } from "@/components/mgm/ClientProof";
 
 const SectionHeading = ({
   children,
@@ -249,47 +248,8 @@ const SaaSPage = () => (
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-24 lg:py-32">
-        <div className="container mx-auto px-4">
-          <SectionHeading sub="Unleash your growth potential.">
-            Growth <span className="text-primary">Monsters</span> Agree
-          </SectionHeading>
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            {TESTIMONIALS.map((t, i) => (
-              <div
-                key={i}
-                className="rounded-2xl border border-border/50 bg-card p-8 shadow-sm"
-              >
-                <div className="mb-4 flex gap-1">
-                  {[...Array(5)].map((_, s) => (
-                    <Star
-                      key={s}
-                      className="h-4 w-4 fill-primary text-primary"
-                    />
-                  ))}
-                </div>
-                <p className="mb-6 text-lg italic text-foreground">
-                  "{t.quote}"
-                </p>
-                <div className="flex items-center gap-4">
-                  <img
-                    src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i + 1}`}
-                    alt={t.name}
-                    width={46}
-                    height={46}
-                    className="h-12 w-12 rounded-full border bg-muted"
-                  />
-                  <div>
-                    <p className="font-bold">{t.name}</p>
-                    <p className="text-sm text-muted-foreground">{t.role}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Testimonials — shared source of truth */}
+      <ClientProof />
 
       {/* Pricing */}
       <section

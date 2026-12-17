@@ -1,0 +1,134 @@
+/**
+ * Single source of truth for client proof (logos + testimonials).
+ *
+ * Rules before anything is added here:
+ * - Quotes are verbatim and approved by the person. No marketer-written quotes.
+ * - Names, roles and company labels are accurate and approved.
+ * - Logos are real and used with permission.
+ * - No outcome is claimed that the testimonial itself doesn't state.
+ *   No client has completed the 6-month build yet.
+ * Where we hold a video but no approved transcript, show the video only.
+ */
+
+export interface ClientLogo {
+  src: string;
+  alt: string;
+}
+
+export const CLIENT_LOGOS: ClientLogo[] = [
+  {
+    src: "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/579c6768-577a-41e4-94d1-f5c18873847f.png",
+    alt: "First National",
+  },
+  {
+    src: "https://vibe.filesafe.space/1797406855886078559/attachments/134f705e-1497-49a0-94d6-638d3e3bbf9a.png",
+    alt: "BuyIt4U",
+  },
+  {
+    src: "https://vibe.filesafe.space/1797406855886078559/attachments/d4d5ca77-92d9-4ece-b67b-b37e84f72fb3.png",
+    alt: "Kraft People",
+  },
+  {
+    src: "https://vibe.filesafe.space/1797406855886078559/attachments/1dba6563-c1b3-4ca2-8c01-6c792c697e3c.png",
+    alt: "The Off-Grid Shop",
+  },
+  {
+    src: "https://vibe.filesafe.space/1797406855886078559/attachments/ecdced79-6dfa-4cb0-b196-cd041f032ede.png",
+    alt: "Mi Co",
+  },
+  {
+    src: "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/776fb6ad-6f30-49a9-9b75-62737b8f449e.png",
+    alt: "Ray White",
+  },
+];
+
+/** Clients we have no real logo file for — shown as plain text, no logo styling. */
+export const CLIENT_NAMES_TEXT_ONLY: string[] = ["Launcha"];
+
+export interface Testimonial {
+  name: string;
+  company?: string;
+  initials: string;
+  quote?: string;
+  video?: { src: string; poster: string };
+}
+
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    name: "Anna Woodley",
+    company: "Entice Digital Marketing",
+    initials: "AW",
+    video: {
+      src: "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447c12f95ed6eaf8d2b.mp4",
+      poster:
+        "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66fc9cd946783e3a55966c89.png",
+    },
+  },
+  {
+    name: "Santosh",
+    company: "Growth Partner client",
+    initials: "SK",
+    video: {
+      src: "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447a3b05e73b2a129ef.mp4",
+      poster:
+        "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/668784478f5b122d3bfb6841.png",
+    },
+  },
+  {
+    name: "Reisha Terene",
+    company: "Coaching client",
+    initials: "RT",
+    quote:
+      "Hi Josh, When we first started these sessions I was still very much caught up in the reactiveness... I accept that I am 100% in control of how I allow events, comments, external factors & internal fear-based thinking create my reality/experience... Thanks to you Josh & your willingness to listen without judgement & grounding through simple strategies & ways of thinking that have assisted me in getting to the place that I am.",
+  },
+  {
+    name: "Reisha Terene",
+    company: "Coaching client",
+    initials: "RT",
+    video: {
+      src: "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447c12f954816af8d2d.mp4",
+      poster:
+        "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/668784478f5b12fabdfb6842.png",
+    },
+  },
+  {
+    name: "Marnie Ndour",
+    company: "SpaDigitals",
+    initials: "MN",
+    video: {
+      src: "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447789b902a06ab2882.mp4",
+      poster:
+        "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447a3b05eb6baa129ee.png",
+    },
+  },
+  {
+    name: "Milo",
+    company: "Mi Co. Design & Drafting",
+    initials: "ML",
+    video: {
+      src: "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/d8eb103f-d691-4eeb-af78-044ef22a4738.mp4",
+      poster:
+        "https://vibe.filesafe.space/1777526272359360677/attachments/0069cd14-b43c-4407-bd7f-1d07a5e7d5f0.png",
+    },
+  },
+  {
+    name: "Ann-Maree",
+    company: "SelectWise Property Group",
+    initials: "AM",
+    quote:
+      "Prachi and the Growth Monster team were exceptional to work with. They immediately stepped in to create a key marketing document I required within an extremely tight timeframe. Despite the 24-hour turnaround request, the final proposal was delivered to a very high professional standard, aligned perfectly with my current branding and marketing direction, and met the brief exactly as requested. I truly appreciated the responsiveness, attention to detail, and efficiency of the entire GM team. Thank you for delivering such a polished result so quickly.",
+  },
+  {
+    // Approved by Daniel, 16 Dec 2026.
+    name: "Daniel Fuerst",
+    company: "NeuralScoops",
+    initials: "DF",
+    quote:
+      "Josh has already been super helpful - I highly recommend reaching out",
+  },
+  {
+    name: "Lainie",
+    initials: "LA",
+    quote: "…Very informative and knowledgeable…",
+  },
+];

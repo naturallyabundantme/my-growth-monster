@@ -356,7 +356,7 @@ export const FunnelAuditOptin: React.FC = () => {
                     <Input
                       type="tel"
                       required
-                      placeholder="+1 (555) 000-0000"
+                      placeholder="04XX XXX XXX"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       className="bg-background/80"

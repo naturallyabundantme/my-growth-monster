@@ -90,7 +90,7 @@ export const DetailsStep = ({
         <Input
           id="closer-phone"
           type="tel"
-          placeholder="+1 (555) 000-0000"
+          placeholder="04XX XXX XXX"
           value={phone}
           onChange={(e) => onPhone(e.target.value)}
           required

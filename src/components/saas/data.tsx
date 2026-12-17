@@ -79,27 +79,6 @@ export const FEATURES = [
   },
 ];
 
-export const TESTIMONIALS = [
-  {
-    quote:
-      "I used to spend my Sundays building spreadsheets. Now, I spend them at the park with my kids while Growth Monster handles my entire lead nurture. It's like having a 24/7 sales team that never sleeps.",
-    name: "THIS COULD BE YOU",
-    role: "CEO, Marketing Example",
-  },
-  {
-    quote:
-      "The anxiety of 'where is the next lead' is gone. I wake up every morning to a dashboard showing exactly how many sales are in my pipeline. The clarity alone has changed how I lead my company.",
-    name: "THIS COULD BE YOU",
-    role: "Founder, Example Digital",
-  },
-  {
-    quote:
-      "We replaced a mess of 14 apps with one clean interface. My team is actually happy to log in now. We're closing deals 3x faster because the data is finally in one place.",
-    name: "THIS COULD BE YOU",
-    role: "Operations Lead, Example",
-  },
-];
-
 export const FAQS = [
   {
     q: "Why Growth Monster App is so valuable",

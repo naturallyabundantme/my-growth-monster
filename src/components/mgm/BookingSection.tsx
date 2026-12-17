@@ -372,7 +372,7 @@ export const BookingSection = () => {
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+1 (555) 000-0000"
+                placeholder="04XX XXX XXX"
                 required
                 className="rounded-lg bg-background"
               />
