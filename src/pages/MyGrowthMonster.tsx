@@ -243,7 +243,8 @@ const MyGrowthMonster = () => {
                     </strong>{" "}
                     If your machine isn't built, documented and running with
                     your own trained team by the end of the six months, we keep
-                    working with you until it is — at no extra cost.
+                    working with you until it is — at no extra cost. Terms
+                    apply.
                   </span>
                 </p>
               </div>

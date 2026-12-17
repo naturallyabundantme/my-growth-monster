@@ -104,7 +104,7 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "Is there a guarantee?",
-    a: "Yes — the Month-6 guarantee. If your growth machine isn't built, documented and running with your own trained team by the end of the six months, we keep working with you until it is, at no extra cost. You also own everything we build, so there is nothing to buy back if you leave.",
+    a: "Yes — the Month-6 guarantee. If your growth machine isn't built, documented and running with your own trained team by the end of the six months, we keep working with you until it is, at no extra cost. You also own everything we build, so there is nothing to buy back if you leave. Terms apply — the full terms are in writing and shared before you start.",
   },
   {
     q: "What happens after the 6 months are over?",

@@ -37,13 +37,14 @@ interface Testimonial {
   source?: "google";
 }
 
+/* Only verbatim client words are quoted here. Where we hold a video but not a
+   transcript, the card shows the video and no quote — we don't paraphrase a
+   client into marketing copy and put it in quotation marks. */
 const TESTIMONIALS: Testimonial[] = [
   {
     name: "Anna Woodley",
     company: "Entice Digital Marketing",
     initials: "AW",
-    quote:
-      "The single best investment into our client acquisition. It delivers the exact infrastructure needed to stop relying on sporadic word-of-mouth.",
     video: {
       src: "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447c12f95ed6eaf8d2b.mp4",
       poster:
@@ -52,10 +53,8 @@ const TESTIMONIALS: Testimonial[] = [
   },
   {
     name: "Santosh",
-    company: "Growth Partner Client",
+    company: "Growth Partner client",
     initials: "SK",
-    quote:
-      "Clean systems engineering and automated growth engines that replaced agency fluff with clear, mathematical acquisition tracking.",
     video: {
       src: "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447a3b05e73b2a129ef.mp4",
       poster:
@@ -67,7 +66,7 @@ const TESTIMONIALS: Testimonial[] = [
     company: "Coaching client",
     initials: "RT",
     quote:
-      "Hi Josh, when we first started these sessions I was still very much caught up in the reactiveness. I accept that I am 100% in control of how I allow events, comments and external factors to create my experience. Thanks to you and your willingness to listen without judgement, and grounding through simple strategies and ways of thinking that have assisted me in getting to the place that I am.",
+      "Hi Josh, When we first started these sessions I was still very much caught up in the reactiveness... I accept that I am 100% in control of how I allow events, comments, external factors & internal fear-based thinking create my reality/experience... Thanks to you Josh & your willingness to listen without judgement & grounding through simple strategies & ways of thinking that have assisted me in getting to the place that I am.",
   },
   {
     name: "Marnie Ndour",
@@ -94,11 +93,11 @@ const TESTIMONIALS: Testimonial[] = [
     company: "SelectWise Property Group",
     initials: "AM",
     quote:
-      "Prachi and the Growth Monster team were exceptional to work with. They immediately stepped in to create a key marketing document I required within an extremely tight timeframe. Despite the 24-hour turnaround request, the final proposal was delivered to a very high professional standard, aligned perfectly with my current branding and marketing direction, and met the brief exactly as requested. I truly appreciated the responsiveness, attention to detail, and efficiency of the entire GM team.",
+      "Prachi and the Growth Monster team were exceptional to work with. They immediately stepped in to create a key marketing document I required within an extremely tight timeframe. Despite the 24-hour turnaround request, the final proposal was delivered to a very high professional standard, aligned perfectly with my current branding and marketing direction, and met the brief exactly as requested. I truly appreciated the responsiveness, attention to detail, and efficiency of the entire GM team. Thank you for delivering such a polished result so quickly.",
   },
   {
     name: "Cheyne Kilburn",
-    company: "Google Review",
+    company: "Google review · 1-1 coaching",
     initials: "CK",
     source: "google",
     quote:
@@ -191,15 +190,19 @@ export const ClientProof = () => (
           <BadgeCheck className="h-3.5 w-3.5" /> Our clients
         </span>
         <h2 className="text-3xl font-bold tracking-tight text-foreground font-display md:text-4xl lg:text-5xl">
-          Real clients.{" "}
+          Real people.{" "}
           <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-            Real work.
+            Real outcomes.
           </span>
         </h2>
         <p className="text-lg text-muted-foreground">
           Businesses and individuals we've worked with across Growth Monster's
           services, from lead generation and automation to coaching. Not all of
           them have been through the 6-month build, which is our newest program.
+        </p>
+        <p className="mx-auto max-w-2xl text-xs text-muted-foreground">
+          Quotes are real client feedback, lightly edited for length and
+          clarity. Individual results vary.
         </p>
       </div>
 

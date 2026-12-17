@@ -77,7 +77,7 @@ export const INFOGRAPHS: InfographItem[] = [
       label: "Core principles of flow",
       points: [
         "High Demand Potential: Pumping more leads into a constricted pipe drops conversion efficiency.",
-        "Narrowest Point: Growth is capped mathematically by whichever layer is leaking most.",
+        "Narrowest Point: Growth is capped by whichever layer is leaking most.",
         "Fix Constraint First: Unblock the narrowest point first, and overall revenue flow immediately expands.",
       ],
     },
@@ -100,7 +100,7 @@ export const INFOGRAPHS: InfographItem[] = [
     breakdown: {
       label: "Resource allocation strategy",
       points: [
-        "Highest Return Curve: Focused execution on the primary revenue bottleneck yields exponential gains.",
+        "Highest Return Curve: Focused execution on the primary revenue bottleneck yields outsized gains.",
         "Medium & Low Traps: Busywork, minor cosmetic tweaks, and shiny new tools dilute focus and yield flat curves.",
         "Ruthless Prioritization: Every week, prioritize fixes strictly by revenue impact before touching code or copy.",
       ],

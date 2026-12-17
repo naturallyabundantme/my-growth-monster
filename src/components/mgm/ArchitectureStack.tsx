@@ -86,7 +86,7 @@ export const ArchitectureStack = () => {
               </p>
             </div>
             <span className="hidden sm:inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-primary">
-              live
+              spec
             </span>
           </div>
         ))}
