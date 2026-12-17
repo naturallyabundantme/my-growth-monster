@@ -45,7 +45,7 @@ const MODULES = [
   {
     icon: Magnet,
     title: "Acquisition engine",
-    copy: "Offers, creative, landing pages and campaigns built to produce qualified conversations predictably.",
+    copy: "The system that fills your diary: offers, creative, landing pages and campaigns built to produce qualified conversations predictably.",
   },
   {
     icon: MousePointerClick,
@@ -124,8 +124,8 @@ const MyGrowthMonster = () => {
   return (
     <div className="w-full bg-background selection:bg-primary/20">
       <SEOHead
-        title="My Growth Monster — In-House Growth Machine Architecture"
-        description="Run the free online growth audit to find your bottleneck, or book a session. We architect, build and staff your in-house growth machine in 6 months, then keep it improving."
+        title="My Growth Monster — Your In-House Growth Machine in 6 Months"
+        description="Your enquiries depend on you. We build the growth machine that doesn't — in 6 months, with your team trained to run it. Free growth audit or book a session."
         canonical="/"
         schemaJson={[
           {
@@ -183,18 +183,39 @@ const MyGrowthMonster = () => {
                 For Australian trade &amp; service businesses
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.08] mb-6 tracking-tight text-foreground font-display">
-                We architect and engineer your{" "}
+                Your enquiries depend on you.{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-                  self-improving growth machine
+                  Let's fix that in six months.
                 </span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
-                Growth Monster is the in-house growth architect and engineering
-                department for Australian trade and service businesses — the
-                plumbers, electricians, builders, clinics and agencies that have
-                outgrown word of mouth. We build the systems, hire and train
-                your team, and hand over your own growth machine in 6 months.
+                Growth Monster is your fractional growth director and
+                engineering team. We build your in-house growth machine — the
+                system that fills your diary — hire and train the people who run
+                it, and hand it over. Six months, in your accounts, owned by
+                you.
               </p>
+
+              {/* What you buy, how long it takes, what you end up with. */}
+              <ol className="mb-8 flex flex-col gap-3 sm:flex-row">
+                {[
+                  { step: "01", title: "Diagnose", when: "Month 1" },
+                  { step: "02", title: "Build & train", when: "Months 2–5" },
+                  { step: "03", title: "Hand over", when: "Month 6" },
+                ].map((s) => (
+                  <li
+                    key={s.step}
+                    className="flex-1 basis-0 rounded-xl border border-border/60 bg-card px-4 py-3"
+                  >
+                    <p className="whitespace-nowrap font-mono text-[0.6rem] uppercase tracking-wider text-primary">
+                      Step {s.step} · {s.when}
+                    </p>
+                    <p className="text-sm font-semibold text-foreground">
+                      {s.title}
+                    </p>
+                  </li>
+                ))}
+              </ol>
 
               <div className="mb-4 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
                 <Button
@@ -246,6 +267,14 @@ const MyGrowthMonster = () => {
                     working with you until it is — at no extra cost. Terms
                     apply.
                   </span>
+                </p>
+                <p className="mt-3 border-t border-primary/15 pt-3 text-sm leading-relaxed text-muted-foreground">
+                  <strong className="font-semibold text-foreground">
+                    Investment:
+                  </strong>{" "}
+                  a fixed monthly fee for the six months, scoped to the size of
+                  your team. You see the numbers in writing before anything
+                  starts, and nothing is charged until you have.
                 </p>
               </div>
             </div>

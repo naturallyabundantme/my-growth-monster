@@ -208,8 +208,8 @@ export const ClientProof = () => (
           them have been through the 6-month build, which is our newest program.
         </p>
         <p className="mx-auto max-w-2xl text-xs text-muted-foreground">
-          Quotes are real client feedback, lightly edited for length and
-          clarity. Individual results vary.
+          No invented numbers. Every quote below is a real client's own words,
+          shown verbatim, and the videos are theirs. Individual results vary.
         </p>
       </div>
 

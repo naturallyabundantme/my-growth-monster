@@ -80,11 +80,11 @@ export const GROWTH_AUDIT_FAQS: FaqItem[] = [
 export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   {
     q: "Who is My Growth Monster for?",
-    a: "Australian trade and service businesses — plumbers, electricians, builders, landscapers, clinics, professional services and agencies — that have outgrown word of mouth and need a system instead of more hustle. If you already have a team, or are ready to hire one, the 6-month build fits.",
+    a: "One audience: Australian trade and service businesses — plumbers, electricians, builders, landscapers, clinics and similar — that have outgrown word of mouth and need a system instead of more hustle. If you already have a team, or are ready to hire one, the 6-month build fits.",
   },
   {
     q: "What exactly is My Growth Monster?",
-    a: "It's our done-for-you growth machine architecture and engineering service. We design the machine your business needs, build it inside your accounts, hire and train your in-house team to run it, and hand over the keys at the end of a 6-month program.",
+    a: "It's our done-for-you growth machine architecture and engineering service. You buy a six-month build: month 1 we diagnose and design the machine, months 2–5 we build it inside your accounts and hire and train the people who run it, month 6 we hand it over. You finish owning the accounts, data, SOPs and training library.",
   },
   {
     q: "What happens during the 6-month program?",
@@ -100,7 +100,7 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "How much does it cost?",
-    a: "The 6-month build is a fixed monthly engagement scoped to your business, and the two continuity options after month six are a fraction of the build fee. We don't publish a price list because scope changes with team size — but you get the numbers in writing before anything starts, and nothing is charged until you've seen them.",
+    a: "The 6-month build is a fixed monthly fee for six months, scoped to the size of your team, and the two continuity options after month six are a fraction of that fee. We don't publish a price list because scope changes with team size — but you get the numbers in writing before anything starts, and nothing is charged until you've seen them.",
   },
   {
     q: "Is there a guarantee?",
