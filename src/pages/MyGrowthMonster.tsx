@@ -17,7 +17,7 @@ import { GrowthBottleneckAuditSection } from "@/components/mgm/GrowthBottleneckA
 import { AgentHandoffSection } from "@/components/mgm/AgentHandoff";
 import { BookingSectionWrapper } from "@/components/mgm/BookingSection";
 import { ClientProof } from "@/components/mgm/ClientProof";
-import { MY_GROWTH_MONSTER_FAQS, buildFaqSchema } from "@/lib/faqSchema";
+import { MY_GROWTH_MONSTER_FAQS } from "@/lib/faqSchema";
 import {
   ArrowRight,
   Check,
@@ -139,7 +139,14 @@ const MyGrowthMonster = () => {
               name: "Growth Monster",
               url: "https://growthmonster.org",
             },
-            areaServed: "Worldwide",
+            areaServed: {
+              "@type": "Country",
+              name: "Australia",
+            },
+            audience: {
+              "@type": "BusinessAudience",
+              name: "Australian trade and service businesses",
+            },
             description:
               "We build your growth machine for you in-house, hire and train your team, and hand it over — self-improving and fully owned — after a 6-month program.",
             offers: [
@@ -157,7 +164,9 @@ const MyGrowthMonster = () => {
               },
             ],
           },
-          buildFaqSchema(MY_GROWTH_MONSTER_FAQS),
+          // The FAQPage schema is rendered statically in index.html so crawlers
+          // that don't execute JavaScript can still read it. Adding it here too
+          // would duplicate the FAQPage block.
         ]}
       />
 
@@ -171,7 +180,7 @@ const MyGrowthMonster = () => {
             <div>
               <div className="inline-flex items-center justify-center px-4 py-1.5 mb-6 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
                 <Sparkles className="w-4 h-4 mr-2" />
-                My Growth Monster · System Architect & Engineering
+                For Australian trade &amp; service businesses
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.08] mb-6 tracking-tight text-foreground font-display">
                 We architect and engineer your{" "}
@@ -180,48 +189,34 @@ const MyGrowthMonster = () => {
                 </span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
-                Growth Monster is your in-house growth architect and engineering
-                department. We build the systems for you, hire and train your
-                team, and hand over your own growth machine in 6 months — then
-                keep coaching your team so it keeps improving.
+                Growth Monster is the in-house growth architect and engineering
+                department for Australian trade and service businesses — the
+                plumbers, electricians, builders, clinics and agencies that have
+                outgrown word of mouth. We build the systems, hire and train
+                your team, and hand over your own growth machine in 6 months.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-4">
+              <div className="mb-4 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
                 <Button
                   size="lg"
                   asChild
                   className="rounded-full text-base px-8 py-6 shadow-[0_0_30px_-5px_hsl(var(--primary))] hover:shadow-[0_0_40px_-5px_hsl(var(--primary))] transition-all font-semibold"
                 >
-                  <a href={BOOKING_LINK}>
-                    Book a Growth Audit
+                  <a href="#growth-audit">
+                    Run the free growth audit
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </a>
                 </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  asChild
-                  className="rounded-full text-base px-8 py-6 font-semibold border-primary/20 bg-background/50 backdrop-blur-sm hover:bg-primary/10 hover:text-primary"
-                >
-                  <a href="#growth-audit">Take the 2-minute audit</a>
-                </Button>
               </div>
               <p className="mb-8 text-sm text-muted-foreground">
-                Not ready to talk?{" "}
+                Six questions, two minutes, no email. Or{" "}
                 <a
-                  href="#growth-audit"
+                  href={BOOKING_LINK}
                   className="font-semibold text-primary underline-offset-4 hover:underline"
                 >
-                  Run the online growth audit
+                  book a Growth Audit session
                 </a>{" "}
-                or{" "}
-                <a
-                  href="#continuity"
-                  className="font-semibold text-primary underline-offset-4 hover:underline"
-                >
-                  see your continuity options
-                </a>
-                .
+                and we'll walk your bottleneck through with you.
               </p>
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground font-medium">
@@ -230,13 +225,27 @@ const MyGrowthMonster = () => {
                   program
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Users className="h-4 w-4 text-primary" /> Team hired &
+                  <Users className="h-4 w-4 text-primary" /> Team hired &amp;
                   trained
                 </span>
                 <span className="flex items-center gap-1.5">
                   <ShieldCheck className="h-4 w-4 text-primary" /> You own
                   everything
                 </span>
+              </div>
+
+              <div className="mt-6 rounded-2xl border border-primary/25 bg-primary/5 p-4">
+                <p className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground">
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                  <span>
+                    <strong className="font-semibold">
+                      Month-6 guarantee.
+                    </strong>{" "}
+                    If your machine isn't built, documented and running with
+                    your own trained team by the end of the six months, we keep
+                    working with you until it is — at no extra cost.
+                  </span>
+                </p>
               </div>
             </div>
 
@@ -411,9 +420,9 @@ const MyGrowthMonster = () => {
             </span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-6">
-            Seven quick questions and we'll send your growth plan — mapped to
-            the bottleneck the audit found, with the team we'd hire and train to
-            run it. Two minutes, no obligation.
+            A few quick questions — details last — and we'll send your growth
+            plan, mapped to the bottleneck the audit found, with the team we'd
+            hire and train to run it. No obligation.
           </p>
           <div className="mb-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">

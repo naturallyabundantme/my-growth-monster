@@ -21,6 +21,9 @@ import GrowthPlan from "./pages/GrowthPlan";
 import ProcessPage from "./pages/Process";
 import MyGrowthMonster from "./pages/MyGrowthMonster";
 import NotFound from "./pages/NotFound";
+import Privacy from "./pages/Privacy";
+import Terms from "./pages/Terms";
+import { ConsentBanner } from "./components/ConsentBanner";
 
 const queryClient = new QueryClient();
 
@@ -70,6 +73,8 @@ const App = () => (
               </Layout>
             }
           />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route
             path="*"
@@ -80,6 +85,7 @@ const App = () => (
             }
           />
         </Routes>
+        <ConsentBanner />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

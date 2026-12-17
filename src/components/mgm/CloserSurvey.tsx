@@ -27,48 +27,50 @@ import { OpportunityStep } from "@/components/mgm/closer/OpportunityStep";
 import { ConcernStep } from "@/components/mgm/closer/ConcernStep";
 import { ReinforceStep } from "@/components/mgm/closer/ReinforceStep";
 
+// Contact details are asked LAST. The visitor gets value from the questions
+// first, so the form never opens by demanding name, email and phone.
 const STEPS = [
   {
     letter: "01",
-    short: "Details",
-    title: "Your details",
-    subtitle: "So the plan and the research brief go to the right person.",
-  },
-  {
-    letter: "02",
     short: "Focus",
     title: "What number isn't moving?",
     subtitle: "The one metric you'd fix first if you could.",
   },
   {
-    letter: "03",
+    letter: "02",
     short: "Reality",
     title: "Here's what we think is really happening",
     subtitle: "Name it precisely — then it can be fixed.",
   },
   {
-    letter: "04",
+    letter: "03",
     short: "History",
     title: "Where you are — and how you got here",
     subtitle: "The context behind the numbers today.",
   },
   {
-    letter: "05",
+    letter: "04",
     short: "Upside",
     title: "What changes once it's built",
     subtitle: "Three things that move when the machine is running.",
   },
   {
-    letter: "06",
+    letter: "05",
     short: "Concerns",
     title: "What you're weighing up",
     subtitle: "The honest answers before you decide anything.",
   },
   {
-    letter: "07",
+    letter: "06",
     short: "Confirm",
     title: "Confirm and send",
     subtitle: "Here's what you've told us — and what happens next.",
+  },
+  {
+    letter: "07",
+    short: "Details",
+    title: "Where do we send the plan?",
+    subtitle: "Last step — your details, then the plan goes out.",
   },
 ];
 
@@ -124,10 +126,6 @@ export const CloserSurvey = () => {
     );
 
   const next = () => {
-    if (step === 0 && !isValidOptinSubmission(name, email, phone)) {
-      setError(DETAILS_ERROR);
-      return;
-    }
     setError("");
     setStep((s) => Math.min(s + 1, STEPS.length - 1));
   };
@@ -221,6 +219,61 @@ export const CloserSurvey = () => {
     switch (step) {
       case 0:
         return (
+          <ClarifyStep
+            painTarget={painTarget}
+            onPainTarget={setPainTarget}
+            painDuration={painDuration}
+            onPainDuration={setPainDuration}
+            tried={tried}
+            onToggleTried={toggleTried}
+          />
+        );
+      case 1:
+        return (
+          <LabelStep
+            painLabel={painLabel}
+            audit={audit}
+            labelReaction={labelReaction}
+            onLabelReaction={setLabelReaction}
+            labelNote={labelNote}
+            onLabelNote={setLabelNote}
+          />
+        );
+      case 2:
+        return (
+          <OverviewStep
+            situationNow={situationNow}
+            onSituationNow={setSituationNow}
+            historyContext={historyContext}
+            onHistoryContext={setHistoryContext}
+            rootCause={rootCause}
+            onRootCause={setRootCause}
+          />
+        );
+      case 3:
+        return (
+          <OpportunityStep
+            opportunities={opportunities}
+            priority={priority}
+            onPriority={setPriority}
+          />
+        );
+      case 4:
+        return <ConcernStep concern={concern} onConcern={setConcern} />;
+      case 5:
+        return (
+          <ReinforceStep
+            painLabel={painLabel}
+            audit={audit}
+            painDuration={painDuration}
+            tried={tried}
+            priority={priority}
+            concern={concern}
+            interest={activeInterest.value}
+          />
+        );
+      default:
+        return (
           <DetailsStep
             name={name}
             onName={setName}
@@ -237,62 +290,6 @@ export const CloserSurvey = () => {
             interestOptions={interestOptions}
             activeInterest={activeInterest}
             audit={audit}
-          />
-        );
-      case 1:
-        return (
-          <ClarifyStep
-            painTarget={painTarget}
-            onPainTarget={setPainTarget}
-            painDuration={painDuration}
-            onPainDuration={setPainDuration}
-            tried={tried}
-            onToggleTried={toggleTried}
-          />
-        );
-      case 2:
-        return (
-          <LabelStep
-            painLabel={painLabel}
-            audit={audit}
-            labelReaction={labelReaction}
-            onLabelReaction={setLabelReaction}
-            labelNote={labelNote}
-            onLabelNote={setLabelNote}
-          />
-        );
-      case 3:
-        return (
-          <OverviewStep
-            situationNow={situationNow}
-            onSituationNow={setSituationNow}
-            historyContext={historyContext}
-            onHistoryContext={setHistoryContext}
-            rootCause={rootCause}
-            onRootCause={setRootCause}
-          />
-        );
-      case 4:
-        return (
-          <OpportunityStep
-            opportunities={opportunities}
-            priority={priority}
-            onPriority={setPriority}
-          />
-        );
-      case 5:
-        return <ConcernStep concern={concern} onConcern={setConcern} />;
-      default:
-        return (
-          <ReinforceStep
-            painLabel={painLabel}
-            audit={audit}
-            painDuration={painDuration}
-            tried={tried}
-            priority={priority}
-            concern={concern}
-            email={email}
-            interest={activeInterest.value}
           />
         );
     }
@@ -364,7 +361,7 @@ export const CloserSurvey = () => {
         </button>
 
         <span className="hidden text-[11px] text-muted-foreground sm:block">
-          {step === 0
+          {step === STEPS.length - 1
             ? "No spam — details are only used for this request."
             : "Skip anything you'd rather cover live."}
         </span>

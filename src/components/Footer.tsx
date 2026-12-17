@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { buildUtmUrl } from "@/lib/utm";
+import { clearConsentChoice } from "@/lib/consent";
 
 const BOOKING_LINK = "/#book-session";
 const PLANETWILD_URL = buildUtmUrl("https://planetwild.com", {
@@ -151,12 +152,28 @@ export const Footer = () => (
               </a>
             </div>
             <div className="flex flex-col gap-2 pt-2">
-              <a href="#" className="hover:text-primary transition-colors">
+              <Link
+                to="/privacy"
+                className="hover:text-primary transition-colors"
+              >
                 Privacy Policy
-              </a>
-              <a href="#" className="hover:text-primary transition-colors">
+              </Link>
+              <Link
+                to="/terms"
+                className="hover:text-primary transition-colors"
+              >
                 Terms of Service
-              </a>
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  clearConsentChoice();
+                  window.location.reload();
+                }}
+                className="text-left hover:text-primary transition-colors"
+              >
+                Cookie settings
+              </button>
             </div>
           </div>
         </div>

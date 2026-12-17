@@ -10,7 +10,6 @@ interface ReinforceStepProps {
   tried: string[];
   priority: string;
   concern: string;
-  email: string;
   interest: string;
 }
 
@@ -21,7 +20,6 @@ export const ReinforceStep = ({
   tried,
   priority,
   concern,
-  email,
   interest,
 }: ReinforceStepProps) => (
   <div className="space-y-5">
@@ -81,7 +79,7 @@ export const ReinforceStep = ({
     </div>
 
     <p className="text-xs text-muted-foreground">
-      Sending to {email.trim() || "your email"} · {interest}
+      Next: your details, then the plan goes out · {interest}
     </p>
   </div>
 );

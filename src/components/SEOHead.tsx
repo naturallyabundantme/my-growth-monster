@@ -9,9 +9,11 @@ interface SEOHeadProps {
   schemaJson?: object | object[];
 }
 
-const SITE_ORIGIN = "https://growthmonster.org";
+const SITE_ORIGIN = "https://mygrowthmonster.com";
+// 1200x630 social preview card — never the square logo, which renders badly in
+// link previews.
 const DEFAULT_OG_IMAGE =
-  "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/32b0721e-91f9-44c2-90ce-c170959627a0.png";
+  "https://vibe.filesafe.space/1797406855886078559/assets/49cb01ec-2558-4a40-87cf-d8427aed5fa7.png";
 
 /**
  * Centralised SEO head component.

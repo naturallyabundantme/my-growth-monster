@@ -1,6 +1,8 @@
 // CRM form-tracking helper for Growth Monster.
 // Wired to the connected form_tracking integration (LeadConnector).
 
+import { trackLead } from "@/lib/pixel";
+
 type StandardTrackingFieldKey = string;
 type RegisteredCustomFieldId = string;
 type TrackingCustomField = { value?: unknown; label: string };
@@ -113,6 +115,13 @@ export const postTrackingEvent = (
         });
         return false;
       }
+      // A submission that carried contact identity and reached the CRM is a
+      // real lead — tell the Meta Pixel so ad optimisation can see conversions
+      // instead of page views only. No-op when consent was declined.
+      trackLead(
+        (trackingPayload.properties as { formName?: string })?.formName ??
+          String(trackingPayload.formId ?? "Lead"),
+      );
       return true;
     })
     .catch((error: unknown) => {
