@@ -96,19 +96,19 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "How much does it cost?",
-    a: "Core — Click-to-Close Managed System: A$2,997/mo for months 1–3 while we install it, then A$1,997/mo from month 4, flat as you grow. Optional add-ons for core clients: Growth Partner +A$1,000/mo from month 4, Lead-Flow +A$2,000/mo once follow-up is fixed. Max stack is A$4,997/mo, plus ad spend and usage. Software only is A$167/mo, or A$197/mo with custom setup and website — never A$197 for the managed system.",
+    a: "Core — Click-to-Close Managed System: A$2,997/mo for the first three months while we install it, with no lock-in — change your mind anytime. From month 4 it's A$1,997/mo on a 12-month growth management commitment, and from month 16 it stays at A$1,997/mo month to month. Cancel anytime with 30 days' notice. Optional add-ons for core clients: Advanced Strategy from +A$1,000/mo, Lead-Flow +A$2,000/mo once follow-up is fixed. Max stack is A$4,997/mo, plus ad spend and usage. Software only is A$167/mo, or A$197/mo with custom setup and website — never A$197 for the managed system.",
   },
   {
     q: "What's included in the core offer?",
     a: "System install, follow-up, nurture and booking pipeline, monthly strategy and bottleneck review, team accountability, teaching up to 2 hours a month, standard reporting, and the Growth Monster App. Usage is capped and included to the cap, then rebilled.",
   },
   {
-    q: "Is there a lock-in or a guarantee?",
-    a: "No lock-in. You own your system — accounts, data, pipelines, SOPs and training library. If you ever want to run it fully yourselves, we train your team and hand it over, and we stay on to keep quality and team performance running smoothly. Terms apply and are shared in writing before you start.",
+    q: "Is there a lock-in?",
+    a: "The first three months are no lock-in — change your mind anytime. From month 4 it's a 12-month growth management commitment at A$1,997/mo, and from month 16 it stays at A$1,997/mo month to month, cancellable anytime with 30 days' notice. You own your system throughout — accounts, data, pipelines, SOPs and training library. Terms apply and are shared in writing before you start.",
   },
   {
     q: "What happens after month 3?",
-    a: "From month 4 we move into run, teach and stay: we run the system with you, teach your team, hold a monthly strategy and bottleneck review, and keep them accountable. You can add Growth Partner or Lead-Flow once the core is working.",
+    a: "From month 4 we move into growth management on a 12-month commitment at A$1,997/mo: we run the system with you, teach your team, hold a monthly strategy and bottleneck review, and keep them accountable. After that it stays at A$1,997/mo month to month, cancellable with 30 days' notice. You can add Advanced Strategy or Lead-Flow once the core is working.",
   },
   {
     q: "Do I own the system?",

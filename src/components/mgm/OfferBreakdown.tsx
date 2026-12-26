@@ -199,6 +199,39 @@ export const OfferBreakdown = () => {
           </div>
         </div>
 
+        {/* Commitment */}
+        <div className="mt-8 rounded-3xl border border-border/60 bg-card p-7 md:p-8">
+          <div className="mb-5 flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+              <ShieldCheck className="h-5 w-5 text-primary" />
+            </div>
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                How the commitment works
+              </p>
+              <h3 className="text-lg font-bold text-foreground">
+                No lock-in to start. Then 12 months. Then month to month.
+              </h3>
+            </div>
+          </div>
+
+          <ol className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {OFFER.commitment.map((c) => (
+              <li
+                key={c.step}
+                className="rounded-2xl border border-border/50 bg-secondary/5 p-4"
+              >
+                <p className="font-mono text-[11px] uppercase tracking-widest text-primary">
+                  {c.step} · {c.label}
+                </p>
+                <p className="mt-1.5 text-sm leading-relaxed text-foreground">
+                  {c.note}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
         {/* Handover */}
         <div className="mt-8 rounded-3xl border border-primary/30 bg-primary/5 p-7 md:p-8">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
@@ -214,8 +247,8 @@ export const OfferBreakdown = () => {
                   {OFFER.handover}
                 </p>
                 <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
-                  <ShieldCheck className="h-3.5 w-3.5" /> No lock-in · You own
-                  your system
+                  <ShieldCheck className="h-3.5 w-3.5" /> No lock-in for the
+                  first 3 months · You own your system
                 </p>
               </div>
             </div>

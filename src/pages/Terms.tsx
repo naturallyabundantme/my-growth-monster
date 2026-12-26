@@ -58,11 +58,13 @@ export const Terms = () => (
               website is an offer capable of acceptance on its own.
             </p>
             <p className="mt-3">
-              The prices shown on this site — A$2,997/mo for the install months,
-              A$1,997/mo from month 4, and the optional add-ons — are indicative
-              and confirmed in that agreement. There is no lock-in: if you
-              choose to run the system fully yourselves, we train your team and
-              hand it over.
+              The prices shown on this site — A$2,997/mo for the first three
+              install months, A$1,997/mo from month 4 on a 12-month growth
+              management commitment, then A$1,997/mo month to month with 30
+              days' notice to cancel, plus the optional add-ons — are indicative
+              and confirmed in that agreement. The first three months carry no
+              lock-in. If you choose to run the system fully yourselves, we
+              train your team and hand it over.
             </p>
           </section>
 

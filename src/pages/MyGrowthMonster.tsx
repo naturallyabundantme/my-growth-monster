@@ -97,7 +97,7 @@ const COMPARE = [
       "Installed in your accounts in 3 months",
       "We run it with you, then teach your team",
       "Monthly strategy + bottleneck review",
-      "No lock-in — handover whenever you're ready",
+      "No lock-in for the first 3 months",
     ],
   },
 ];
@@ -148,29 +148,37 @@ const MyGrowthMonster = () => {
               name: "Service-based business owners",
             },
             description:
-              "A managed click-to-close growth system: installed in your accounts over three months, run with you, taught to your team, with handover whenever you're ready. No lock-in — you own the system.",
+              "A managed click-to-close growth system: installed in your accounts over three months, run with you, taught to your team, with handover whenever you're ready. No lock-in for the first three months — you own the system.",
             offers: [
               {
                 "@type": "Offer",
                 name: "Core — Click-to-Close Managed System (install)",
                 description:
-                  "Months 1–3 install: system build, follow-up, nurture and booking pipeline, monthly strategy and bottleneck review, team accountability, teaching up to 2 hours a month, standard reporting and the Growth Monster App.",
+                  "Months 1–3 install: system build, follow-up, nurture and booking pipeline, monthly strategy and bottleneck review, team accountability, teaching up to 2 hours a month, standard reporting and the Growth Monster App. No lock-in — change your mind anytime.",
                 price: "2997",
                 priceCurrency: "AUD",
               },
               {
                 "@type": "Offer",
-                name: "Core — Click-to-Close Managed System (run, teach, stay)",
+                name: "Core — Click-to-Close Managed System (growth management)",
                 description:
-                  "From month 4: we run the system with you, teach your team and stay on as accountability partners. Flat as you grow.",
+                  "Months 4–15: 12-month growth management commitment at A$1,997/mo. We run the system with you, teach your team and stay on as accountability partners.",
                 price: "1997",
                 priceCurrency: "AUD",
               },
               {
                 "@type": "Offer",
-                name: "Growth Partner add-on",
+                name: "Core — Click-to-Close Managed System (month to month)",
                 description:
-                  "From month 4: 90-minute leadership strategy, custom dashboards and a monthly pipeline conversion audit.",
+                  "From month 16: stays at A$1,997/mo on a month-to-month basis. Cancel anytime with 30 days' notice.",
+                price: "1997",
+                priceCurrency: "AUD",
+              },
+              {
+                "@type": "Offer",
+                name: "Advanced Strategy add-on",
+                description:
+                  "Core clients only, from A$1,000/mo: we manage it for you or train your team to run it, with a 90-minute leadership strategy session, custom dashboards and a monthly pipeline conversion audit.",
                 price: "1000",
                 priceCurrency: "AUD",
               },
@@ -211,8 +219,8 @@ const MyGrowthMonster = () => {
               <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
                 Growth Monster is your managed click-to-close growth system. We
                 install it in your accounts, run it with you, teach your team —
-                and stay on as accountability partners while you grow. No
-                lock-in, you own your system.
+                and stay on as accountability partners while you grow. You own
+                your system.
               </p>
 
               {/* What you buy, how long it takes, what you end up with. */}
@@ -278,10 +286,13 @@ const MyGrowthMonster = () => {
                 <p className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                   <span>
-                    <strong className="font-semibold">No lock-in.</strong> If
-                    you ever want to run it fully yourselves, we train your team
-                    and hand it over — and stay on to keep quality and team
-                    performance running smoothly. You own your system.
+                    <strong className="font-semibold">
+                      No lock-in for the first 3 months.
+                    </strong>{" "}
+                    Change your mind anytime. After that it's a 12-month growth
+                    management commitment at A$1,997/mo, then month to month —
+                    cancel anytime with 30 days' notice. You own your system
+                    either way.
                   </span>
                 </p>
                 <p className="mt-3 border-t border-primary/15 pt-3 text-sm leading-relaxed text-muted-foreground">
@@ -289,8 +300,8 @@ const MyGrowthMonster = () => {
                     Investment:
                   </strong>{" "}
                   A$2,997/mo for the first three months while we install it,
-                  then A$1,997/mo flat as you grow. Add-ons optional. Ad spend
-                  and usage billed separately.
+                  then A$1,997/mo. Add-ons optional. Ad spend and usage billed
+                  separately.
                 </p>
               </div>
             </div>
@@ -422,8 +433,8 @@ const MyGrowthMonster = () => {
               Frequently asked questions
             </h2>
             <p className="text-lg text-muted-foreground">
-              Straight answers about the program, the team and what happens
-              after month six.
+              Straight answers about the install, the team and what happens
+              after month three.
             </p>
           </div>
           <Accordion type="single" collapsible className="w-full space-y-4">

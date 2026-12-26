@@ -12,11 +12,11 @@ export interface InterestOption {
 export const DEFAULT_INTEREST_OPTIONS: InterestOption[] = [
   {
     value: "Core — Click-to-Close Managed System",
-    hint: "A$2,997/mo for months 1–3 while we install it, then A$1,997/mo flat. Install, run, teach and stay.",
+    hint: "A$2,997/mo for months 1–3, no lock-in. Then A$1,997/mo on a 12-month commitment, then month to month.",
   },
   {
-    value: "Core + Growth Partner add-on",
-    hint: "+A$1,000/mo from month 4 — leadership strategy, custom dashboards and a monthly pipeline conversion audit.",
+    value: "Core + Advanced Strategy add-on",
+    hint: "From +A$1,000/mo — we manage it for you or train your team, with leadership strategy, dashboards and a monthly conversion audit.",
   },
   {
     value: "Core + Lead-Flow add-on",
@@ -64,7 +64,11 @@ export const buildInterestOptions = (
   options.push(
     {
       value: "Core — Click-to-Close Managed System",
-      hint: "Install months 1–3 at A$2,997/mo, then A$1,997/mo flat as you grow.",
+      hint: "Install months 1–3 at A$2,997/mo with no lock-in, then A$1,997/mo.",
+    },
+    {
+      value: "Core + Advanced Strategy add-on",
+      hint: "From +A$1,000/mo — we manage it for you or train your team to run it.",
     },
     {
       value: "Core + Lead-Flow add-on",
@@ -496,7 +500,7 @@ export const CONCERNS: Concern[] = [
     id: "cost",
     label: "It's a big commitment right now",
     answer:
-      "The core system is A$2,997/mo for the first three months while we install it, then A$1,997/mo flat as you grow — less than a full-time growth hire, and you own the system at the end. If your bottleneck is costing more per month than that, the maths is on your side, and we show you that number in the session before you decide anything.",
+      "The core system is A$2,997/mo for the first three months while we install it — no lock-in, change your mind anytime. From month 4 it's A$1,997/mo on a 12-month growth management commitment, then month to month with 30 days' notice. That's less than a full-time growth hire, and you own the system at the end. If your bottleneck is costing more per month than that, the maths is on your side, and we show you that number in the session before you decide anything.",
   },
   {
     id: "team",
@@ -508,7 +512,7 @@ export const CONCERNS: Concern[] = [
     id: "agency",
     label: "We've been burned by agencies before",
     answer:
-      "Fair. Agencies rent you execution and keep the system. We install it inside your accounts, document everything and teach your team to run it. There's no lock-in — if you left after month three, the system is still yours and still running.",
+      "Fair. Agencies rent you execution and keep the system. We install it inside your accounts, document everything and teach your team to run it. The first three months are no lock-in — if you left after month three, the system is still yours and still running.",
   },
   {
     id: "timing",
