@@ -28,7 +28,7 @@ export interface OfferCommitmentStep {
 export const OFFER = {
   headline: "Install. Run. Teach. Stay.",
   intro:
-    "We install it, run it with you, teach your team — and stay on as accountability partners while you grow. Monthly strategy call, bottleneck review, team looked after. If you ever want to run it fully yourselves, we train your team and hand it over. You own your system.",
+    "Months 1–3 we install it. From month 4 we run it with you, teach your team and stay on as accountability partners on a 12-month growth management commitment — then month to month. Monthly strategy call, bottleneck review, team looked after. If you ever want to run it fully yourselves, we train your team and hand it over. You own your system.",
 
   core: {
     name: "Core — Click-to-Close Managed System",

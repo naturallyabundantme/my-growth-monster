@@ -94,7 +94,7 @@ const COMPARE = [
     label: "My Growth Monster",
     tone: "primary" as const,
     points: [
-      "Installed in your accounts in 3 months",
+      "Installed in your accounts over months 1–3",
       "We run it with you, then teach your team",
       "Monthly strategy + bottleneck review",
       "No lock-in for the first 3 months",
@@ -125,7 +125,7 @@ const MyGrowthMonster = () => {
     <div className="w-full bg-background selection:bg-primary/20">
       <SEOHead
         title="My Growth Monster — Managed Click-to-Close Growth System"
-        description="We install your click-to-close growth system in 90 days, run it with you, teach your team and stay on. From A$2,997/mo. Free growth audit or book a session."
+        description="We install your click-to-close growth system over months 1–3, then run it with you and teach your team. A$2,997/mo to install, then A$1,997/mo. Free growth audit."
         canonical="/"
         schemaJson={[
           {
@@ -213,21 +213,25 @@ const MyGrowthMonster = () => {
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.08] mb-6 tracking-tight text-foreground font-display">
                 Your enquiries depend on you.{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-                  Let's fix that in 90 days.
+                  We install the system that fixes it.
                 </span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
-                Growth Monster is your managed click-to-close growth system. We
-                install it in your accounts, run it with you, teach your team —
-                and stay on as accountability partners while you grow. You own
-                your system.
+                Growth Monster is your managed click-to-close growth system.
+                Months 1–3 we install it in your accounts. From month 4 we run
+                it with you, teach your team and stay on as accountability
+                partners. You own your system.
               </p>
 
               {/* What you buy, how long it takes, what you end up with. */}
               <ol className="mb-8 flex flex-col gap-3 sm:flex-row">
                 {[
                   { step: "01", title: "Install", when: "Months 1–3" },
-                  { step: "02", title: "Run, teach & stay", when: "Month 4+" },
+                  {
+                    step: "02",
+                    title: "Run, teach & stay",
+                    when: "Months 4–15",
+                  },
                   { step: "03", title: "Hand over", when: "When you're ready" },
                 ].map((s) => (
                   <li
@@ -270,7 +274,7 @@ const MyGrowthMonster = () => {
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground font-medium">
                 <span className="flex items-center gap-1.5">
                   <CalendarClock className="h-4 w-4 text-primary" /> Installed
-                  in 3 months
+                  over months 1–3
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Users className="h-4 w-4 text-primary" /> Team taught &amp;
@@ -299,9 +303,9 @@ const MyGrowthMonster = () => {
                   <strong className="font-semibold text-foreground">
                     Investment:
                   </strong>{" "}
-                  A$2,997/mo for the first three months while we install it,
-                  then A$1,997/mo. Add-ons optional. Ad spend and usage billed
-                  separately.
+                  A$2,997/mo for months 1–3 while we install it, then A$1,997/mo
+                  on a 12-month growth management commitment, then month to
+                  month. Add-ons optional. Ad spend and usage billed separately.
                 </p>
               </div>
             </div>
@@ -473,7 +477,7 @@ const MyGrowthMonster = () => {
           <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight text-foreground font-display">
             Your click-to-close system.{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-              Installed in 90 days.
+              Built inside your business.
             </span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-6">

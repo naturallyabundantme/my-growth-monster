@@ -37,7 +37,7 @@ export const OfferBreakdown = () => {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-5 lg:gap-8">
           {/* Core */}
-          <div className="relative flex flex-col rounded-3xl border-2 border-primary bg-card p-8 shadow-2xl md:p-10 lg:col-span-3">
+          <div className="relative flex flex-col rounded-3xl border-2 border-primary bg-card p-8 shadow-2xl md:p-10 lg:col-span-3 lg:self-start">
             <div className="absolute -top-3 left-8 rounded-full bg-primary px-4 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground">
               Core
             </div>

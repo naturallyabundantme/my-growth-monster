@@ -8,7 +8,7 @@ const PHASES = [
     deliverables: [
       "Growth diagnostic",
       "System architecture map",
-      "90-day build plan",
+      "Install roadmap",
     ],
   },
   {
@@ -82,8 +82,9 @@ export const BuildTimeline = () => {
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Months 1–3 install the machine. From month 4 we run it with you,
-            teach your team and stay on — handover whenever you're ready. The
-            capability stays in your business.
+            teach your team and stay on through the 12-month growth management
+            commitment — handover whenever you're ready. The capability stays in
+            your business.
           </p>
         </div>
 
