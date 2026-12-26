@@ -506,7 +506,7 @@ export const CONCERNS: Concern[] = [
     id: "team",
     label: "We don't have the team or the time",
     answer:
-      "You don't need a growth team before we start. Months 1–3 we install the system and help you hire and train the people who'll run it, with teaching capped at 2 hours a month. If you'd rather run it fully yourselves later, we train your team and hand it over.",
+      "You don't need a growth team before we start. Months 1–3 we install the system, help you hire the people who'll run it and teach them to run everything, with teaching capped at 2 hours a month. Handover is whenever you're ready.",
   },
   {
     id: "agency",

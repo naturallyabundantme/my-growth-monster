@@ -95,7 +95,7 @@ const COMPARE = [
     tone: "primary" as const,
     points: [
       "Installed in your accounts over months 1–3",
-      "We run it with you, then teach your team",
+      "We teach your team to run everything",
       "Monthly strategy + bottleneck review",
       "No lock-in for the first 3 months",
     ],
@@ -125,7 +125,7 @@ const MyGrowthMonster = () => {
     <div className="w-full bg-background selection:bg-primary/20">
       <SEOHead
         title="My Growth Monster — Managed Click-to-Close Growth System"
-        description="We install your click-to-close growth system over months 1–3, then run it with you and teach your team. A$2,997/mo to install, then A$1,997/mo. Free growth audit."
+        description="We install your click-to-close growth system and teach your team to run it over months 1–3, then run it with you. A$2,997/mo to install, then A$1,997/mo. Free growth audit."
         canonical="/"
         schemaJson={[
           {
@@ -218,18 +218,18 @@ const MyGrowthMonster = () => {
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
                 Growth Monster is your managed click-to-close growth system.
-                Months 1–3 we install it in your accounts. From month 4 we run
-                it with you, teach your team and stay on as accountability
-                partners. You own your system.
+                Months 1–3 we install it in your accounts and teach your team to
+                run everything. From month 4 we run it with you and stay on as
+                accountability partners. You own your system.
               </p>
 
               {/* What you buy, how long it takes, what you end up with. */}
               <ol className="mb-8 flex flex-col gap-3 sm:flex-row">
                 {[
-                  { step: "01", title: "Install", when: "Months 1–3" },
+                  { step: "01", title: "Install & teach", when: "Months 1–3" },
                   {
                     step: "02",
-                    title: "Run, teach & stay",
+                    title: "Run & stay",
                     when: "Months 4–15",
                   },
                   { step: "03", title: "Hand over", when: "When you're ready" },

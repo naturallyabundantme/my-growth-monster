@@ -80,19 +80,19 @@ export const GROWTH_AUDIT_FAQS: FaqItem[] = [
 export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   {
     q: "Who is My Growth Monster for?",
-    a: "Service-based business owners — trades, clinics, professional services, agencies and similar — who have outgrown word of mouth and need a system instead of more hustle. It works whether you already have a team or are about to hire one: we install the system, run it with you, then teach your people to run it.",
+    a: "Service-based business owners — trades, clinics, professional services, agencies and similar — who have outgrown word of mouth and need a system instead of more hustle. It works whether you already have a team or are about to hire one: months 1–3 we install the system and teach your people to run everything, then we run it with you.",
   },
   {
     q: "What exactly is My Growth Monster?",
-    a: "A managed click-to-close growth system. Months 1–3 we install it: tracking, CRM, follow-up, nurture and booking pipeline, plus the reporting your team works from. From month 4 we run it with you, teach your team and stay on as accountability partners. When you're ready to run it fully yourselves, we train your team and hand it over.",
+    a: "A managed click-to-close growth system. Months 1–3 we install it — tracking, CRM, follow-up, nurture and booking pipeline, plus the reporting your team works from — and teach your team to run everything. From month 4 we run it with you and stay on as accountability partners. Handover whenever you're ready.",
   },
   {
     q: "What happens during the install?",
-    a: "Months 1–3: audit and architecture, hiring and training your team, then the foundation build — tracking, CRM, pipelines and attribution. Acquisition goes live from month 4, and we keep automating and optimising while the machine runs.",
+    a: "Months 1–3: audit and architecture, hiring and training your team, the foundation build — tracking, CRM, pipelines and attribution — then acquisition goes live and we teach your team to run the whole thing. From month 4 we run it with you and keep optimising against real conversion data.",
   },
   {
     q: "Do you really hire and train our team?",
-    a: "Yes. We define the roles and scorecards, help you source and interview candidates, then train your people inside your live system with SOPs and recorded walkthroughs. Teaching is capped at 2 hours a month in the core offer, and we certify your team before any handover.",
+    a: "Yes. In months 1–3 we define the roles and scorecards, help you source and interview candidates, then train your people inside your live system with SOPs and recorded walkthroughs until they can run everything. Teaching is capped at 2 hours a month in the core offer, and we certify your team before any handover.",
   },
   {
     q: "How much does it cost?",
@@ -108,7 +108,7 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "What happens after month 3?",
-    a: "From month 4 we move into growth management on a 12-month commitment at A$1,997/mo: we run the system with you, teach your team, hold a monthly strategy and bottleneck review, and keep them accountable. After that it stays at A$1,997/mo month to month, cancellable with 30 days' notice. You can add Advanced Strategy or Lead-Flow once the core is working.",
+    a: "From month 4 we move into growth management on a 12-month commitment at A$1,997/mo: we run the system with you, hold a monthly strategy and bottleneck review, and keep your team accountable through 1-1s with them. After that it stays at A$1,997/mo month to month, cancellable with 30 days' notice. You can add Advanced Strategy or Lead-Flow once the core is working.",
   },
   {
     q: "Do I own the system?",

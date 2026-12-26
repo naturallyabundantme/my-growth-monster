@@ -12,7 +12,7 @@ const PHASES = [
     ],
   },
   {
-    month: "Month 02",
+    month: "Month 01–02",
     title: "Hire & train your team",
     copy: "We write the role scorecards, sit in on interviews, and start training your people on the system they're about to own — so the team is in place before the build lands.",
     deliverables: [
@@ -22,7 +22,7 @@ const PHASES = [
     ],
   },
   {
-    month: "Month 03",
+    month: "Month 02",
     title: "Foundation build",
     copy: "Tracking, CRM, pipelines and attribution go in next — so every dollar and every lead is measured from the start.",
     deliverables: [
@@ -32,7 +32,7 @@ const PHASES = [
     ],
   },
   {
-    month: "Month 04+",
+    month: "Month 03",
     title: "Acquisition live",
     copy: "We launch your acquisition engine — offers, creative, landing pages and campaigns — inside your own accounts.",
     deliverables: [
@@ -42,23 +42,23 @@ const PHASES = [
     ],
   },
   {
-    month: "Ongoing",
-    title: "Automate & optimize",
-    copy: "We wire the follow-up, nurture and reporting loops, then tune the machine against real conversion data.",
+    month: "Month 03",
+    title: "Teach your team to run everything",
+    copy: "We hand over the controls while we're still beside you. Your team runs the machine, the follow-up and the reporting with us watching — until they can run it without us.",
     deliverables: [
-      "Nurture sequences",
-      "AI agents & reporting",
-      "Conversion optimisation",
+      "SOPs & recorded walkthroughs",
+      "Team certification",
+      "Automation & reporting loops",
     ],
   },
   {
-    month: "When ready",
-    title: "Handover & operate",
-    copy: "Your team runs the machine. We shadow, certify and move into ongoing 1-1s with them — you don't need to attend.",
+    month: "Month 04+",
+    title: "Run, stay & hand over",
+    copy: "The machine is installed and your team is running it. We stay on as accountability partners — monthly strategy, bottleneck review and 1-1s with your team, not you.",
     deliverables: [
-      "Team certification",
-      "Ownership handover",
-      "Ongoing 1-1 cadence",
+      "Monthly strategy call",
+      "Bottleneck review",
+      "1-1s with your team",
     ],
   },
 ];
@@ -81,8 +81,9 @@ export const BuildTimeline = () => {
             </span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Months 1–3 install the machine. From month 4 we run it with you,
-            teach your team and stay on through the 12-month growth management
+            Months 1–3 we install the machine and teach your team to run
+            everything. From month 4 we run it with you and stay on as
+            accountability partners through the 12-month growth management
             commitment — handover whenever you're ready. The capability stays in
             your business.
           </p>

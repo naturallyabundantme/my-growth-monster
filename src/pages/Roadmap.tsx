@@ -396,9 +396,9 @@ const Roadmap = () => {
 
           <p className="text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             A managed click-to-close system: months 1–3 we install it in your
-            accounts — strategy, software, systems and SOPs — and help you hire
-            and train the team who'll run it. From month 4 we run it with you,
-            teach your team and stay on. No lock-in, you own your system.
+            accounts — strategy, software, systems and SOPs — and teach your
+            team to run everything. From month 4 we run it with you and stay on.
+            No lock-in, you own your system.
           </p>
 
           <div className="pt-2">
