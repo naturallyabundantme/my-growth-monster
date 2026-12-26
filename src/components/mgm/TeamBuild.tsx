@@ -74,7 +74,7 @@ export const TeamBuild = () => {
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed mb-8">
               A system is only as good as the people running it. As part of the
-              6-month program we help you define, hire and train the in-house
+              managed system we help you define, hire and train the in-house
               roles that operate your growth machine — then we coach them, not
               you.
             </p>

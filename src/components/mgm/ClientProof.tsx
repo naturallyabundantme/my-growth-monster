@@ -64,9 +64,9 @@ export const ClientProof = () => (
           them.
         </p>
         <p className="mx-auto max-w-2xl text-xs text-muted-foreground">
-          The 6-month build is our newest program, and no client has completed
-          it yet. Quotes are shown verbatim and the videos are the clients' own.
-          Individual results vary.
+          The managed click-to-close system is our newest offer, and no client
+          has completed a full install yet. Quotes are shown verbatim and the
+          videos are the clients' own. Individual results vary.
         </p>
       </div>
 

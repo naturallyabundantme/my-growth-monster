@@ -80,38 +80,38 @@ export const GROWTH_AUDIT_FAQS: FaqItem[] = [
 export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   {
     q: "Who is My Growth Monster for?",
-    a: "Service-based business owners — trades, clinics, professional services, agencies and similar — who have outgrown word of mouth and need a system instead of more hustle. If you already have a team, or are ready to hire one, the 6-month build fits.",
+    a: "Service-based business owners — trades, clinics, professional services, agencies and similar — who have outgrown word of mouth and need a system instead of more hustle. It works whether you already have a team or are about to hire one: we install the system, run it with you, then teach your people to run it.",
   },
   {
     q: "What exactly is My Growth Monster?",
-    a: "It's our done-for-you growth machine architecture and engineering service. You buy a six-month build: month 1 we diagnose and design the machine, months 2–5 we build it inside your accounts and hire and train the people who run it, month 6 we hand it over. You finish owning the accounts, data, SOPs and training library.",
+    a: "A managed click-to-close growth system. Months 1–3 we install it: tracking, CRM, follow-up, nurture and booking pipeline, plus the reporting your team works from. From month 4 we run it with you, teach your team and stay on as accountability partners. When you're ready to run it fully yourselves, we train your team and hand it over.",
   },
   {
-    q: "What happens during the 6-month program?",
-    a: "We move through six phases: audit and architecture, hiring and training your team, foundation build, launching acquisition, automating and optimising, then handover. By month six your team runs the machine and you own everything — accounts, data, SOPs and training library.",
+    q: "What happens during the install?",
+    a: "Months 1–3: audit and architecture, hiring and training your team, then the foundation build — tracking, CRM, pipelines and attribution. Acquisition goes live from month 4, and we keep automating and optimising while the machine runs.",
   },
   {
     q: "Do you really hire and train our team?",
-    a: "Yes. We define the roles and scorecards, help you source and interview candidates, then train your people inside your live system with SOPs and recorded walkthroughs. We certify them before handover so you know the capability stays in your business.",
-  },
-  {
-    q: "What does the ongoing support look like after 6 months?",
-    a: "We continue with ongoing 1-1s with your team. You don't need to attend — your team is running things now. The sessions are for them: reviewing numbers, solving bottlenecks and keeping the system improving.",
+    a: "Yes. We define the roles and scorecards, help you source and interview candidates, then train your people inside your live system with SOPs and recorded walkthroughs. Teaching is capped at 2 hours a month in the core offer, and we certify your team before any handover.",
   },
   {
     q: "How much does it cost?",
-    a: "The 6-month build is a fixed monthly fee for six months, scoped to the size of your team, and the two continuity options after month six are a fraction of that fee. We don't publish a price list because scope changes with team size — but you get the numbers in writing before anything starts, and nothing is charged until you've seen them.",
+    a: "Core — Click-to-Close Managed System: A$2,997/mo for months 1–3 while we install it, then A$1,997/mo from month 4, flat as you grow. Optional add-ons for core clients: Growth Partner +A$1,000/mo from month 4, Lead-Flow +A$2,000/mo once follow-up is fixed. Max stack is A$4,997/mo, plus ad spend and usage. Software only is A$167/mo, or A$197/mo with custom setup and website — never A$197 for the managed system.",
   },
   {
-    q: "Is there a guarantee?",
-    a: "Yes — the Month-6 guarantee. If your growth machine isn't built, documented and running with your own trained team by the end of the six months, we keep working with you until it is, at no extra cost. You also own everything we build, so there is nothing to buy back if you leave. Terms apply — the full terms are in writing and shared before you start.",
+    q: "What's included in the core offer?",
+    a: "System install, follow-up, nurture and booking pipeline, monthly strategy and bottleneck review, team accountability, teaching up to 2 hours a month, standard reporting, and the Growth Monster App. Usage is capped and included to the cap, then rebilled.",
   },
   {
-    q: "What happens after the 6 months are over?",
-    a: "You pick one of two continuity options. Growth Machine Continuity keeps us as your growth architect and engineering department, building and coaching with ongoing 1-1s with your team. Growth OS Continuity gives your team the software, learning hub, resource library, support portal and monthly accountability calls. Either way your team runs the machine and you own everything.",
+    q: "Is there a lock-in or a guarantee?",
+    a: "No lock-in. You own your system — accounts, data, pipelines, SOPs and training library. If you ever want to run it fully yourselves, we train your team and hand it over, and we stay on to keep quality and team performance running smoothly. Terms apply and are shared in writing before you start.",
   },
   {
-    q: "Do I own the system when it's done?",
+    q: "What happens after month 3?",
+    a: "From month 4 we move into run, teach and stay: we run the system with you, teach your team, hold a monthly strategy and bottleneck review, and keep them accountable. You can add Growth Partner or Lead-Flow once the core is working.",
+  },
+  {
+    q: "Do I own the system?",
     a: "Yes. Everything we build lives in your accounts and belongs to you — pipelines, automations, data, SOPs and training library. You're never renting your growth.",
   },
   {
@@ -124,7 +124,7 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "How do we get started?",
-    a: "Run the online growth audit or book a Growth Audit session. We'll review your funnel, map the machine we'd build for your business, and confirm whether the 6-month build is the right fit — and what continuity looks like for your team afterwards.",
+    a: "Run the online growth audit or book a Growth Audit session. We'll review your funnel, map the system we'd install for your business, and confirm whether the managed system is the right fit.",
   },
 ];
 

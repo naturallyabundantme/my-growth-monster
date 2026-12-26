@@ -249,7 +249,7 @@ const AGENDA = [
   },
   {
     time: "40–50 min",
-    item: "Fix-first plan — the ranked moves, the 6-month build map and the team we'd train to run it.",
+    item: "Fix-first plan — the ranked moves, the install map and the team we'd teach to run it.",
   },
   {
     time: "50–60 min",

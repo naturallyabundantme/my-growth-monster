@@ -6,7 +6,7 @@ export const Terms = () => (
     <div className="w-full bg-background selection:bg-primary/20">
       <SEOHead
         title="Terms of Service | My Growth Monster"
-        description="The terms that apply to the My Growth Monster website, free growth audit, growth plan request and the 6-month growth machine build program."
+        description="The terms that apply to the My Growth Monster website, free growth audit, growth plan request and the managed click-to-close growth system."
         canonical="/terms"
       />
       <article className="container mx-auto max-w-3xl px-4 py-16 md:py-24">
@@ -48,21 +48,21 @@ export const Terms = () => (
 
           <section>
             <h2 className="mb-3 text-xl font-bold text-foreground">
-              The 6-month program
+              The managed system
             </h2>
             <p>
-              The scope, fees, payment schedule, deliverables and continuity
-              options for the 6-month growth machine build are set out in a
-              separate written agreement signed by you and us. Where these terms
-              and that agreement conflict, the signed agreement prevails.
-              Nothing on this website is an offer capable of acceptance on its
-              own.
+              The scope, fees, payment schedule, deliverables and add-ons for
+              the Core Click-to-Close Managed System are set out in a separate
+              written agreement signed by you and us. Where these terms and that
+              agreement conflict, the signed agreement prevails. Nothing on this
+              website is an offer capable of acceptance on its own.
             </p>
             <p className="mt-3">
-              The Month-6 guarantee described on this site applies as written in
-              that agreement: if your growth machine is not built, documented
-              and operating with your trained team by the end of the six months,
-              we continue working at no additional fee until it is.
+              The prices shown on this site — A$2,997/mo for the install months,
+              A$1,997/mo from month 4, and the optional add-ons — are indicative
+              and confirmed in that agreement. There is no lock-in: if you
+              choose to run the system fully yourselves, we train your team and
+              hand it over.
             </p>
           </section>
 

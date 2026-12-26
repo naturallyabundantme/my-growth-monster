@@ -10,7 +10,7 @@ import { SEOHead } from "@/components/SEOHead";
 import { ArchitectureStack } from "@/components/mgm/ArchitectureStack";
 import { BuildTimeline } from "@/components/mgm/BuildTimeline";
 import { TeamBuild } from "@/components/mgm/TeamBuild";
-import { PricingTracks } from "@/components/mgm/PricingTracks";
+import { OfferBreakdown } from "@/components/mgm/OfferBreakdown";
 import { CloserSurvey } from "@/components/mgm/CloserSurvey";
 import { ProcessInfographsSection } from "@/components/mgm/ProcessInfographs";
 import { GrowthBottleneckAuditSection } from "@/components/mgm/GrowthBottleneckAudit";
@@ -94,10 +94,10 @@ const COMPARE = [
     label: "My Growth Monster",
     tone: "primary" as const,
     points: [
-      "Architected and built in your accounts",
-      "We hire and train your team for you",
-      "6-month program, then you own it",
-      "Ongoing 1-1s with your team, not you",
+      "Installed in your accounts in 3 months",
+      "We run it with you, then teach your team",
+      "Monthly strategy + bottleneck review",
+      "No lock-in — handover whenever you're ready",
     ],
   },
 ];
@@ -124,16 +124,16 @@ const MyGrowthMonster = () => {
   return (
     <div className="w-full bg-background selection:bg-primary/20">
       <SEOHead
-        title="My Growth Monster — Your In-House Growth Machine in 6 Months"
-        description="Your enquiries depend on you. We build the growth machine that doesn't — in 6 months, with your team trained to run it. Free growth audit or book a session."
+        title="My Growth Monster — Managed Click-to-Close Growth System"
+        description="We install your click-to-close growth system in 90 days, run it with you, teach your team and stay on. From A$2,997/mo. Free growth audit or book a session."
         canonical="/"
         schemaJson={[
           {
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "My Growth Monster — Self-Improving Growth Machine Architecture & Engineering",
+            name: "My Growth Monster — Managed Click-to-Close Growth System",
             serviceType:
-              "In-house growth machine architecture, engineering, hiring and training",
+              "Managed growth system install, follow-up and booking pipeline, team training and accountability",
             provider: {
               "@type": "Organization",
               name: "Growth Monster",
@@ -148,19 +148,39 @@ const MyGrowthMonster = () => {
               name: "Service-based business owners",
             },
             description:
-              "We build your growth machine for you in-house, hire and train your team, and hand it over — self-improving and fully owned — after a 6-month program.",
+              "A managed click-to-close growth system: installed in your accounts over three months, run with you, taught to your team, with handover whenever you're ready. No lock-in — you own the system.",
             offers: [
               {
                 "@type": "Offer",
-                name: "Growth Machine Continuity",
+                name: "Core — Click-to-Close Managed System (install)",
                 description:
-                  "Post-program continuity: ongoing architecture and engineering, hiring and training, and 1-1s with your team.",
+                  "Months 1–3 install: system build, follow-up, nurture and booking pipeline, monthly strategy and bottleneck review, team accountability, teaching up to 2 hours a month, standard reporting and the Growth Monster App.",
+                price: "2997",
+                priceCurrency: "AUD",
               },
               {
                 "@type": "Offer",
-                name: "Growth OS Continuity",
+                name: "Core — Click-to-Close Managed System (run, teach, stay)",
                 description:
-                  "Post-program continuity: software, learning hub, resource library, support portal and monthly accountability calls.",
+                  "From month 4: we run the system with you, teach your team and stay on as accountability partners. Flat as you grow.",
+                price: "1997",
+                priceCurrency: "AUD",
+              },
+              {
+                "@type": "Offer",
+                name: "Growth Partner add-on",
+                description:
+                  "From month 4: 90-minute leadership strategy, custom dashboards and a monthly pipeline conversion audit.",
+                price: "1000",
+                priceCurrency: "AUD",
+              },
+              {
+                "@type": "Offer",
+                name: "Lead-Flow add-on",
+                description:
+                  "Once follow-up is fixed: ads inside the system, creative and retargeting. Ad spend billed separately.",
+                price: "2000",
+                priceCurrency: "AUD",
               },
             ],
           },
@@ -185,23 +205,22 @@ const MyGrowthMonster = () => {
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.08] mb-6 tracking-tight text-foreground font-display">
                 Your enquiries depend on you.{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-                  Let's fix that in six months.
+                  Let's fix that in 90 days.
                 </span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
-                Growth Monster is your fractional growth director and
-                engineering team. We build your in-house growth machine — the
-                system that fills your diary — hire and train the people who run
-                it, and hand it over. Six months, in your accounts, owned by
-                you.
+                Growth Monster is your managed click-to-close growth system. We
+                install it in your accounts, run it with you, teach your team —
+                and stay on as accountability partners while you grow. No
+                lock-in, you own your system.
               </p>
 
               {/* What you buy, how long it takes, what you end up with. */}
               <ol className="mb-8 flex flex-col gap-3 sm:flex-row">
                 {[
-                  { step: "01", title: "Diagnose", when: "Month 1" },
-                  { step: "02", title: "Build & train", when: "Months 2–5" },
-                  { step: "03", title: "Hand over", when: "Month 6" },
+                  { step: "01", title: "Install", when: "Months 1–3" },
+                  { step: "02", title: "Run, teach & stay", when: "Month 4+" },
+                  { step: "03", title: "Hand over", when: "When you're ready" },
                 ].map((s) => (
                   <li
                     key={s.step}
@@ -242,12 +261,12 @@ const MyGrowthMonster = () => {
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground font-medium">
                 <span className="flex items-center gap-1.5">
-                  <CalendarClock className="h-4 w-4 text-primary" /> 6-month
-                  program
+                  <CalendarClock className="h-4 w-4 text-primary" /> Installed
+                  in 3 months
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Users className="h-4 w-4 text-primary" /> Team hired &amp;
-                  trained
+                  <Users className="h-4 w-4 text-primary" /> Team taught &amp;
+                  accountable
                 </span>
                 <span className="flex items-center gap-1.5">
                   <ShieldCheck className="h-4 w-4 text-primary" /> You own
@@ -259,22 +278,19 @@ const MyGrowthMonster = () => {
                 <p className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                   <span>
-                    <strong className="font-semibold">
-                      Month-6 guarantee.
-                    </strong>{" "}
-                    If your machine isn't built, documented and running with
-                    your own trained team by the end of the six months, we keep
-                    working with you until it is — at no extra cost. Terms
-                    apply.
+                    <strong className="font-semibold">No lock-in.</strong> If
+                    you ever want to run it fully yourselves, we train your team
+                    and hand it over — and stay on to keep quality and team
+                    performance running smoothly. You own your system.
                   </span>
                 </p>
                 <p className="mt-3 border-t border-primary/15 pt-3 text-sm leading-relaxed text-muted-foreground">
                   <strong className="font-semibold text-foreground">
                     Investment:
                   </strong>{" "}
-                  a fixed monthly fee for the six months, scoped to the size of
-                  your team. You see the numbers in writing before anything
-                  starts, and nothing is charged until you have.
+                  A$2,997/mo for the first three months while we install it,
+                  then A$1,997/mo flat as you grow. Add-ons optional. Ad spend
+                  and usage billed separately.
                 </p>
               </div>
             </div>
@@ -392,7 +408,7 @@ const MyGrowthMonster = () => {
 
       <BuildTimeline />
       <TeamBuild />
-      <PricingTracks />
+      <OfferBreakdown />
       <ClientProof />
 
       {/* FAQ */}
@@ -444,15 +460,15 @@ const MyGrowthMonster = () => {
             Request your growth plan
           </div>
           <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight text-foreground font-display">
-            Your own growth machine.{" "}
+            Your click-to-close system.{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-              Built in 6 months.
+              Installed in 90 days.
             </span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-6">
             A few quick questions — details last — and we'll send your growth
-            plan, mapped to the bottleneck the audit found, with the team we'd
-            hire and train to run it. No obligation.
+            plan, mapped to the bottleneck the audit found, with the install
+            sequence and the team we'd teach to run it. No obligation.
           </p>
           <div className="mb-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">

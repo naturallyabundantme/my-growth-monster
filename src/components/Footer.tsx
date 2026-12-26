@@ -35,7 +35,7 @@ const QUICK_LINKS = [
   { label: "Audit", href: "/#growth-audit" },
   { label: "Plan", href: "/#build-plan" },
   { label: "Solution", href: "/#build" },
-  { label: "Continuity", href: "/#continuity" },
+  { label: "Offer", href: "/#offer" },
   { label: "Results", href: "/#testimonials" },
   { label: "Book Audit", href: BOOKING_LINK },
   { label: "FAQ", href: "/#faq" },

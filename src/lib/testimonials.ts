@@ -6,7 +6,7 @@
  * - Names, roles and company labels are accurate and approved.
  * - Logos are real and used with permission.
  * - No outcome is claimed that the testimonial itself doesn't state.
- *   No client has completed the 6-month build yet.
+ *   No client has completed a full managed-system install yet.
  * Where we hold a video but no approved transcript, show the video only.
  */
 

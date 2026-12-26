@@ -9,16 +9,16 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-/* The six layers of the machine, in the order the 6-month program builds them.
+/* The six layers of the machine, in the order the install builds them.
    Each layer carries the phase of the program where it gets fixed, so the audit
    result always points at a real step in our process. */
 export const PROGRAM_PHASES = {
   audit: "Month 01 · Audit & architecture",
   team: "Month 02 · Hire & train your team",
   foundation: "Month 03 · Foundation build",
-  acquisition: "Month 04 · Acquisition live",
-  optimize: "Month 05 · Automate & optimize",
-  handover: "Month 06 · Handover & operate",
+  acquisition: "Month 04+ · Acquisition live",
+  optimize: "Ongoing · Automate & optimize",
+  handover: "When ready · Handover & operate",
 } as const;
 
 export type ProgramPhase = keyof typeof PROGRAM_PHASES;
@@ -206,7 +206,7 @@ export interface AuditResult {
   bottleneckLabel: string;
   bottleneckTitle: string;
   bottleneckWhy: string;
-  /** Where in the 6-month program this layer gets built. */
+  /** Where in the install and run cycle this layer gets built. */
   bottleneckPhase: string;
   fixes: string[];
   secondaryLabels: string[];

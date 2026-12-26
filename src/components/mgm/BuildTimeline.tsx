@@ -32,7 +32,7 @@ const PHASES = [
     ],
   },
   {
-    month: "Month 04",
+    month: "Month 04+",
     title: "Acquisition live",
     copy: "We launch your acquisition engine — offers, creative, landing pages and campaigns — inside your own accounts.",
     deliverables: [
@@ -42,7 +42,7 @@ const PHASES = [
     ],
   },
   {
-    month: "Month 05",
+    month: "Ongoing",
     title: "Automate & optimize",
     copy: "We wire the follow-up, nurture and reporting loops, then tune the machine against real conversion data.",
     deliverables: [
@@ -52,7 +52,7 @@ const PHASES = [
     ],
   },
   {
-    month: "Month 06",
+    month: "When ready",
     title: "Handover & operate",
     copy: "Your team runs the machine. We shadow, certify and move into ongoing 1-1s with them — you don't need to attend.",
     deliverables: [
@@ -72,17 +72,18 @@ export const BuildTimeline = () => {
       <div className="container mx-auto px-4 max-w-5xl">
         <div className="text-center mb-14">
           <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-primary mb-5">
-            The 6-month program
+            The install
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-foreground font-display">
             From blank page to{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-              in-house growth machine
+              click-to-close system
             </span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Six months, six phases. We do the architecture and engineering, and
-            we build it with your team so the capability stays in your business.
+            Months 1–3 install the machine. From month 4 we run it with you,
+            teach your team and stay on — handover whenever you're ready. The
+            capability stays in your business.
           </p>
         </div>
 

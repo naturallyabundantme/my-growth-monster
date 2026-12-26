@@ -395,11 +395,10 @@ const Roadmap = () => {
           </h3>
 
           <p className="text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            A 6-month program where we architect and engineer your growth
-            machine in-house — strategy, software, systems and SOPs fully
-            installed, with your team hired and trained to run it. After month
-            six you pick a continuity option and your team keeps improving the
-            machine with our ongoing 1-1s.
+            A managed click-to-close system: months 1–3 we install it in your
+            accounts — strategy, software, systems and SOPs — and help you hire
+            and train the team who'll run it. From month 4 we run it with you,
+            teach your team and stay on. No lock-in, you own your system.
           </p>
 
           <div className="pt-2">

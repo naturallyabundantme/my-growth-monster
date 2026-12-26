@@ -11,16 +11,20 @@ export interface InterestOption {
 
 export const DEFAULT_INTEREST_OPTIONS: InterestOption[] = [
   {
-    value: "The 6-month program — build my growth machine",
-    hint: "We architect, engineer, hire and train your team, then hand the machine over.",
+    value: "Core — Click-to-Close Managed System",
+    hint: "A$2,997/mo for months 1–3 while we install it, then A$1,997/mo flat. Install, run, teach and stay.",
   },
   {
-    value: "Growth Machine Continuity (done for you)",
-    hint: "We keep architecting and engineering it with your team after month six.",
+    value: "Core + Growth Partner add-on",
+    hint: "+A$1,000/mo from month 4 — leadership strategy, custom dashboards and a monthly pipeline conversion audit.",
   },
   {
-    value: "Growth OS Continuity (software & support)",
-    hint: "Software, learning hub, resource library, support portal and monthly accountability calls.",
+    value: "Core + Lead-Flow add-on",
+    hint: "+A$2,000/mo once follow-up is fixed — ads inside the system, creative and retargeting, spend separate.",
+  },
+  {
+    value: "Software only — Growth Monster App",
+    hint: "A$167/mo, or A$197/mo with custom setup and website.",
   },
   {
     value: "Not sure yet — walk me through it",
@@ -59,12 +63,16 @@ export const buildInterestOptions = (
 
   options.push(
     {
-      value: "The 6-month program — build all six layers",
-      hint: "The complete 6-month build, not just the bottleneck.",
+      value: "Core — Click-to-Close Managed System",
+      hint: "Install months 1–3 at A$2,997/mo, then A$1,997/mo flat as you grow.",
     },
     {
-      value: "Growth OS Continuity (software & support)",
-      hint: "Software, learning hub, resource library and monthly accountability calls.",
+      value: "Core + Lead-Flow add-on",
+      hint: "+A$2,000/mo once follow-up is fixed — ads inside the system, spend separate.",
+    },
+    {
+      value: "Software only — Growth Monster App",
+      hint: "A$167/mo, or A$197/mo with custom setup and website.",
     },
     {
       value: "Not sure yet — walk me through it",
@@ -488,19 +496,19 @@ export const CONCERNS: Concern[] = [
     id: "cost",
     label: "It's a big commitment right now",
     answer:
-      "It is an investment, and it's priced for what it replaces: a strategist, an engineer and a recruiter for six months. If your bottleneck is costing more per month than the program does, the maths is on your side — and we show you that number in the session before you decide anything.",
+      "The core system is A$2,997/mo for the first three months while we install it, then A$1,997/mo flat as you grow — less than a full-time growth hire, and you own the system at the end. If your bottleneck is costing more per month than that, the maths is on your side, and we show you that number in the session before you decide anything.",
   },
   {
     id: "team",
     label: "We don't have the team or the time",
     answer:
-      "You don't hire anyone before we start. Month one is audit and architecture, month two is hiring and training — we run the recruiting, the scorecards and the certification. Your job is a 30-minute weekly check-in for the first six months.",
+      "You don't need a growth team before we start. Months 1–3 we install the system and help you hire and train the people who'll run it, with teaching capped at 2 hours a month. If you'd rather run it fully yourselves later, we train your team and hand it over.",
   },
   {
     id: "agency",
     label: "We've been burned by agencies before",
     answer:
-      "Fair. Agencies rent you execution and keep the system. We build inside your accounts, document everything and hand the keys over. If we left on day 180, the machine keeps running — that's the test we hold ourselves to.",
+      "Fair. Agencies rent you execution and keep the system. We install it inside your accounts, document everything and teach your team to run it. There's no lock-in — if you left after month three, the system is still yours and still running.",
   },
   {
     id: "timing",

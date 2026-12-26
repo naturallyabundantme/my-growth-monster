@@ -107,7 +107,7 @@ export const INFOGRAPHS: InfographItem[] = [
     },
     takeaway:
       "Every yes has an opportunity cost. Choose the highest-return constraint.",
-    actionCta: "See our 6-month build plan",
+    actionCta: "See the managed offer",
     actionHref: "#build",
   },
   {
