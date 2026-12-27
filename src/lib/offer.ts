@@ -25,6 +25,12 @@ export interface OfferCommitmentStep {
   note: string;
 }
 
+export interface InHouseRole {
+  role: string;
+  salary: string;
+  note: string;
+}
+
 export const OFFER = {
   headline: "Install. Run. Teach. Stay.",
   intro:
@@ -127,6 +133,47 @@ export const OFFER = {
     },
     { step: "04", label: "Add-ons", note: "Advanced Strategy or Lead-Flow" },
   ],
+
+  inHouse: {
+    intro:
+      "An in-house growth department is four seats, and salaries are only the start. Here's what it costs to build one from scratch in Australia — before super, recruitment and the months it takes to get productive.",
+    roles: [
+      {
+        role: "Growth operator / growth manager",
+        salary: "A$95k–A$130k",
+        note: "Owns the numbers, priorities and reporting cadence",
+      },
+      {
+        role: "Media buyer / creative",
+        salary: "A$80k–A$110k",
+        note: "Runs acquisition, creative testing and scaling",
+      },
+      {
+        role: "Automation & CRM specialist",
+        salary: "A$85k–A$115k",
+        note: "Keeps pipelines, workflows and AI agents clean",
+      },
+      {
+        role: "Setter / closer",
+        salary: "A$65k–A$85k + commission",
+        note: "Works the leads the system produces",
+      },
+    ] as InHouseRole[],
+    total: "A$325,000–A$440,000 a year",
+    footnote:
+      "Indicative full-time Australian salaries, before superannuation, recruitment fees, software and 3–6 months of ramp. Not a quote — your numbers depend on seniority and location. With the managed system you still build this team, but you don't need to hire a senior growth lead to design it: we install the system first, then you hire into it.",
+  },
+
+  fairUse: {
+    title: "We manage it, or you move it in-house",
+    body: "The managed system is a bridge, not a permanent outsourced department. We can keep running it with you, or move it in-house — and at the point your team is certified and running the machine, management comes in-house under our fair use policy.",
+    points: [
+      "Managed by us: we run the system with you, and hold the monthly team check-in, performance audit and accountability.",
+      "Moved in-house: your certified team runs the machine day to day, and you keep the system, SOPs and training library.",
+      "After handover we stay on as accountability coaches, performance education and strategic advisors — not as the people doing the work.",
+      "The handover point is agreed in writing before you start. It's set by your team's certification, not a calendar date.",
+    ],
+  },
 
   handover:
     "When you're ready, we train your team and hand it over. You own your system — and we stay on to keep quality and team performance running smoothly.",

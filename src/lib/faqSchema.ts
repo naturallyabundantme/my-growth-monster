@@ -115,6 +115,14 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
     a: "Yes. Everything we build lives in your accounts and belongs to you — pipelines, automations, data, SOPs and training library. You're never renting your growth.",
   },
   {
+    q: "What would it cost to hire this in-house instead?",
+    a: "A growth machine needs four seats: a growth operator or manager (indicatively A$95k–A$130k), a media buyer or creative (A$80k–A$110k), an automation and CRM specialist (A$85k–A$115k) and a setter or closer (A$65k–A$85k plus commission). That's roughly A$325,000–A$440,000 a year before superannuation, recruitment fees, software and 3–6 months of ramp. With the managed system you still build that team, but you don't need to hire a senior growth lead to design it — we install the system first, then you hire into it.",
+  },
+  {
+    q: "Do you manage it forever, or do we take it in-house?",
+    a: "Either. We can keep running the system with you, or move it in-house. Under our fair use policy the managed service is a bridge, not a permanent outsourced department: once your team is certified and running the machine, management comes in-house and we stay on as accountability coaches, performance education and strategic advisors. The handover point is agreed in writing before you start — it's set by your team's certification, not a calendar date.",
+  },
+  {
     q: "What is the online growth audit?",
     a: "Six questions across the six layers of a growth machine — data, acquisition, conversion, CRM, AI and team. It scores each layer out of 100, names the bottleneck capping your growth, and gives you the first three fixes. It takes about two minutes and needs no email.",
   },

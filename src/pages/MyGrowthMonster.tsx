@@ -11,6 +11,7 @@ import { ArchitectureStack } from "@/components/mgm/ArchitectureStack";
 import { BuildTimeline } from "@/components/mgm/BuildTimeline";
 import { TeamBuild } from "@/components/mgm/TeamBuild";
 import { OfferBreakdown } from "@/components/mgm/OfferBreakdown";
+import { InHouseCost } from "@/components/mgm/InHouseCost";
 import { CloserSurvey } from "@/components/mgm/CloserSurvey";
 import { ProcessInfographsSection } from "@/components/mgm/ProcessInfographs";
 import { GrowthBottleneckAuditSection } from "@/components/mgm/GrowthBottleneckAudit";
@@ -84,7 +85,7 @@ const COMPARE = [
     label: "Hire in-house",
     tone: "muted" as const,
     points: [
-      "Expensive to hire and train",
+      "A$325k–A$440k a year in salaries alone",
       "Months of trial and error",
       "No blueprint to build from",
       "Hard to know who to hire first",
@@ -424,6 +425,7 @@ const MyGrowthMonster = () => {
       <BuildTimeline />
       <TeamBuild />
       <OfferBreakdown />
+      <InHouseCost />
       <ClientProof />
 
       {/* FAQ */}
