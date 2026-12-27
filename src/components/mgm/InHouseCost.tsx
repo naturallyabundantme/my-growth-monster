@@ -1,17 +1,30 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
   BadgeDollarSign,
   Check,
+  Globe2,
   Handshake,
   Info,
+  MapPin,
   Users,
 } from "lucide-react";
 import { OFFER } from "@/lib/offer";
 
 const BOOKING_LINK = "#book-session";
 
+type Region = "onShore" | "remote";
+
+const TABS: { key: Region; icon: typeof MapPin }[] = [
+  { key: "onShore", icon: MapPin },
+  { key: "remote", icon: Globe2 },
+];
+
 export const InHouseCost = () => {
+  const [region, setRegion] = useState<Region>("onShore");
+  const cost = OFFER.inHouse[region];
+
   return (
     <section
       id="in-house"
@@ -50,8 +63,35 @@ export const InHouseCost = () => {
               </div>
             </div>
 
+            <div
+              role="tablist"
+              aria-label="Where the team is hired"
+              className="mb-5 grid grid-cols-2 gap-1.5 rounded-full border border-border/60 bg-secondary/10 p-1.5"
+            >
+              {TABS.map(({ key, icon: Icon }) => {
+                const active = region === key;
+                return (
+                  <button
+                    key={key}
+                    role="tab"
+                    type="button"
+                    aria-selected={active}
+                    onClick={() => setRegion(key)}
+                    className={`inline-flex items-center justify-center gap-2 rounded-full px-3 py-2 text-xs font-semibold transition-colors ${
+                      active
+                        ? "bg-primary text-primary-foreground shadow-sm"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    {OFFER.inHouse[key].label}
+                  </button>
+                );
+              })}
+            </div>
+
             <ul className="divide-y divide-border/50">
-              {OFFER.inHouse.roles.map((r) => (
+              {cost.roles.map((r) => (
                 <li
                   key={r.role}
                   className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3.5"
@@ -71,16 +111,16 @@ export const InHouseCost = () => {
 
             <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 rounded-2xl border border-primary/25 bg-primary/5 px-4 py-3.5">
               <p className="font-mono text-[11px] uppercase tracking-widest text-primary">
-                Full in-house team
+                Full team · {OFFER.inHouse[region].label}
               </p>
               <p className="text-xl font-bold tracking-tight text-foreground">
-                {OFFER.inHouse.total}
+                {cost.total}
               </p>
             </div>
 
             <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-              <span>{OFFER.inHouse.footnote}</span>
+              <span>{cost.footnote}</span>
             </p>
           </div>
 

@@ -163,32 +163,63 @@ export const OFFER = {
 
   inHouse: {
     intro:
-      "An in-house growth department is four seats, and salaries are only the start. Here's what it costs to build one from scratch in Australia — before super, recruitment and the months it takes to get productive.",
-    roles: [
-      {
-        role: "Growth operator / growth manager",
-        salary: "A$95k–A$130k",
-        note: "Owns the numbers, priorities and reporting cadence",
-      },
-      {
-        role: "Media buyer / creative",
-        salary: "A$80k–A$110k",
-        note: "Runs acquisition, creative testing and scaling",
-      },
-      {
-        role: "Automation & CRM specialist",
-        salary: "A$85k–A$115k",
-        note: "Keeps pipelines, workflows and AI agents clean",
-      },
-      {
-        role: "Setter / closer",
-        salary: "A$65k–A$85k + commission",
-        note: "Works the leads the system produces",
-      },
-    ] as InHouseRole[],
-    total: "A$325,000–A$440,000 a year",
-    footnote:
-      "Indicative full-time Australian salaries, before superannuation, recruitment fees, software and 3–6 months of ramp. Not a quote — your numbers depend on seniority and location. With the managed system you still build this team, but you don't need to hire a senior growth lead to design it: we install the system first, then you hire into it.",
+      "An in-house growth department is four seats, and salaries are only the start. Here's what it costs to build one from scratch — on-shore in Australia, or remote from the Philippines — before recruitment and the months it takes to get productive.",
+    onShore: {
+      label: "Australia · on-shore",
+      roles: [
+        {
+          role: "Growth operator / growth manager",
+          salary: "A$95k–A$130k",
+          note: "Owns the numbers, priorities and reporting cadence",
+        },
+        {
+          role: "Media buyer / creative",
+          salary: "A$80k–A$110k",
+          note: "Runs acquisition, creative testing and scaling",
+        },
+        {
+          role: "Automation & CRM specialist",
+          salary: "A$85k–A$115k",
+          note: "Keeps pipelines, workflows and AI agents clean",
+        },
+        {
+          role: "Setter / closer",
+          salary: "A$65k–A$85k + commission",
+          note: "Works the leads the system produces",
+        },
+      ] as InHouseRole[],
+      total: "A$325,000–A$440,000 a year",
+      footnote:
+        "Indicative full-time Australian salaries, before superannuation, recruitment fees, software and 3–6 months of ramp. Not a quote — your numbers depend on seniority and location. With the managed system you still build this team, but you don't need to hire a senior growth lead to design it: we install the system first, then you hire into it.",
+    },
+    remote: {
+      label: "Philippines · remote",
+      roles: [
+        {
+          role: "Growth operator / growth manager",
+          salary: "A$18k–A$30k",
+          note: "Owns the numbers, priorities and reporting cadence",
+        },
+        {
+          role: "Media buyer / creative",
+          salary: "A$15k–A$26k",
+          note: "Runs acquisition, creative testing and scaling",
+        },
+        {
+          role: "Automation & CRM specialist",
+          salary: "A$16k–A$28k",
+          note: "Keeps pipelines, workflows and AI agents clean",
+        },
+        {
+          role: "Setter / closer",
+          salary: "A$12k–A$20k + commission",
+          note: "Works the leads the system produces",
+        },
+      ] as InHouseRole[],
+      total: "A$61,000–A$104,000 a year",
+      footnote:
+        "Indicative full-time remote salaries for experienced Philippines-based hires, converted to AUD, before recruitment fees, software and ramp. Cheaper on paper — but the salary isn't the hard part. You still design the system, write the SOPs, hire, train and manage performance, across a time zone, with no reporting cadence in place. That's the work the managed system installs first, so remote or on-shore, your team has something to run.",
+    },
   },
 
   fairUse: {
