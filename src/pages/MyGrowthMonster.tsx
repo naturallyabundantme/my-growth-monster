@@ -96,7 +96,7 @@ const COMPARE = [
     points: [
       "Installed in your accounts over months 1–3",
       "We teach your team to run everything",
-      "Monthly strategy + bottleneck review",
+      "Monthly team check-in + performance audit",
       "No lock-in for the first 3 months",
     ],
   },
@@ -154,7 +154,7 @@ const MyGrowthMonster = () => {
                 "@type": "Offer",
                 name: "Core — Click-to-Close Managed System (install)",
                 description:
-                  "Months 1–3 install: system build, follow-up, nurture and booking pipeline, monthly strategy and bottleneck review, team accountability, teaching up to 2 hours a month, standard reporting and the Growth Monster App. No lock-in — change your mind anytime.",
+                  "Months 1–3 install: system build, follow-up, nurture and booking pipeline, a monthly team check-in and performance audit, team accountability, teaching up to 2 hours a month, standard reporting and the Growth Monster App. No lock-in — change your mind anytime.",
                 price: "2997",
                 priceCurrency: "AUD",
               },
@@ -178,7 +178,7 @@ const MyGrowthMonster = () => {
                 "@type": "Offer",
                 name: "Advanced Strategy add-on",
                 description:
-                  "Core clients only, from A$1,000/mo: we manage it for you or train your team to run it, with a 90-minute leadership strategy session, custom dashboards and a monthly pipeline conversion audit.",
+                  "Core clients only, from A$1,000/mo: a 1-1 growth session with your operations manager, helping them with strategy, implementation performance and leadership skills, plus custom dashboards and a monthly pipeline conversion audit.",
                 price: "1000",
                 priceCurrency: "AUD",
               },

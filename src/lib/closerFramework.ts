@@ -16,7 +16,7 @@ export const DEFAULT_INTEREST_OPTIONS: InterestOption[] = [
   },
   {
     value: "Core + Advanced Strategy add-on",
-    hint: "From +A$1,000/mo — we manage it for you or train your team, with leadership strategy, dashboards and a monthly conversion audit.",
+    hint: "From +A$1,000/mo — a 1-1 growth session with your operations manager on strategy, implementation performance and leadership skills.",
   },
   {
     value: "Core + Lead-Flow add-on",

@@ -28,7 +28,7 @@ export interface OfferCommitmentStep {
 export const OFFER = {
   headline: "Install. Run. Teach. Stay.",
   intro:
-    "Months 1–3 we install it and teach your team to run everything. From month 4 we run it with you and stay on as accountability partners on a 12-month growth management commitment — then month to month. Monthly strategy call, bottleneck review, team looked after. You own your system, and handover is whenever you're ready.",
+    "Months 1–3 we install it and teach your team to run everything. From month 4 we run it with you and stay on as accountability partners on a 12-month growth management commitment — then month to month. Monthly team check-in, performance audit and accountability for your team. You own your system, and handover is whenever you're ready.",
 
   core: {
     name: "Core — Click-to-Close Managed System",
@@ -55,7 +55,7 @@ export const OFFER = {
     includes: [
       "System install",
       "Follow-up, nurture & booking pipeline",
-      "Monthly strategy + bottleneck review",
+      "Monthly team check-in + performance audit",
       "Team accountability",
       "Teaching, capped at 2 hours a month",
       "Standard reporting",
@@ -86,12 +86,12 @@ export const OFFER = {
     {
       name: "Advanced Strategy",
       price: "From +A$1,000/mo",
-      timing: "From month 4",
+      timing: "From month 4 · core clients only",
       includes: [
-        "We manage it for you — or train your team to run it",
-        "90-minute leadership strategy session",
-        "Custom dashboards",
-        "Monthly pipeline conversion audit",
+        "1-1 growth session with your operations manager",
+        "Strategy & implementation performance",
+        "Leadership skills coaching",
+        "Custom dashboards & monthly pipeline conversion audit",
       ],
     },
     {

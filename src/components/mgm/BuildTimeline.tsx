@@ -54,11 +54,11 @@ const PHASES = [
   {
     month: "Month 04+",
     title: "Run, stay & hand over",
-    copy: "The machine is installed and your team is running it. We stay on as accountability partners — monthly strategy, bottleneck review and 1-1s with your team, not you.",
+    copy: "The machine is installed and your team is running it. We stay on as accountability partners — a monthly team check-in, a performance audit and accountability, with 1-1s with your team, not you.",
     deliverables: [
-      "Monthly strategy call",
-      "Bottleneck review",
-      "1-1s with your team",
+      "Monthly team check-in",
+      "Performance audit",
+      "Accountability",
     ],
   },
 ];
