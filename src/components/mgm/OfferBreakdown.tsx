@@ -1,9 +1,13 @@
 import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
+  BookOpenCheck,
   Check,
+  FileText,
+  GraduationCap,
   Handshake,
   Layers,
+  LifeBuoy,
   Rocket,
   ShieldCheck,
   Sparkles,
@@ -12,6 +16,8 @@ import {
 import { OFFER } from "@/lib/offer";
 
 const BOOKING_LINK = "#book-session";
+
+const SUPPORT_ICONS = [FileText, BookOpenCheck, GraduationCap, LifeBuoy];
 
 export const OfferBreakdown = () => {
   return (
@@ -226,6 +232,48 @@ export const OfferBreakdown = () => {
               </li>
             ))}
           </ol>
+        </div>
+
+        {/* Instructions, SOPs, learning hub, support */}
+        <div className="mt-8 rounded-3xl border border-border/60 bg-card p-7 md:p-8">
+          <div className="mb-6 flex items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+              <BookOpenCheck className="h-5 w-5 text-primary" />
+            </div>
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                Instructions, SOPs &amp; support
+              </p>
+              <h3 className="text-lg font-bold text-foreground">
+                {OFFER.support.title}
+              </h3>
+              <p className="mt-1 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                {OFFER.support.intro}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {OFFER.support.cards.map((card, i) => {
+              const Icon = SUPPORT_ICONS[i] ?? Check;
+              return (
+                <div
+                  key={card.title}
+                  className="rounded-2xl border border-border/50 bg-secondary/5 p-4"
+                >
+                  <div className="mb-2 flex items-center gap-2.5">
+                    <Icon className="h-4 w-4 shrink-0 text-primary" />
+                    <p className="text-sm font-semibold text-foreground">
+                      {card.title}
+                    </p>
+                  </div>
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    {card.body}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* Handover */}

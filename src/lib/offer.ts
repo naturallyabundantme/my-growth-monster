@@ -64,6 +64,9 @@ export const OFFER = {
       "Monthly team check-in + performance audit",
       "Team accountability",
       "Teaching, capped at 2 hours a month",
+      "Step-by-step process instructions, SOPs & templates",
+      "Learning hub for your team",
+      "Continual support for you and your team",
       "Standard reporting",
       "Growth Monster App included",
       "Usage capped and included, then rebilled",
@@ -133,6 +136,30 @@ export const OFFER = {
     },
     { step: "04", label: "Add-ons", note: "Advanced Strategy or Lead-Flow" },
   ],
+
+  support: {
+    title: "You're never left guessing",
+    intro:
+      "Every process we install comes with the instructions to run it — written down, recorded and taught. Your team learns the system in our learning hub, and we stay available to you and your team continually.",
+    cards: [
+      {
+        title: "Step-by-step process instructions",
+        body: "Every process comes with the exact steps, checklists and order of operations your team follows — no guesswork and no tribal knowledge.",
+      },
+      {
+        title: "SOPs & templates",
+        body: "Written SOPs, call scripts, email and SMS templates, offer frameworks and reporting templates — all in your accounts and yours to keep.",
+      },
+      {
+        title: "Learning hub",
+        body: "A training library your team works through at their own pace: recorded walkthroughs and short lessons on each part of the machine.",
+      },
+      {
+        title: "Continual support",
+        body: "We stay available to you and your team — questions between sessions, blockers, and the monthly team check-in — so nothing stalls waiting for an answer.",
+      },
+    ],
+  },
 
   inHouse: {
     intro:
