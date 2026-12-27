@@ -120,7 +120,7 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "Do you manage it forever, or do we take it in-house?",
-    a: "Either. We can keep running the system with you, or move it in-house. Under our fair use policy the managed service is a bridge, not a permanent outsourced department: once your team is certified and running the machine, management comes in-house and we stay on as accountability coaches, performance education and strategic advisors. The handover point is agreed in writing before you start — it's set by your team's certification, not a calendar date.",
+    a: "Either. We can keep running the system with you, or move it in-house. Under our fair use policy the managed service is a bridge, not a permanent outsourced department: once your team is certified and running the machine, management comes in-house and we stay on as your accountability coaches, performance educators and strategic advisors — advising, training and holding the standard, not doing the work for you. The handover point is agreed in writing before you start — it's set by your team's certification, not a calendar date.",
   },
   {
     q: "What is the online growth audit?",

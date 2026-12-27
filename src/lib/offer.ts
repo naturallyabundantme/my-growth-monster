@@ -170,7 +170,7 @@ export const OFFER = {
     points: [
       "Managed by us: we run the system with you, and hold the monthly team check-in, performance audit and accountability.",
       "Moved in-house: your certified team runs the machine day to day, and you keep the system, SOPs and training library.",
-      "After handover we stay on as accountability coaches, performance education and strategic advisors — not as the people doing the work.",
+      "After handover we stay on as your accountability coaches, performance educators and strategic advisors — advising, training and holding the standard, not doing the work for you.",
       "The handover point is agreed in writing before you start. It's set by your team's certification, not a calendar date.",
     ],
   },
