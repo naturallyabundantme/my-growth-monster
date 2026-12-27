@@ -24,7 +24,7 @@ export const DEFAULT_INTEREST_OPTIONS: InterestOption[] = [
   },
   {
     value: "Software only — Growth Monster App",
-    hint: "A$167/mo, or A$197/mo with custom setup and website.",
+    hint: "A$167/mo with account setup and a custom website, or A$197/mo with a monthly group coaching session.",
   },
   {
     value: "Not sure yet — walk me through it",
@@ -68,7 +68,7 @@ export const buildInterestOptions = (
     },
     {
       value: "Core + Advanced Strategy add-on",
-      hint: "From +A$1,000/mo — we manage it for you or train your team to run it.",
+      hint: "From +A$1,000/mo — a 1-1 growth session with your operations manager on strategy, implementation performance and leadership skills.",
     },
     {
       value: "Core + Lead-Flow add-on",
@@ -76,7 +76,7 @@ export const buildInterestOptions = (
     },
     {
       value: "Software only — Growth Monster App",
-      hint: "A$167/mo, or A$197/mo with custom setup and website.",
+      hint: "A$167/mo with account setup and a custom website, or A$197/mo with a monthly group coaching session.",
     },
     {
       value: "Not sure yet — walk me through it",

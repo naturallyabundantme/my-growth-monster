@@ -96,7 +96,7 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "How much does it cost?",
-    a: "Core — Click-to-Close Managed System: A$2,997/mo for the first three months while we install it, with no lock-in — change your mind anytime. From month 4 it's A$1,997/mo on a 12-month growth management commitment, and from month 16 it stays at A$1,997/mo month to month. Cancel anytime with 30 days' notice. Optional add-ons for core clients: Advanced Strategy from +A$1,000/mo, Lead-Flow +A$2,000/mo once follow-up is fixed. Max stack is A$4,997/mo, plus ad spend and usage. Software only is A$167/mo, or A$197/mo with custom setup and website — never A$197 for the managed system.",
+    a: "Core — Click-to-Close Managed System: A$2,997/mo for the first three months while we install it, with no lock-in — change your mind anytime. From month 4 it's A$1,997/mo on a 12-month growth management commitment, and from month 16 it stays at A$1,997/mo month to month. Cancel anytime with 30 days' notice. Optional add-ons for core clients: Advanced Strategy from +A$1,000/mo, Lead-Flow +A$2,000/mo once follow-up is fixed. Max stack is A$4,997/mo, plus ad spend and usage. Software only is A$167/mo with account setup and a custom website, or A$197/mo with a monthly group coaching session added.",
   },
   {
     q: "What's included in the core offer?",

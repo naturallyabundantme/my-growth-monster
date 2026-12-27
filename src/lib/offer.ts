@@ -91,7 +91,8 @@ export const OFFER = {
         "1-1 growth session with your operations manager",
         "Strategy & implementation performance",
         "Leadership skills coaching",
-        "Custom dashboards & monthly pipeline conversion audit",
+        "Custom dashboards",
+        "Monthly pipeline conversion audit",
       ],
     },
     {
@@ -117,7 +118,7 @@ export const OFFER = {
     {
       step: "02",
       label: "Software — A$167/mo",
-      note: "A$197/mo with custom setup + website",
+      note: "A$167/mo with account setup + custom website. A$197/mo adds a monthly group coaching session.",
     },
     {
       step: "03",
@@ -126,9 +127,6 @@ export const OFFER = {
     },
     { step: "04", label: "Add-ons", note: "Advanced Strategy or Lead-Flow" },
   ],
-
-  ladderNote:
-    "A$197/mo is the software price. The managed system is never A$197.",
 
   handover:
     "When you're ready, we train your team and hand it over. You own your system — and we stay on to keep quality and team performance running smoothly.",

@@ -191,10 +191,6 @@ export const OfferBreakdown = () => {
                   </li>
                 ))}
               </ol>
-
-              <p className="mt-4 border-t border-border/50 pt-3 text-xs leading-relaxed text-muted-foreground">
-                {OFFER.ladderNote}
-              </p>
             </div>
           </div>
         </div>
