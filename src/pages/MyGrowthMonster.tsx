@@ -214,9 +214,9 @@ const MyGrowthMonster = () => {
                 For service-based business owners
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.08] mb-6 tracking-tight text-foreground font-display">
-                Your enquiries depend on you.{" "}
+                Your growth depends on you.{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-                  We install the system that fixes it.
+                  We install the systems that set you free.
                 </span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
