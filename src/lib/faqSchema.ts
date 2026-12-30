@@ -84,19 +84,19 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "What exactly is My Growth Monster?",
-    a: "A managed click-to-close growth system. Months 1–3 we install it — tracking, CRM, follow-up, nurture and booking pipeline, plus the reporting your team works from — and teach your team to run everything. From month 4 we run it with you and stay on as accountability partners. Handover whenever you're ready.",
+    a: "A managed click-to-close growth system. Months 1–3 we install it — tracking, CRM, follow-up, nurture and booking pipeline, plus the reporting your team works from — and teach your team to run everything. From month 4 we run it with you and stay on as accountability partners. Team development and handover is a separate add-on — contact us for details.",
   },
   {
     q: "What happens during the install?",
-    a: "Months 1–3: audit and architecture, hiring and training your team, the foundation build — tracking, CRM, pipelines and attribution — then acquisition goes live and we teach your team to run the whole thing. From month 4 we run it with you and keep optimising against real conversion data.",
+    a: "Months 1–3: audit and architecture, the foundation build — tracking, CRM, pipelines and attribution — then acquisition goes live and we teach your team to run the whole thing. From month 4 we run it with you and keep optimising against real conversion data. Hiring and certifying your team is part of the separate Team Development & Handover add-on.",
   },
   {
-    q: "Do you really hire and train our team?",
-    a: "Yes. In months 1–3 we define the roles and scorecards, help you source and interview candidates, then train your people inside your live system with SOPs and recorded walkthroughs until they can run everything. Teaching is capped at 2 hours a month in the core offer, and we certify your team before any handover.",
+    q: "Do you hire and train our team?",
+    a: "Teaching your existing team to run the system is part of the core offer, capped at 2 hours a month. Hiring, onboarding and certifying a team, and handing management over to them, is our separate Team Development & Handover add-on. It's scoped to your team, so contact us for details.",
   },
   {
     q: "How much does it cost?",
-    a: "Core — Click-to-Close Managed System: A$2,997/mo for the first three months while we install it, with no lock-in — change your mind anytime. From month 4 it's A$1,997/mo on a 12-month growth management commitment, and from month 16 it stays at A$1,997/mo month to month. Cancel anytime with 30 days' notice. Optional add-ons for core clients: Advanced Strategy from +A$1,000/mo, Lead-Flow +A$2,000/mo once follow-up is fixed. Max stack is A$4,997/mo, plus ad spend and usage. Software only is A$167/mo with account setup and a custom website, or A$197/mo with a monthly group coaching session added.",
+    a: "Core — Click-to-Close Managed System: A$2,997/mo for the first three months while we install it, with no lock-in — change your mind anytime. From month 4 it's A$1,997/mo on a 12-month growth management commitment, and from month 16 it stays at A$1,997/mo month to month. Cancel anytime with 30 days' notice. Optional add-ons for core clients: Advanced Strategy from +A$1,000/mo, Lead-Flow +A$2,000/mo once follow-up is fixed. Max stack is A$4,997/mo, plus ad spend and usage. Team Development & Handover is a separate add-on, quoted on request — contact us for details. Software only is A$167/mo with account setup and a custom website, or A$197/mo with a monthly group coaching session added.",
   },
   {
     q: "What's included in the core offer?",
@@ -124,7 +124,7 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "Do you manage it forever, or do we take it in-house?",
-    a: "Either. We can keep running the system with you, or move it in-house. Under our fair use policy the managed service is a bridge, not a permanent outsourced department: once your team is certified and running the machine, management comes in-house and we stay on as your accountability coaches, performance educators and strategic advisors — advising, training and holding the standard, not doing the work for you. The handover point is agreed in writing before you start — it's set by your team's certification, not a calendar date.",
+    a: "Either. We can keep running the system with you, or move it in-house through our Team Development & Handover add-on — a separate add-on scoped to your team, so contact us for details. Under our fair use policy the managed service is a bridge, not a permanent outsourced department: once your team is certified and running the machine, management comes in-house and we stay on as your accountability coaches, performance educators and strategic advisors — advising, training and holding the standard, not doing the work for you. The handover point is agreed in writing before you start — it's set by your team's certification, not a calendar date.",
   },
   {
     q: "What is the online growth audit?",

@@ -17,6 +17,8 @@ export interface OfferAddOn {
   price: string;
   timing: string;
   includes: string[];
+  /** Priced on request — shows a "contact us" action instead of a fee. */
+  contact?: boolean;
 }
 
 export interface OfferCommitmentStep {
@@ -34,7 +36,7 @@ export interface InHouseRole {
 export const OFFER = {
   headline: "Install. Run. Teach. Stay.",
   intro:
-    "Months 1–3 we install it and teach your team to run everything. From month 4 we run it with you and stay on as accountability partners on a 12-month growth management commitment — then month to month. Monthly team check-in, performance audit and accountability for your team. You own your system, and handover is whenever you're ready.",
+    "Months 1–3 we install it and teach your team to run everything. From month 4 we run it with you and stay on as accountability partners on a 12-month growth management commitment — then month to month. Monthly team check-in, performance audit and accountability for your team. You own your system. Team development and handover is a separate add-on — contact us for details.",
 
   core: {
     name: "Core — Click-to-Close Managed System",
@@ -114,9 +116,23 @@ export const OFFER = {
         "Ad spend billed separately",
       ],
     },
+    {
+      name: "Team Development & Handover",
+      price: "Contact us",
+      timing: "Separate add-on · scoped to your team",
+      includes: [
+        "Role scorecards & hiring support",
+        "Interviews & onboarding",
+        "Team training & certification",
+        "Management handover to your in-house team",
+        "Accountability coaching after handover",
+      ],
+      contact: true,
+    },
   ] as OfferAddOn[],
 
-  maxStack: "A$4,997/mo + ad spend & usage",
+  maxStack:
+    "A$4,997/mo + ad spend & usage. Team Development & Handover is quoted separately.",
 
   ladder: [
     {
@@ -134,7 +150,11 @@ export const OFFER = {
       label: "Core managed system",
       note: "A$2,997/mo for 3 months, then A$1,997/mo",
     },
-    { step: "04", label: "Add-ons", note: "Advanced Strategy or Lead-Flow" },
+    {
+      step: "04",
+      label: "Add-ons",
+      note: "Advanced Strategy, Lead-Flow or Team Development & Handover",
+    },
   ],
 
   support: {
@@ -224,15 +244,15 @@ export const OFFER = {
 
   fairUse: {
     title: "We manage it, or you move it in-house",
-    body: "The managed system is a bridge, not a permanent outsourced department. We can keep running it with you, or move it in-house — and at the point your team is certified and running the machine, management comes in-house under our fair use policy.",
+    body: "The managed system is a bridge, not a permanent outsourced department. We can keep running it with you, or move it in-house through our Team Development & Handover add-on — and at the point your team is certified and running the machine, management comes in-house under our fair use policy.",
     points: [
       "Managed by us: we run the system with you, and hold the monthly team check-in, performance audit and accountability.",
-      "Moved in-house: your certified team runs the machine day to day, and you keep the system, SOPs and training library.",
+      "Moved in-house (Team Development & Handover add-on): we hire, train and certify your team, then they run the machine day to day — and you keep the system, SOPs and training library.",
       "After handover we stay on as your accountability coaches, performance educators and strategic advisors — advising, training and holding the standard, not doing the work for you.",
       "The handover point is agreed in writing before you start. It's set by your team's certification, not a calendar date.",
     ],
   },
 
   handover:
-    "When you're ready, we train your team and hand it over. You own your system — and we stay on to keep quality and team performance running smoothly.",
+    "Team development and handover is a separate add-on. We help you hire, train and certify your in-house team, then hand management over to them — and stay on to keep quality and team performance running smoothly. It's scoped to your team, so contact us for details.",
 };

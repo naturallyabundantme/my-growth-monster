@@ -149,7 +149,7 @@ const MyGrowthMonster = () => {
               name: "Service-based business owners",
             },
             description:
-              "A managed click-to-close growth system: installed in your accounts over three months, run with you, taught to your team, with handover whenever you're ready. No lock-in for the first three months — you own the system.",
+              "A managed click-to-close growth system: installed in your accounts over three months, run with you and taught to your team. Team development and handover is a separate add-on. No lock-in for the first three months — you own the system.",
             offers: [
               {
                 "@type": "Offer",
@@ -233,7 +233,7 @@ const MyGrowthMonster = () => {
                     title: "Run & stay",
                     when: "Months 4–15",
                   },
-                  { step: "03", title: "Hand over", when: "When you're ready" },
+                  { step: "03", title: "Hand over", when: "Add-on" },
                 ].map((s) => (
                   <li
                     key={s.step}

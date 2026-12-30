@@ -153,6 +153,15 @@ export const OfferBreakdown = () => {
                         </li>
                       ))}
                     </ul>
+                    {addOn.contact && (
+                      <a
+                        href={BOOKING_LINK}
+                        className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                      >
+                        Contact us for details
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
                   </div>
                 ))}
               </div>
@@ -284,8 +293,11 @@ export const OfferBreakdown = () => {
                 <Handshake className="h-5 w-5 text-primary" />
               </div>
               <div>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-primary">
+                  Separate add-on · Contact us
+                </p>
                 <h3 className="text-lg font-bold text-foreground">
-                  Handover, whenever you're ready
+                  Team development &amp; handover
                 </h3>
                 <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                   {OFFER.handover}
@@ -301,8 +313,8 @@ export const OfferBreakdown = () => {
               variant="outline"
               className="shrink-0 rounded-full border-primary/30 px-6 font-semibold hover:bg-primary/10 hover:text-primary"
             >
-              <a href="#build-plan">
-                Request your growth plan
+              <a href={BOOKING_LINK}>
+                Contact us for details
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
             </Button>

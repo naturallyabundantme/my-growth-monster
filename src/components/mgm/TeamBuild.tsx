@@ -64,7 +64,7 @@ export const TeamBuild = () => {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-primary mb-5">
               <GraduationCap className="h-3.5 w-3.5" />
-              Hire & train
+              Add-on · Team development & handover
             </span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-5 tracking-tight text-foreground font-display">
               We hire and train your team —{" "}
@@ -73,10 +73,12 @@ export const TeamBuild = () => {
               </span>
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-              A system is only as good as the people running it. As part of the
-              managed system we help you define, hire and train the in-house
-              roles that operate your growth machine — then we coach them, not
-              you.
+              A system is only as good as the people running it. With our Team
+              Development & Handover add-on, separate from the managed system,
+              we help you define, hire, train and certify the in-house roles
+              that operate your growth machine — then hand management over and
+              coach them, not you. It's scoped to your team, so contact us for
+              details.
             </p>
 
             <div className="space-y-3">
@@ -125,12 +127,21 @@ export const TeamBuild = () => {
             <div className="rounded-2xl border border-primary/30 bg-primary/10 p-6">
               <div className="flex items-start gap-3">
                 <ArrowRight className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                <p className="text-sm text-foreground leading-relaxed">
-                  <span className="font-semibold">
-                    After handover, the 1-1s are with your team.
-                  </span>{" "}
-                  You don't need to attend — your team is running things now.
-                </p>
+                <div>
+                  <p className="text-sm text-foreground leading-relaxed">
+                    <span className="font-semibold">
+                      After handover, the 1-1s are with your team.
+                    </span>{" "}
+                    You don't need to attend — your team is running things now.
+                  </p>
+                  <a
+                    href="#book-session"
+                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                  >
+                    Contact us about team development & handover
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
