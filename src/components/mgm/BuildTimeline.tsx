@@ -12,29 +12,28 @@ interface Phase {
 const PHASES: Phase[] = [
   {
     month: "Month 01",
-    title: "Audit & architecture",
-    copy: "We map your funnel from click to close, audit your data, and draw the blueprint for the system we're going to build.",
+    title: "Strategy & architecture",
+    copy: "We map your funnel from click to close, audit your data, and set the growth strategy and blueprint for the system we're going to build.",
     deliverables: [
       "Growth diagnostic",
+      "Growth strategy",
       "System architecture map",
-      "Install roadmap",
     ],
   },
   {
-    month: "Month 01–02",
-    title: "Hire & train your team",
-    copy: "Optional, via the Team Development & Handover add-on: we write the role scorecards, sit in on interviews, and start training your people on the system they're about to own — so the team is in place before the build lands.",
+    month: "Months 01–03",
+    title: "Team training",
+    copy: "Your team is trained from day one — on the strategy, the system and the follow-up — backed by SOPs, templates and recorded walkthroughs, so they know exactly how it works.",
     deliverables: [
-      "Role scorecards & hiring",
-      "Hands-on training",
-      "Onboarding plan",
+      "Hands-on team training",
+      "SOPs & recorded walkthroughs",
+      "Learning hub access",
     ],
-    addOn: true,
   },
   {
     month: "Month 02",
-    title: "Foundation build",
-    copy: "Tracking, CRM, pipelines and attribution go in next — so every dollar and every lead is measured from the start.",
+    title: "System build",
+    copy: "Tracking, CRM, pipelines, automations and attribution go in — so every dollar and every lead is measured and followed up from the start.",
     deliverables: [
       "CRM & pipeline build",
       "Tracking & attribution",
@@ -52,33 +51,24 @@ const PHASES: Phase[] = [
     ],
   },
   {
-    month: "Month 03",
-    title: "Teach your team to run everything",
-    copy: "Your team runs the machine, the follow-up and the reporting with us beside them — backed by SOPs and recorded walkthroughs, so they know exactly how it works.",
-    deliverables: [
-      "SOPs & recorded walkthroughs",
-      "Team walkthroughs",
-      "Automation & reporting loops",
-    ],
-  },
-  {
     month: "Month 04+",
-    title: "Run & stay",
-    copy: "The machine is installed and your team is running it. We stay on as accountability partners — a monthly team check-in, a performance audit and accountability, with 1-1s with your team, not you.",
+    title: "Automation management & performance auditing",
+    copy: "The system is built and your team is trained. We manage the automation, audit system performance every month and keep supporting and guiding your team — so the machine keeps improving itself.",
     deliverables: [
-      "Monthly team check-in",
-      "Performance audit",
-      "Accountability",
+      "Automation management",
+      "System performance audit",
+      "Ongoing training support & guidance",
+      "Monthly team check-in & accountability",
     ],
   },
   {
     month: "When ready",
-    title: "Team certification & handover",
-    copy: "Via the Team Development & Handover add-on: we certify your team and move management in-house, then stay on as accountability coaches, performance educators and strategic advisors. Scoped to your team — contact us for details.",
+    title: "Hiring, certification & handover",
+    copy: "Via the Team Development & Handover add-on: we help you hire, certify your team and move management in-house, then stay on as accountability coaches, performance educators and strategic advisors. Scoped to your team — contact us for details.",
     deliverables: [
+      "Role scorecards & hiring",
       "Team certification",
       "Management handover",
-      "Ongoing accountability coaching",
     ],
     addOn: true,
   },
@@ -93,20 +83,19 @@ export const BuildTimeline = () => {
       <div className="container mx-auto px-4 max-w-5xl">
         <div className="text-center mb-14">
           <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-primary mb-5">
-            The install
+            How it runs
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-foreground font-display">
             From blank page to{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-              click-to-close system
+              self-improving system
             </span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Months 1–3 we install the machine and teach your team to run
-            everything. From month 4 we run it with you and stay on as
-            accountability partners through the 12-month growth management
-            commitment. Hiring, certifying your team and handover are a separate
-            add-on — contact us for details.
+            Months 1–3: team training, strategy and the system build. From month
+            4: automation management, system performance auditing and ongoing
+            training support &amp; guidance. Hiring, certification and handover
+            are a separate add-on — contact us for details.
           </p>
         </div>
 

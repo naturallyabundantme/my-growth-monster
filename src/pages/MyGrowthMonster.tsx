@@ -97,9 +97,9 @@ const COMPARE = [
     label: "My Growth Monster",
     tone: "primary" as const,
     points: [
-      "Installed in your accounts over months 1–3",
-      "We teach your team to run everything",
-      "Monthly team check-in + performance audit",
+      "Strategy, system build & team training in months 1–3",
+      "Automation managed for you from month 4",
+      "Monthly system performance audit + accountability",
       "No lock-in for the first 3 months",
     ],
   },
@@ -127,16 +127,16 @@ const MyGrowthMonster = () => {
   return (
     <div className="w-full bg-background selection:bg-primary/20">
       <SEOHead
-        title="My Growth Monster — Managed Click-to-Close Growth System"
-        description="We install your click-to-close growth system and teach your team to run it over months 1–3, then run it with you. A$2,997/mo to install, then A$1,997/mo. Free growth audit."
+        title="My Growth Monster — Strategy & Automation That Sets Founders Free"
+        description="Strategy, system build and team training in months 1–3, then managed automation, performance audits and ongoing training support. From A$1,997/mo."
         canonical="/"
         schemaJson={[
           {
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "My Growth Monster — Managed Click-to-Close Growth System",
+            name: "My Growth Monster — Strategy & Automation That Sets Founders Free",
             serviceType:
-              "Managed growth system install, follow-up and booking pipeline, team training and accountability",
+              "Growth strategy, system build, automation management, performance auditing, team training and accountability",
             provider: {
               "@type": "Organization",
               name: "Growth Monster",
@@ -151,21 +151,21 @@ const MyGrowthMonster = () => {
               name: "Service-based business owners",
             },
             description:
-              "A managed click-to-close growth system: installed in your accounts over three months, run with you and taught to your team. Team development and handover is a separate add-on. No lock-in for the first three months — you own the system.",
+              "A self-improving growth system with team training and accountability. Months 1–3: team training, strategy and system build. From month 4: automation management, system performance auditing and ongoing training support and guidance. No lock-in for the first three months — you own the system.",
             offers: [
               {
                 "@type": "Offer",
-                name: "Core — Click-to-Close Managed System (install)",
+                name: "Core — strategy, system build & team training (months 1–3)",
                 description:
-                  "Months 1–3 install: system build, follow-up, nurture and booking pipeline, a monthly team check-in and performance audit, team accountability, teaching up to 2 hours a month, standard reporting and the Growth Monster App. No lock-in — change your mind anytime.",
+                  "Months 1–3: growth strategy and architecture, system build (CRM, follow-up, nurture and booking pipeline), team training, standard reporting and the Growth Monster App. No lock-in — change your mind anytime.",
                 price: "2997",
                 priceCurrency: "AUD",
               },
               {
                 "@type": "Offer",
-                name: "Core — Click-to-Close Managed System (growth management)",
+                name: "Core — automation management & performance auditing (months 4–15)",
                 description:
-                  "Months 4–15: 12-month growth management commitment at A$1,997/mo. We run the system with you, teach your team and stay on as accountability partners.",
+                  "Months 4–15: 12-month commitment at A$1,997/mo. Automation management, system performance auditing, monthly team check-in and accountability, and ongoing training support and guidance.",
                 price: "1997",
                 priceCurrency: "AUD",
               },
@@ -220,10 +220,12 @@ const MyGrowthMonster = () => {
                 </span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
-                Growth Monster is your managed click-to-close growth system.
-                Months 1–3 we install it in your accounts and teach your team to
-                run everything. From month 4 we run it with you and stay on as
-                accountability partners. You own your system.
+                Growth Monster is the strategy and automation that sets founders
+                free — a self-improving growth system with team training and
+                accountability built in. Months 1–3 we train your team, set the
+                strategy and build the system. From month 4 we manage the
+                automation, audit system performance and keep supporting and
+                guiding your team. You own your system.
               </p>
 
               {/* What you buy, how long it takes, what you end up with. */}
@@ -278,11 +280,11 @@ const MyGrowthMonster = () => {
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground font-medium">
                 <span className="flex items-center gap-1.5">
-                  <CalendarClock className="h-4 w-4 text-primary" /> Installed
-                  over months 1–3
+                  <CalendarClock className="h-4 w-4 text-primary" /> Strategy,
+                  build &amp; training in months 1–3
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Users className="h-4 w-4 text-primary" /> Team taught &amp;
+                  <Users className="h-4 w-4 text-primary" /> Team trained &amp;
                   accountable
                 </span>
                 <span className="flex items-center gap-1.5">
@@ -308,8 +310,9 @@ const MyGrowthMonster = () => {
                   <strong className="font-semibold text-foreground">
                     Investment:
                   </strong>{" "}
-                  A$2,997/mo for months 1–3 while we install it, then A$1,997/mo
-                  on a 12-month growth management commitment, then month to
+                  A$2,997/mo for months 1–3 (team training, strategy and system
+                  build), then A$1,997/mo for automation management and
+                  performance auditing on a 12-month commitment, then month to
                   month. Add-ons optional. Ad spend and usage billed separately.
                 </p>
               </div>

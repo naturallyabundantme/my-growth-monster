@@ -31,9 +31,9 @@ export const OfferBreakdown = () => {
             <Sparkles className="h-3.5 w-3.5" /> The offer
           </span>
           <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground font-display md:text-4xl lg:text-5xl">
-            Install. Run. Teach.{" "}
+            Strategy &amp; automation that{" "}
             <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-              Stay.
+              sets founders free.
             </span>
           </h2>
           <p className="mx-auto max-w-3xl text-lg leading-relaxed text-muted-foreground">

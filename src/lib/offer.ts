@@ -34,24 +34,24 @@ export interface InHouseRole {
 }
 
 export const OFFER = {
-  headline: "Install. Run. Teach. Stay.",
+  headline: "Strategy & automation that sets founders free.",
   intro:
-    "Months 1–3 we install it and teach your team to run everything. From month 4 we run it with you and stay on as accountability partners on a 12-month growth management commitment — then month to month. Monthly team check-in, performance audit and accountability for your team. You own your system. Team development and handover is a separate add-on — contact us for details.",
+    "A self-improving growth system with team training and accountability built in. Months 1–3: team training, strategy and the system build. From month 4: automation management, system performance auditing and ongoing training support & guidance — on a 12-month commitment, then month to month. You own your system. Team development and handover is a separate add-on — contact us for details.",
 
   core: {
     name: "Core — Click-to-Close Managed System",
     prices: [
       {
-        label: "Months 1–3 · Install",
+        label: "Months 1–3 · Strategy, build & team training",
         price: "A$2,997",
         unit: "/mo",
         note: "No lock-in — change your mind anytime.",
       },
       {
-        label: "Months 4–15 · Growth management",
+        label: "Months 4–15 · Automation management & auditing",
         price: "A$1,997",
         unit: "/mo",
-        note: "12-month commitment once the install is done.",
+        note: "12-month commitment once the build is done.",
       },
       {
         label: "Month 16+ · Month to month",
@@ -61,11 +61,13 @@ export const OFFER = {
       },
     ] as OfferPrice[],
     includes: [
-      "System install",
-      "Follow-up, nurture & booking pipeline",
-      "Monthly team check-in + performance audit",
-      "Team accountability",
-      "Teaching, capped at 2 hours a month",
+      "Growth strategy & system architecture",
+      "System build: CRM, follow-up, nurture & booking pipeline",
+      "Team training in months 1–3",
+      "Automation management from month 4",
+      "System performance auditing",
+      "Monthly team check-in & accountability",
+      "Ongoing training support & guidance (2 hours a month)",
       "Step-by-step process instructions, SOPs & templates",
       "Learning hub for your team",
       "Continual support for you and your team",
@@ -79,12 +81,12 @@ export const OFFER = {
     {
       step: "01",
       label: "Months 1–3",
-      note: "A$2,997/mo. No lock-in — change your mind anytime.",
+      note: "Team training, strategy and system build. A$2,997/mo, no lock-in — change your mind anytime.",
     },
     {
       step: "02",
       label: "Months 4–15",
-      note: "A$1,997/mo on a 12-month growth management commitment.",
+      note: "Automation management, performance auditing and ongoing training support. A$1,997/mo on a 12-month commitment.",
     },
     {
       step: "03",
@@ -285,14 +287,14 @@ export const OFFER = {
       option: "Option 1",
       title: "We manage your growth systems",
       summary:
-        "We design and build the system in your accounts, then run and improve it for you. Your team stays accountable through a monthly check-in and performance audit.",
+        "Months 1–3 we set the strategy, build the system and train your team. From month 4 we manage the automation, audit system performance and keep guiding your team.",
       price: "A$2,997/mo for months 1–3, then A$1,997/mo",
       contact: false,
       stages: [
-        "Design — we audit and architect your system",
-        "Build — we install it in your accounts",
-        "Run — we run it with you, day to day",
-        "Improve — monthly performance audit and optimisation",
+        "Design — strategy and system architecture",
+        "Build — we build it in your accounts and train your team",
+        "Run — we manage the automation with you",
+        "Improve — system performance audits and ongoing training",
       ],
     },
     {

@@ -80,23 +80,23 @@ export const GROWTH_AUDIT_FAQS: FaqItem[] = [
 export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   {
     q: "Who is My Growth Monster for?",
-    a: "Service-based business owners — trades, clinics, professional services, agencies and similar — who have outgrown word of mouth and need a system instead of more hustle. It works whether you already have a team or are about to hire one: months 1–3 we install the system and teach your people to run everything, then we run it with you.",
+    a: "Service-based business owners — trades, clinics, professional services, agencies and similar — who have outgrown word of mouth and want strategy and automation that set them free, instead of more hustle. It works whether you already have a team or are about to hire one: months 1–3 we train your team, set the strategy and build the system, then we manage the automation and audit its performance.",
   },
   {
     q: "What exactly is My Growth Monster?",
-    a: "A managed click-to-close growth system. Months 1–3 we install it — tracking, CRM, follow-up, nurture and booking pipeline, plus the reporting your team works from — and teach your team to run everything. From month 4 we run it with you and stay on as accountability partners. Team development and handover is a separate add-on — contact us for details.",
+    a: "The strategy and automation that sets founders free — a self-improving growth system with team training and accountability built in. Months 1–3 we train your team, set the strategy and build the system: tracking, CRM, follow-up, nurture and booking pipeline, plus the reporting your team works from. From month 4 we manage the automation, audit system performance and provide ongoing training support and guidance. Team development and handover is a separate add-on — contact us for details.",
   },
   {
     q: "What are the two pathways?",
-    a: "Every growth system goes through four stages: design, build, run and improve. Option 1 — we manage your growth systems: we design and build it, then run and improve it for you (A$2,997/mo for months 1–3, then A$1,997/mo). Option 2 — we train your team to manage your growth systems: we design and build it, then hire, train and certify your team to run and improve it in-house, and stay on as accountability coaches. Option 2 is scoped to your team, so contact us for details.",
+    a: "Every growth system goes through four stages: design, build, run and improve. Option 1 — we manage your growth systems: we set the strategy, build the system and train your team in months 1–3, then manage the automation and audit performance (A$2,997/mo for months 1–3, then A$1,997/mo). Option 2 — we train your team to manage your growth systems: we design and build it, then hire, train and certify your team to run and improve it in-house, and stay on as accountability coaches. Option 2 is scoped to your team, so contact us for details.",
   },
   {
-    q: "What happens during the install?",
-    a: "Months 1–3: audit and architecture, the foundation build — tracking, CRM, pipelines and attribution — then acquisition goes live and we teach your team to run the whole thing. From month 4 we run it with you and keep optimising against real conversion data. Hiring and certifying your team is part of the separate Team Development & Handover add-on.",
+    q: "What happens in the first 3 months?",
+    a: "Team training, strategy and the system build. We audit your funnel and set the growth strategy, build the foundation — tracking, CRM, pipelines, automations and attribution — take acquisition live, and train your team on all of it from day one. From month 4 we manage the automation, audit system performance and keep supporting your team. Hiring and certifying new team members is part of the separate Team Development & Handover add-on.",
   },
   {
     q: "Do you hire and train our team?",
-    a: "Teaching your existing team to run the system is part of the core offer, capped at 2 hours a month. Hiring, onboarding and certifying a team, and handing management over to them, is our separate Team Development & Handover add-on. It's scoped to your team, so contact us for details.",
+    a: "Training your existing team is part of the core offer: hands-on team training in months 1–3, then ongoing training support and guidance from month 4 (2 hours a month). Hiring, onboarding and certifying new team members, and handing management over to them, is our separate Team Development & Handover add-on. It's scoped to your team, so contact us for details.",
   },
   {
     q: "How much does it cost?",
@@ -104,7 +104,7 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "What's included in the core offer?",
-    a: "System install, follow-up, nurture and booking pipeline, a monthly team check-in, a performance audit, team accountability, teaching up to 2 hours a month, step-by-step process instructions with SOPs and templates, the learning hub for your team, continual support for you and your team, standard reporting, and the Growth Monster App. Usage is capped and included to the cap, then rebilled.",
+    a: "Months 1–3: growth strategy and system architecture, the system build (CRM, follow-up, nurture and booking pipeline) and team training. From month 4: automation management, system performance auditing, a monthly team check-in and accountability, and ongoing training support and guidance (2 hours a month). Throughout: step-by-step process instructions with SOPs and templates, the learning hub for your team, continual support, standard reporting and the Growth Monster App. Usage is capped and included to the cap, then rebilled.",
   },
   {
     q: "Do we get instructions, SOPs and training for our team?",
@@ -116,7 +116,7 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "What happens after month 3?",
-    a: "From month 4 we move into growth management on a 12-month commitment at A$1,997/mo: we run the system with you, hold a monthly team check-in, run a performance audit and keep your team accountable through 1-1s with them. After that it stays at A$1,997/mo month to month, cancellable with 30 days' notice. You can add Advanced Strategy — a 1-1 growth session with your operations manager — or Lead-Flow once the core is working.",
+    a: "From month 4 we manage the automation, audit system performance every month and provide ongoing training support and guidance, with a monthly team check-in and accountability — on a 12-month commitment at A$1,997/mo. After that it stays at A$1,997/mo month to month, cancellable with 30 days' notice. You can add Advanced Strategy — a 1-1 growth session with your operations manager — or Lead-Flow once the core is working.",
   },
   {
     q: "Do I own the system?",
