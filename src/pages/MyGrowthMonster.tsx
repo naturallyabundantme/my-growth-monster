@@ -19,6 +19,8 @@ import { AgentHandoffSection } from "@/components/mgm/AgentHandoff";
 import { BookingSectionWrapper } from "@/components/mgm/BookingSection";
 import { ClientProof } from "@/components/mgm/ClientProof";
 import { MY_GROWTH_MONSTER_FAQS } from "@/lib/faqSchema";
+import { TwoPathways } from "@/components/mgm/TwoPathways";
+import { OFFER } from "@/lib/offer";
 import {
   ArrowRight,
   Check,
@@ -225,22 +227,14 @@ const MyGrowthMonster = () => {
               </p>
 
               {/* What you buy, how long it takes, what you end up with. */}
-              <ol className="mb-8 flex flex-col gap-3 sm:flex-row">
-                {[
-                  { step: "01", title: "Install & teach", when: "Months 1–3" },
-                  {
-                    step: "02",
-                    title: "Run & stay",
-                    when: "Months 4–15",
-                  },
-                  { step: "03", title: "Hand over", when: "Add-on" },
-                ].map((s) => (
+              <ol className="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {OFFER.stages.map((s) => (
                   <li
                     key={s.step}
-                    className="flex-1 basis-0 rounded-xl border border-border/60 bg-card px-4 py-3"
+                    className="rounded-xl border border-border/60 bg-card px-4 py-3"
                   >
-                    <p className="whitespace-nowrap font-mono text-[0.6rem] uppercase tracking-wider text-primary">
-                      Step {s.step} · {s.when}
+                    <p className="font-mono text-[0.6rem] uppercase tracking-wider text-primary">
+                      Step {s.step}
                     </p>
                     <p className="text-sm font-semibold text-foreground">
                       {s.title}
@@ -248,6 +242,16 @@ const MyGrowthMonster = () => {
                   </li>
                 ))}
               </ol>
+              <p className="mb-8 text-sm text-muted-foreground">
+                Two pathways:{" "}
+                <a
+                  href="#pathways"
+                  className="font-semibold text-primary hover:underline"
+                >
+                  we manage your growth systems, or we train your team to
+                </a>
+                .
+              </p>
 
               <div className="mb-4 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
                 <Button
@@ -422,6 +426,7 @@ const MyGrowthMonster = () => {
       <AgentHandoffSection />
       <BookingSectionWrapper />
 
+      <TwoPathways />
       <BuildTimeline />
       <TeamBuild />
       <OfferBreakdown />

@@ -255,4 +255,59 @@ export const OFFER = {
 
   handover:
     "Team development and handover is a separate add-on. We help you hire, train and certify your in-house team, then hand management over to them — and stay on to keep quality and team performance running smoothly. It's scoped to your team, so contact us for details.",
+
+  /** The four stages every growth system goes through, on either pathway. */
+  stages: [
+    {
+      step: "01",
+      title: "Design",
+      note: "Audit, architecture and the blueprint",
+    },
+    {
+      step: "02",
+      title: "Build",
+      note: "Tracking, CRM, follow-up and acquisition",
+    },
+    {
+      step: "03",
+      title: "Run",
+      note: "Daily operation, reporting and follow-up",
+    },
+    {
+      step: "04",
+      title: "Improve",
+      note: "Performance audits and optimisation",
+    },
+  ],
+
+  pathways: [
+    {
+      option: "Option 1",
+      title: "We manage your growth systems",
+      summary:
+        "We design and build the system in your accounts, then run and improve it for you. Your team stays accountable through a monthly check-in and performance audit.",
+      price: "A$2,997/mo for months 1–3, then A$1,997/mo",
+      contact: false,
+      stages: [
+        "Design — we audit and architect your system",
+        "Build — we install it in your accounts",
+        "Run — we run it with you, day to day",
+        "Improve — monthly performance audit and optimisation",
+      ],
+    },
+    {
+      option: "Option 2",
+      title: "We train your team to manage your growth systems",
+      summary:
+        "We design and build the system, then hire, train and certify your team to run and improve it themselves. We stay on as accountability coaches, performance educators and strategic advisors.",
+      price: "Contact us — scoped to your team",
+      contact: true,
+      stages: [
+        "Design — we audit and architect your system",
+        "Build — we install it and train your team on it",
+        "Run — your certified team runs it in-house",
+        "Improve — we coach your team to optimise it",
+      ],
+    },
+  ],
 };

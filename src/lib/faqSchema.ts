@@ -87,6 +87,10 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
     a: "A managed click-to-close growth system. Months 1–3 we install it — tracking, CRM, follow-up, nurture and booking pipeline, plus the reporting your team works from — and teach your team to run everything. From month 4 we run it with you and stay on as accountability partners. Team development and handover is a separate add-on — contact us for details.",
   },
   {
+    q: "What are the two pathways?",
+    a: "Every growth system goes through four stages: design, build, run and improve. Option 1 — we manage your growth systems: we design and build it, then run and improve it for you (A$2,997/mo for months 1–3, then A$1,997/mo). Option 2 — we train your team to manage your growth systems: we design and build it, then hire, train and certify your team to run and improve it in-house, and stay on as accountability coaches. Option 2 is scoped to your team, so contact us for details.",
+  },
+  {
     q: "What happens during the install?",
     a: "Months 1–3: audit and architecture, the foundation build — tracking, CRM, pipelines and attribution — then acquisition goes live and we teach your team to run the whole thing. From month 4 we run it with you and keep optimising against real conversion data. Hiring and certifying your team is part of the separate Team Development & Handover add-on.",
   },
