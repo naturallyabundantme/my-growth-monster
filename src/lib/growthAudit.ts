@@ -1,182 +1,200 @@
 import { useSyncExternalStore } from "react";
 import {
-  Database,
-  Magnet,
-  MousePointerClick,
-  Workflow,
-  Bot,
-  Users,
+  BarChart3,
+  Filter,
+  Timer,
+  CalendarCheck,
+  UserCheck,
+  Handshake,
+  Repeat,
   type LucideIcon,
 } from "lucide-react";
 
-/* The six layers of the machine, in the order the install builds them.
-   Each layer carries the phase of the program where it gets fixed, so the audit
-   result always points at a real step in our process. */
+/*
+  Free self-audit built on the Theory of Constraints, following Fulfilment
+  University Phase 6 (Constraints And Checklists 1–7):
+
+  - A business only grows to the size of its tightest constraint.
+  - Find the biggest constraint from click to close, using the numbers.
+  - Fix it with the matching checklist, then find the next one and repeat.
+  - The only ways to grow: more customers, or make each one worth more.
+
+  KPIs come straight from the checklists (lead to set 15–30%, show rate 75%+,
+  close rate 25%+, wrong-fit enquiries under 10–20%, first contact within 5 min).
+*/
+
 export const PROGRAM_PHASES = {
   audit: "Month 01 · Audit",
   team: "Add-on · Performance Coaching & Accountability",
   foundation: "Months 01–03 · Design & build",
   acquisition: "Add-on · Ads Management or Ads Growth",
   optimize: "Month 04+ · Manage",
-  handover: "Month 04+ · Manage",
 } as const;
 
 export type ProgramPhase = keyof typeof PROGRAM_PHASES;
 
-export interface AuditLayer {
+/* Raw inputs. Numbers are "last month"; choices are scored 0–3. */
+export interface AuditInputs {
+  enquiries?: number;
+  booked?: number;
+  showed?: number;
+  won?: number;
+  wrongFit?: number;
+  jobValue?: number;
+  speed?: number;
+  retention?: number;
+}
+
+export const SPEED_OPTIONS = [
+  { label: "Within 5 minutes, every time (automated)", score: 3 },
+  { label: "Within the hour, if someone is free", score: 2 },
+  { label: "Same day or next day", score: 1 },
+  { label: "Whenever we get to it", score: 0 },
+];
+
+export const RETENTION_OPTIONS = [
+  { label: "Most come back, refer or stay on — and we track it", score: 3 },
+  { label: "Some come back, but we don't follow up on purpose", score: 2 },
+  {
+    label: "Most are one-off jobs and we rarely hear from them again",
+    score: 1,
+  },
+  { label: "We lose customers and don't really know why", score: 0 },
+];
+
+export interface ConstraintStage {
   id: string;
   label: string;
   icon: LucideIcon;
+  /** Plain-language KPI target from the checklist. */
+  kpi: string;
+  /** The Fulfilment University checklist that alleviates this constraint. */
+  checklist: string;
   phase: ProgramPhase;
-  question: string;
-  options: { label: string; score: number }[];
-  bottleneck: { title: string; why: string; fixes: string[] };
+  /** Key into the plan, survey and research playbooks. */
+  playbookKey: "data" | "acquisition" | "conversion" | "crm" | "ai" | "team";
+  title: string;
+  why: string;
+  fixes: string[];
 }
 
-export const AUDIT_LAYERS: AuditLayer[] = [
+/* Click-to-close order. On a tie, the earlier stage is fixed first. */
+export const CONSTRAINT_STAGES: ConstraintStage[] = [
   {
-    id: "data",
-    label: "Data & attribution",
-    icon: Database,
+    id: "tracking",
+    label: "Knowing your numbers",
+    icon: BarChart3,
+    kpi: "Enquiries, booked, showed and won tracked every week",
+    checklist: "Constraints And Checklists",
     phase: "foundation",
-    question:
-      "When a new lead comes in, can you trace it back to the exact ad, page or post that created it?",
-    options: [
-      {
-        label: "Yes — every lead is attributed to the dollar that bought it",
-        score: 3,
-      },
-      { label: "Mostly — we know the channel, not the exact source", score: 2 },
-      { label: "Roughly — we go on gut feel", score: 1 },
-      { label: "No — we have no idea what's actually working", score: 0 },
+    playbookKey: "data",
+    title: "You can't see where enquiries are leaking",
+    why: "Every constraint is found the same way: questions, tracking and checking the work. Without the basic numbers you end up fixing whatever feels loudest, not what's actually capping growth.",
+    fixes: [
+      "Track five numbers every week: enquiries, booked, showed, won and average job value",
+      "Record where every enquiry came from, so you know what's paying for itself",
+      "Review the numbers every Monday and fix the weakest one first",
     ],
-    bottleneck: {
-      title: "You're flying blind on attribution",
-      why: "Without clean tracking you can't tell which channel, offer or creative produces revenue — so every budget decision is a guess and every win is hard to repeat.",
-      fixes: [
-        "Put UTMs, call tracking and a CRM source field on every single lead",
-        "Report on cost per booked call and cost per closed deal, not clicks",
-        "Tag every campaign to a revenue outcome before you spend another dollar",
-      ],
-    },
   },
   {
-    id: "acquisition",
-    label: "Acquisition engine",
-    icon: Magnet,
-    phase: "acquisition",
-    question: "How predictable are new qualified conversations each week?",
-    options: [
-      { label: "Very — we know our numbers and can dial them up", score: 3 },
-      { label: "Fairly — but it swings month to month", score: 2 },
-      { label: "Unpredictable — mostly word of mouth and referrals", score: 1 },
-      { label: "We're not generating enough at all", score: 0 },
-    ],
-    bottleneck: {
-      title: "Your pipeline isn't filling predictably",
-      why: "If new conversations arrive by luck, revenue swings with them. Growth needs a repeatable acquisition engine, not a good month.",
-      fixes: [
-        "Lock one proven offer and one primary channel before adding more",
-        "Build creative and landing page variants and test them weekly",
-        "Set a target cost per qualified conversation and hold the channel to it",
-      ],
-    },
-  },
-  {
-    id: "conversion",
-    label: "Conversion & follow-up",
-    icon: MousePointerClick,
-    phase: "optimize",
-    question: "How fast does a brand-new lead hear from you?",
-    options: [
-      { label: "Under 60 seconds — fully automated", score: 3 },
-      { label: "Same day, but someone has to remember", score: 2 },
-      { label: "Within a day or two", score: 1 },
-      { label: "Whenever someone gets around to it", score: 0 },
-    ],
-    bottleneck: {
-      title: "Leads are going cold before they convert",
-      why: "Speed-to-lead is the cheapest growth lever you own. Every hour of delay cuts the chance of a real conversation, and paid leads you never call are pure waste.",
-      fixes: [
-        "Automate first contact under 60 seconds — SMS, email and a task",
-        "Add a 7-touch follow-up sequence that runs without anyone remembering",
-        "Track show rate and follow-up rate weekly, not just lead count",
-      ],
-    },
-  },
-  {
-    id: "crm",
-    label: "CRM & pipeline ops",
-    icon: Workflow,
+    id: "quality",
+    label: "Enquiry quality",
+    icon: Filter,
+    kpi: "Wrong-fit enquiries under 10–20%",
+    checklist: "Solving For Low Quality",
     phase: "foundation",
-    question:
-      "If your best salesperson left tomorrow, would the pipeline still run?",
-    options: [
-      { label: "Yes — every deal and next step lives in the system", score: 3 },
-      { label: "Mostly — a few things live in their head", score: 2 },
-      { label: "No — a lot depends on that one person", score: 1 },
-      { label: "There isn't a real pipeline to speak of", score: 0 },
+    playbookKey: "acquisition",
+    title: "Too many enquiries are the wrong fit",
+    why: "\"Bad leads\" is a symptom, not the real problem. They either can't afford you, aren't who you serve, or don't have the problem you solve. Find which one, then fix that.",
+    fixes: [
+      'Add a qualifying question to your ads and forms, for example "Are you booked a week in advance?"',
+      "Say clearly who it's for and who it isn't for, before anyone books",
+      "Check the real reason. Is it no budget, or is the value not coming across on the call?",
     ],
-    bottleneck: {
-      title: "Your pipeline lives in people's heads",
-      why: "When the process depends on one person, growth stops the moment they're busy, sick or gone. That's the difference between a growth system and a growth machine.",
-      fixes: [
-        "Define pipeline stages with clear exit criteria for each one",
-        "Automate stage movement, tasks and handoffs inside the CRM",
-        "Make the CRM the only place a deal is allowed to live",
-      ],
-    },
   },
   {
-    id: "ai",
-    label: "AI agents & reporting",
-    icon: Bot,
-    phase: "optimize",
-    question: "How do you decide what to fix next?",
-    options: [
-      { label: "A weekly numbers review with ranked priorities", score: 3 },
-      { label: "Monthly, when something feels off", score: 2 },
-      { label: "Whoever shouts loudest, or the newest idea", score: 1 },
-      { label: "We don't review anything", score: 0 },
+    id: "speed",
+    label: "Speed to reply",
+    icon: Timer,
+    kpi: "First contact within 5 minutes",
+    checklist: "Setting Checklist",
+    phase: "foundation",
+    playbookKey: "conversion",
+    title: "Enquiries go cold before you reply",
+    why: "Within the first few minutes, people remember your ad and still want what they asked for. Every hour you wait, fewer pick up and fewer book.",
+    fixes: [
+      "Reply to every new enquiry within 5 minutes, with an automatic first text and a call task",
+      "Call from a local number and keep trying on day one, not just once",
+      "Run a follow-up sequence so nobody has to remember to chase",
     ],
-    bottleneck: {
-      title: "You're deciding on instinct, not numbers",
-      why: "Without a weekly numbers review you fix whatever feels loudest, effort spreads thin, and nothing compounds. The machine can't self-improve if nobody reads the dials.",
-      fixes: [
-        "One dashboard, five numbers, reviewed every Monday",
-        "Rank every fix by revenue impact before starting any of them",
-        "Let AI agents handle qualification, follow-up and reporting summaries",
-      ],
-    },
   },
   {
-    id: "team",
-    label: "Team & SOPs",
-    icon: Users,
+    id: "booking",
+    label: "Enquiry → booked",
+    icon: CalendarCheck,
+    kpi: "15–30% of enquiries booked",
+    checklist: "Setting Checklist · High CPBC Checklist",
+    phase: "foundation",
+    playbookKey: "conversion",
+    title: "Enquiries aren't turning into booked calls or quotes",
+    why: "If plenty of people enquire but few book, one step between the first click and the booking page is off. Find that step and fix it before you spend more on ads.",
+    fixes: [
+      "Have a real conversation before the booking. Calls set by a person show up and close better",
+      "Check each step from ad to page to booking form to find the one that's under target",
+      "Follow up every enquiry that didn't book, by text, call and email",
+    ],
+  },
+  {
+    id: "show",
+    label: "Show-up rate",
+    icon: UserCheck,
+    kpi: "75%+ of booked calls show up",
+    checklist: "Show Rates Checklist",
+    phase: "foundation",
+    playbookKey: "conversion",
+    title: "Booked calls aren't showing up",
+    why: "Every no-show is a paid-for enquiry wasted and a gap in your day. Show rate is usually the fastest number to lift.",
+    fixes: [
+      "Ask people to confirm they can definitely make the time when they book",
+      "Send a personal confirmation text, plus reminders the day before and the hour before",
+      "Send something useful before the call that shows why it's worth turning up",
+    ],
+  },
+  {
+    id: "close",
+    label: "Close rate",
+    icon: Handshake,
+    kpi: "25%+ of calls that show become customers",
+    checklist: "Close Rate Checklist",
     phase: "team",
-    question:
-      "Is your growth work documented well enough that someone new could run it?",
-    options: [
-      { label: "Yes — SOPs, recorded training and a certified team", score: 3 },
-      { label: "Some processes are written down", score: 2 },
-      { label: "It's all in one person's head", score: 1 },
-      { label: "Nothing is documented", score: 0 },
+    playbookKey: "team",
+    title: "Calls aren't turning into customers",
+    why: "When the right people show up but don't buy, the gap is in the sales conversation. That's a skill your team can be coached on.",
+    fixes: [
+      "Record sales calls, review them weekly and work on one or two fixes at a time",
+      'Book the next step on the call instead of leaving "I\'ll think about it" open',
+      "Run a 3–4 week sales coaching sprint until close rate holds at 25% or better",
     ],
-    bottleneck: {
-      title: "The machine depends on you",
-      why: "Undocumented growth work can't be delegated, trained or improved — which is exactly why owners stay stuck inside the day-to-day instead of running the business.",
-      fixes: [
-        "Document the ten processes that produce revenue, then record walkthroughs",
-        "Hire to a scorecard, not a job description, and certify before handover",
-        "Move ownership to your team with weekly 1-1s on the numbers",
-      ],
-    },
+  },
+  {
+    id: "retention",
+    label: "Repeat & referral",
+    icon: Repeat,
+    kpi: "Customers come back, refer or stay on",
+    checklist: "Hypothetical Max",
+    phase: "optimize",
+    playbookKey: "crm",
+    title: "Customers aren't worth as much as they could be",
+    why: "There are only two ways to grow: get more customers or make each one worth more. If customers leave or never come back, you're refilling a leaky bucket every month.",
+    fixes: [
+      "Work out your ceiling: new customers a month divided by the share you lose each month",
+      "Find the top reason customers leave or don't come back, and fix that first",
+      "Add a repeat, maintenance or ongoing offer so each customer is worth more",
+    ],
   },
 ];
 
-/* A layer only counts as a bottleneck when it scored 0 or 1 out of 3 — i.e. it
-   is genuinely broken. A layer scoring 2 or 3 is holding, so naming it a
-   bottleneck would be a false diagnosis. */
+/* A stage only counts as the constraint when it scores 0–1 out of 3. */
 export const BOTTLENECK_MAX_SCORE = 1;
 
 export const healthLabel = (pct: number) => {
@@ -193,65 +211,171 @@ export interface AuditScoredLayer {
   score: number;
   pct: number;
   phase: string;
+  kpi: string;
+  /** What we measured, in plain words (e.g. "42%"), or "Not tracked". */
+  measured: string;
+}
+
+export interface LeakEstimate {
+  currentJobs: number;
+  /** Jobs per month if the constraint hit its KPI. */
+  fixedJobs: number;
+  extraJobs: number;
+  /** Extra revenue per month, when an average job value is known. */
+  extraRevenue: number | null;
 }
 
 export interface AuditResult {
   overall: number;
   health: { label: string; tone: string };
-  /** True only when a layer scored 0–1/3. False means nothing is broken. */
+  /** True only when a stage scored 0–1/3. False means nothing is broken. */
   hasBottleneck: boolean;
-  /** The thinnest layer — the bottleneck when one exists, otherwise the layer
-      to watch and scale first. Always populated so downstream copy has a focus. */
   bottleneckId: string;
+  /** Key used by the plan, survey and research playbooks. */
+  playbookKey: string;
   bottleneckLabel: string;
   bottleneckTitle: string;
   bottleneckWhy: string;
-  /** Where in the install and run cycle this layer gets built. */
   bottleneckPhase: string;
+  /** Checklist that alleviates the constraint. */
+  checklist: string;
   fixes: string[];
   secondaryLabels: string[];
+  leak: LeakEstimate | null;
   answers: Record<string, number>;
   answerLabels: Record<string, string>;
   scored: AuditScoredLayer[];
 }
 
-/* When nothing is broken, the next move is capacity, not repair. */
-export const SCALE_TITLE = "No critical bottleneck — your machine is holding";
+/* When nothing is broken, the constraint is volume or capacity. */
+export const SCALE_TITLE = "Nothing is broken — your limit is volume";
 export const SCALE_WHY =
-  "Every layer scored solid or better, so the constraint isn't a broken system — it's capacity. The next win comes from scaling the thinnest layer and adding capacity, not from rebuilding what already works.";
+  "Every stage from enquiry to customer is on target. When the conversion steps are healthy, the next constraint is how many enquiries come in, or how much work you can take on. Grow those, then check again.";
 
 export const SCALE_MOVES = [
-  "Set the ceiling: name the one number that caps growth next and put a target on it",
-  "Add capacity where the machine is thinnest — people, budget or automation, in that order",
-  "Move ownership fully to your team with weekly 1-1s on the numbers",
+  "Work out your ceiling: how many jobs a month you can deliver well",
+  "Add enquiry volume from the channel that already converts best",
+  "Add capacity before you add volume, so the next constraint isn't delivery",
 ];
+
+/* Checklist KPI targets used for the leak estimate. */
+const KPI_RATE = { booking: 0.15, show: 0.75, close: 0.25 } as const;
+
+const num = (v: number | undefined) =>
+  typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : undefined;
+
+const ratio = (top?: number, bottom?: number) =>
+  top !== undefined && bottom !== undefined && bottom > 0
+    ? Math.min(top / bottom, 1)
+    : undefined;
+
+const band = (value: number | undefined, cuts: [number, number, number]) => {
+  if (value === undefined) return 0;
+  if (value >= cuts[0]) return 3;
+  if (value >= cuts[1]) return 2;
+  if (value >= cuts[2]) return 1;
+  return 0;
+};
+
+const pctText = (v?: number) =>
+  v === undefined ? "Not tracked" : `${Math.round(v * 100)}%`;
 
 export const computeAuditResult = (
   answers: Record<string, number>,
 ): AuditResult => {
-  const scored: AuditScoredLayer[] = AUDIT_LAYERS.map((layer) => {
-    const score = answers[layer.id] ?? 0;
+  const enquiries = num(answers.enquiries);
+  const booked = num(answers.booked);
+  const showed = num(answers.showed);
+  const won = num(answers.won);
+  const wrongFit = num(answers.wrongFit);
+  const jobValue = num(answers.jobValue);
+
+  const bookRate = ratio(booked, enquiries);
+  const showRate = ratio(showed, booked);
+  const closeRate = ratio(won, showed);
+  const wrongRate = ratio(wrongFit, enquiries);
+
+  const coreKnown = [enquiries, booked, showed, won].filter(
+    (v) => v !== undefined,
+  ).length;
+
+  const scores: Record<string, { score: number; measured: string }> = {
+    tracking: {
+      score:
+        coreKnown === 4 ? 3 : coreKnown === 3 ? 2 : coreKnown === 2 ? 1 : 0,
+      measured: `${coreKnown} of 4 numbers known`,
+    },
+    // Lower is better for wrong-fit share. Not measured counts as holding.
+    quality: {
+      score:
+        wrongRate === undefined
+          ? enquiries === undefined
+            ? 0
+            : 2
+          : wrongRate <= 0.1
+            ? 3
+            : wrongRate <= 0.2
+              ? 2
+              : wrongRate <= 0.35
+                ? 1
+                : 0,
+      measured:
+        wrongRate === undefined
+          ? "Not measured"
+          : `${Math.round(wrongRate * 100)}% wrong fit`,
+    },
+    speed: {
+      score: answers.speed ?? 0,
+      measured:
+        SPEED_OPTIONS.find((o) => o.score === answers.speed)?.label ??
+        "Not answered",
+    },
+    booking: {
+      score: band(bookRate, [0.3, 0.15, 0.08]),
+      measured: pctText(bookRate),
+    },
+    show: {
+      score: band(showRate, [0.75, 0.6, 0.45]),
+      measured: pctText(showRate),
+    },
+    close: {
+      score: band(closeRate, [0.25, 0.18, 0.12]),
+      measured: pctText(closeRate),
+    },
+    retention: {
+      score: answers.retention ?? 0,
+      measured:
+        RETENTION_OPTIONS.find((o) => o.score === answers.retention)?.label ??
+        "Not answered",
+    },
+  };
+
+  const scored: AuditScoredLayer[] = CONSTRAINT_STAGES.map((stage) => {
+    const { score, measured } = scores[stage.id];
     return {
-      id: layer.id,
-      label: layer.label,
-      icon: layer.icon,
+      id: stage.id,
+      label: stage.label,
+      icon: stage.icon,
       score,
       pct: Math.round((score / 3) * 100),
-      phase: PROGRAM_PHASES[layer.phase],
+      phase: PROGRAM_PHASES[stage.phase],
+      kpi: stage.kpi,
+      measured,
     };
   });
 
   const overall = Math.round(
-    (scored.reduce((sum, s) => sum + s.score, 0) / (AUDIT_LAYERS.length * 3)) *
+    (scored.reduce((sum, s) => sum + s.score, 0) /
+      (CONSTRAINT_STAGES.length * 3)) *
       100,
   );
-  const ranked = [...scored].sort((a, b) => a.score - b.score);
-  const thinnest = ranked[0];
-  const bottleneckLayer =
-    AUDIT_LAYERS.find((l) => l.id === thinnest.id) ?? AUDIT_LAYERS[0];
 
-  // Only a genuinely broken layer is a bottleneck.
-  const hasBottleneck = thinnest.score <= BOTTLENECK_MAX_SCORE;
+  // Stable sort keeps click-to-close order on ties.
+  const ranked = [...scored].sort((a, b) => a.score - b.score);
+  const tightest = ranked[0];
+  const stage =
+    CONSTRAINT_STAGES.find((s) => s.id === tightest.id) ?? CONSTRAINT_STAGES[0];
+  const hasBottleneck = tightest.score <= BOTTLENECK_MAX_SCORE;
 
   const secondaryLabels = hasBottleneck
     ? ranked
@@ -260,27 +384,59 @@ export const computeAuditResult = (
         .map((s) => s.label)
     : [];
 
-  const answerLabels: Record<string, string> = {};
-  for (const layer of AUDIT_LAYERS) {
-    const score = answers[layer.id];
-    if (score === undefined) continue;
-    answerLabels[layer.label] =
-      layer.options.find((o) => o.score === score)?.label ?? `${score}/3`;
+  // Leak in their own numbers: jobs a month if the constraint hit its KPI.
+  let leak: LeakEstimate | null = null;
+  if (
+    hasBottleneck &&
+    (stage.id === "booking" || stage.id === "show" || stage.id === "close") &&
+    enquiries !== undefined &&
+    bookRate !== undefined &&
+    showRate !== undefined &&
+    closeRate !== undefined
+  ) {
+    const rates = { booking: bookRate, show: showRate, close: closeRate };
+    const current = enquiries * rates.booking * rates.show * rates.close;
+    rates[stage.id] = Math.max(rates[stage.id], KPI_RATE[stage.id]);
+    const fixed = enquiries * rates.booking * rates.show * rates.close;
+    const extraJobs = Math.max(fixed - current, 0);
+    leak = {
+      currentJobs: Math.round(current * 10) / 10,
+      fixedJobs: Math.round(fixed * 10) / 10,
+      extraJobs: Math.round(extraJobs * 10) / 10,
+      extraRevenue:
+        jobValue !== undefined ? Math.round(extraJobs * jobValue) : null,
+    };
   }
+
+  const answerLabels: Record<string, string> = {};
+  const numberLabels: [string, number | undefined][] = [
+    ["Enquiries last month", enquiries],
+    ["Booked calls or quotes", booked],
+    ["Showed up", showed],
+    ["Became customers", won],
+    ["Wrong-fit enquiries", wrongFit],
+    ["Average job value (A$)", jobValue],
+  ];
+  for (const [label, value] of numberLabels) {
+    if (value !== undefined) answerLabels[label] = String(value);
+  }
+  answerLabels["Speed to reply"] = scores.speed.measured;
+  answerLabels["Repeat & referral"] = scores.retention.measured;
 
   return {
     overall,
     health: healthLabel(overall),
     hasBottleneck,
-    bottleneckId: bottleneckLayer.id,
-    bottleneckLabel: bottleneckLayer.label,
-    bottleneckTitle: hasBottleneck
-      ? bottleneckLayer.bottleneck.title
-      : SCALE_TITLE,
-    bottleneckWhy: hasBottleneck ? bottleneckLayer.bottleneck.why : SCALE_WHY,
-    bottleneckPhase: PROGRAM_PHASES[bottleneckLayer.phase],
-    fixes: hasBottleneck ? bottleneckLayer.bottleneck.fixes : SCALE_MOVES,
+    bottleneckId: stage.id,
+    playbookKey: stage.playbookKey,
+    bottleneckLabel: stage.label,
+    bottleneckTitle: hasBottleneck ? stage.title : SCALE_TITLE,
+    bottleneckWhy: hasBottleneck ? stage.why : SCALE_WHY,
+    bottleneckPhase: PROGRAM_PHASES[stage.phase],
+    checklist: stage.checklist,
+    fixes: hasBottleneck ? stage.fixes : SCALE_MOVES,
     secondaryLabels,
+    leak,
     answers: { ...answers },
     answerLabels,
     scored,
@@ -291,12 +447,12 @@ export const computeAuditResult = (
 export const auditFocusLine = (audit: AuditResult): string =>
   audit.hasBottleneck
     ? `${audit.bottleneckLabel} — ${audit.bottleneckTitle}`
-    : `No critical bottleneck — thinnest layer: ${audit.bottleneckLabel}`;
+    : `No broken stage — limit is volume or capacity (watch: ${audit.bottleneckLabel})`;
 
 export const auditFocusShort = (audit: AuditResult): string =>
   audit.hasBottleneck
-    ? `${audit.bottleneckLabel} bottleneck`
-    : `${audit.bottleneckLabel} (thinnest layer)`;
+    ? `${audit.bottleneckLabel} constraint`
+    : `${audit.bottleneckLabel} (stage to watch)`;
 
 /* ------------------------------------------------------------------ */
 /* Session store — the audit publishes its result, the plan request    */

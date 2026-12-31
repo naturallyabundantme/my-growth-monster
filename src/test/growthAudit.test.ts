@@ -1,65 +1,67 @@
 import { describe, it, expect } from "vitest";
 import {
-  AUDIT_LAYERS,
   SCALE_MOVES,
   SCALE_TITLE,
   computeAuditResult,
 } from "@/lib/growthAudit";
 
-const allScores = (score: number) =>
-  Object.fromEntries(AUDIT_LAYERS.map((l) => [l.id, score]));
+/* Healthy business: every stage at or above the checklist KPIs. */
+const healthy = {
+  enquiries: 100,
+  booked: 35,
+  showed: 30,
+  won: 9,
+  wrongFit: 5,
+  jobValue: 2000,
+  speed: 3,
+  retention: 3,
+};
 
-describe("computeAuditResult", () => {
-  it("does not invent a bottleneck when every layer is maxed", () => {
-    const result = computeAuditResult(allScores(3));
+describe("computeAuditResult (Theory of Constraints)", () => {
+  it("does not invent a constraint when every stage is on target", () => {
+    const result = computeAuditResult(healthy);
 
     expect(result.overall).toBe(100);
     expect(result.hasBottleneck).toBe(false);
     expect(result.bottleneckTitle).toBe(SCALE_TITLE);
     expect(result.fixes).toEqual(SCALE_MOVES);
     expect(result.secondaryLabels).toEqual([]);
+    expect(result.leak).toBeNull();
   });
 
-  it("does not call a solid layer (2/3) a bottleneck", () => {
-    const result = computeAuditResult({
-      ...allScores(3),
-      team: 2,
-    });
+  it("names show rate as the constraint when it is under 45%", () => {
+    const result = computeAuditResult({ ...healthy, showed: 14, won: 4 });
 
-    expect(result.hasBottleneck).toBe(false);
-    // still names the thinnest layer as the scaling focus
-    expect(result.bottleneckId).toBe("team");
+    expect(result.hasBottleneck).toBe(true);
+    expect(result.bottleneckId).toBe("show");
+    expect(result.checklist).toBe("Show Rates Checklist");
+    expect(result.playbookKey).toBe("conversion");
+    expect(result.fixes).toHaveLength(3);
+  });
+
+  it("estimates the leak in their own numbers", () => {
+    // 100 enquiries, 35 booked, 14 showed (40%), 4 won.
+    const result = computeAuditResult({ ...healthy, showed: 14, won: 4 });
+
+    expect(result.leak).not.toBeNull();
+    expect(result.leak!.fixedJobs).toBeGreaterThan(result.leak!.currentJobs);
+    expect(result.leak!.extraRevenue).toBeGreaterThan(0);
+  });
+
+  it("routes close rate to sales coaching", () => {
+    const result = computeAuditResult({ ...healthy, won: 2 });
+
+    expect(result.bottleneckId).toBe("close");
     expect(result.bottleneckPhase).toBe(
       "Add-on · Performance Coaching & Accountability",
     );
   });
 
-  it("names the weakest layer as the bottleneck when it is genuinely broken", () => {
-    const result = computeAuditResult({
-      ...allScores(3),
-      conversion: 1,
-    });
+  it("flags untracked numbers before anything else", () => {
+    const result = computeAuditResult({ speed: 3, retention: 3 });
 
-    expect(result.hasBottleneck).toBe(true);
-    expect(result.bottleneckId).toBe("conversion");
-    expect(result.bottleneckTitle).toBe(
-      "Leads are going cold before they convert",
-    );
-    expect(result.bottleneckPhase).toBe("Month 04+ · Manage");
-    expect(result.fixes).toHaveLength(3);
-  });
-
-  it("flags secondary constraints only when they are also broken", () => {
-    const result = computeAuditResult({
-      ...allScores(3),
-      data: 0,
-      crm: 1,
-      ai: 2,
-    });
-
-    expect(result.hasBottleneck).toBe(true);
-    expect(result.bottleneckId).toBe("data");
-    expect(result.secondaryLabels).toEqual(["CRM & pipeline ops"]);
+    expect(result.bottleneckId).toBe("tracking");
+    expect(result.playbookKey).toBe("data");
   });
 
   it("scores an empty answer set as critical, not perfect", () => {

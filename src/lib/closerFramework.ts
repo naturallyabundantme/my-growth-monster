@@ -163,7 +163,7 @@ export const buildPainLabel = (
   const resolved = !audit
     ? FALLBACK_PAIN_LABEL
     : audit.hasBottleneck
-      ? (BOTTLENECK_PAIN_LABEL[audit.bottleneckId] ?? FALLBACK_PAIN_LABEL)
+      ? (BOTTLENECK_PAIN_LABEL[audit.playbookKey] ?? FALLBACK_PAIN_LABEL)
       : SCALE_PAIN_LABEL;
 
   const target = painTarget.trim().replace(/\.$/, "");
@@ -475,7 +475,7 @@ export const buildOpportunityPoints = (
 ): OpportunityPoint[] => {
   // With no bottleneck the pitch is capacity and leverage, not repair.
   if (!audit || !audit.hasBottleneck) return DEFAULT_OPPORTUNITY;
-  return OPPORTUNITY[audit.bottleneckId] ?? DEFAULT_OPPORTUNITY;
+  return OPPORTUNITY[audit.playbookKey] ?? DEFAULT_OPPORTUNITY;
 };
 
 /* ------------------------------------------------------------------ */

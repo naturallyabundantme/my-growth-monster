@@ -14,6 +14,7 @@ import { InHouseCost } from "@/components/mgm/InHouseCost";
 import { CloserSurvey } from "@/components/mgm/CloserSurvey";
 import { ProcessInfographsSection } from "@/components/mgm/ProcessInfographs";
 import { GrowthBottleneckAuditSection } from "@/components/mgm/GrowthBottleneckAudit";
+import { PaidAuditSection } from "@/components/mgm/PaidAuditSection";
 import { AgentHandoffSection } from "@/components/mgm/AgentHandoff";
 import { BookingSectionWrapper } from "@/components/mgm/BookingSection";
 import { ClientProof } from "@/components/mgm/ClientProof";
@@ -425,6 +426,8 @@ const MyGrowthMonster = () => {
 
       <ProcessInfographsSection />
       <GrowthBottleneckAuditSection />
+
+      <PaidAuditSection />
       <AgentHandoffSection />
       <BookingSectionWrapper />
 

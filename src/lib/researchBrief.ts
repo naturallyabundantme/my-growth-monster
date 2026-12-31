@@ -279,7 +279,7 @@ export const buildResearchBrief = (
   // A broken layer gets its repair playbook; a healthy machine gets the
   // capacity playbook for its thinnest layer.
   const playbook = audit.hasBottleneck
-    ? (PLAYBOOK[audit.bottleneckId] ?? PLAYBOOK.data)
+    ? (PLAYBOOK[audit.playbookKey] ?? PLAYBOOK.data)
     : SCALE_PLAYBOOK;
   const now = new Date();
   const company = context.company?.trim() || "Not provided";
