@@ -5,7 +5,7 @@ interface Phase {
   title: string;
   copy: string;
   deliverables: string[];
-  /** Part of the separate Team Development & Handover add-on. */
+  /** Part of the separate Enterprise add-on. */
   addOn?: boolean;
 }
 
@@ -64,7 +64,7 @@ const PHASES: Phase[] = [
   {
     month: "When ready",
     title: "Hiring, certification & handover",
-    copy: "Via the Team Development & Handover add-on: we help you hire, certify your team and move management in-house, then stay on as accountability coaches, performance educators and strategic advisors. Scoped to your team — contact us for details.",
+    copy: "Via the Enterprise add-on: we help you hire, certify your team and move management in-house, then stay on as accountability coaches, performance educators and strategic advisors. Scoped to your team — contact us for details.",
     deliverables: [
       "Role scorecards & hiring",
       "Team certification",

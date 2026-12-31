@@ -224,8 +224,8 @@ const MyGrowthMonster = () => {
                 free — a self-improving growth system with team training and
                 accountability built in. Months 1–3 we train your team, set the
                 strategy and build the system. From month 4 we manage the
-                automation, audit system performance and keep supporting and
-                guiding your team. You own your system.
+                automation, audit system performance and train your team to
+                work with our systems. You own your system.
               </p>
 
               {/* What you buy, how long it takes, what you end up with. */}
@@ -250,7 +250,8 @@ const MyGrowthMonster = () => {
                   href="#pathways"
                   className="font-semibold text-primary hover:underline"
                 >
-                  we manage your growth systems, or we train your team to
+                  we manage it with your team, or you run everything in-house
+                  (Enterprise)
                 </a>
                 .
               </p>

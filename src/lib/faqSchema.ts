@@ -84,23 +84,23 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "What exactly is My Growth Monster?",
-    a: "The strategy and automation that sets founders free — a self-improving growth system with team training and accountability built in. Months 1–3 we train your team, set the strategy and build the system: tracking, CRM, follow-up, nurture and booking pipeline, plus the reporting your team works from. From month 4 we manage the automation, audit system performance and provide ongoing training support and guidance. Team development and handover is a separate add-on — contact us for details.",
+    a: "The strategy and automation that sets founders free — a self-improving growth system with team training and accountability built in. Months 1–3 we train your team, set the strategy and build the system: tracking, CRM, follow-up, nurture and booking pipeline, plus the reporting your team works from. From month 4 we manage the automation, audit system performance and provide ongoing training support and guidance. Want to run everything in-house? That's our Enterprise add-on — contact us for details.",
   },
   {
     q: "What are the two pathways?",
-    a: "Every growth system goes through four stages: design, build, run and improve. Option 1 — we manage your growth systems: we set the strategy, build the system and train your team in months 1–3, then manage the automation and audit performance (A$2,997/mo for months 1–3, then A$1,997/mo). Option 2 — we train your team to manage your growth systems: we design and build it, then hire, train and certify your team to run and improve it in-house, and stay on as accountability coaches. Option 2 is scoped to your team, so contact us for details.",
+    a: "Every growth system goes through four stages: design, build, run and improve. Option 1 — we manage your growth systems: we set the strategy, build the system and train your team in months 1–3, then manage the automation, audit performance and train your team to work with our systems (A$2,997/mo for months 1–3, then A$1,997/mo). Option 2 — run everything in-house (Enterprise add-on): we design and build it, then hire, train and certify your team to run and improve it in-house, and stay on as accountability coaches. Enterprise is scoped to your business, so contact us for more information.",
   },
   {
     q: "What happens in the first 3 months?",
-    a: "Team training, strategy and the system build. We audit your funnel and set the growth strategy, build the foundation — tracking, CRM, pipelines, automations and attribution — take acquisition live, and train your team on all of it from day one. From month 4 we manage the automation, audit system performance and keep supporting your team. Hiring and certifying new team members is part of the separate Team Development & Handover add-on.",
+    a: "Team training, strategy and the system build. We audit your funnel and set the growth strategy, build the foundation — tracking, CRM, pipelines, automations and attribution — take acquisition live, and train your team on all of it from day one. From month 4 we manage the automation, audit system performance and keep supporting your team. Hiring and certifying new team members is part of the separate Enterprise add-on.",
   },
   {
     q: "Do you hire and train our team?",
-    a: "Training your existing team is part of the core offer: hands-on team training in months 1–3, then ongoing training support and guidance from month 4 (2 hours a month). Hiring, onboarding and certifying new team members, and handing management over to them, is our separate Team Development & Handover add-on. It's scoped to your team, so contact us for details.",
+    a: "Training your existing team is part of the core offer: hands-on team training in months 1–3, then from month 4 (A$1,997/mo) we train your team to work with our systems, with ongoing training support and guidance (2 hours a month). Want to run everything in-house? Hiring, onboarding and certifying your team, and handing management over to them, is our Enterprise add-on — contact us for more information.",
   },
   {
     q: "How much does it cost?",
-    a: "Core — Click-to-Close Managed System: A$2,997/mo for the first three months while we install it, with no lock-in — change your mind anytime. From month 4 it's A$1,997/mo on a 12-month growth management commitment, and from month 16 it stays at A$1,997/mo month to month. Cancel anytime with 30 days' notice. Optional add-ons for core clients: Advanced Strategy from +A$1,000/mo, Lead-Flow +A$2,000/mo once follow-up is fixed. Max stack is A$4,997/mo, plus ad spend and usage. Team Development & Handover is a separate add-on, quoted on request — contact us for details. Software only is A$167/mo with account setup and a custom website, or A$197/mo with a monthly group coaching session added.",
+    a: "Core — Click-to-Close Managed System: A$2,997/mo for the first three months while we install it, with no lock-in — change your mind anytime. From month 4 it's A$1,997/mo on a 12-month growth management commitment, and from month 16 it stays at A$1,997/mo month to month. Cancel anytime with 30 days' notice. Optional add-ons for core clients: Advanced Strategy from +A$1,000/mo, Lead-Flow +A$2,000/mo once follow-up is fixed. Max stack is A$4,997/mo, plus ad spend and usage. Running everything in-house is our Enterprise add-on, quoted on request — contact us for details. Software only is A$167/mo with account setup and a custom website, or A$197/mo with a monthly group coaching session added.",
   },
   {
     q: "What's included in the core offer?",
@@ -128,7 +128,7 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "Do you manage it forever, or do we take it in-house?",
-    a: "Either. We can keep running the system with you, or move it in-house through our Team Development & Handover add-on — a separate add-on scoped to your team, so contact us for details. Under our fair use policy the managed service is a bridge, not a permanent outsourced department: once your team is certified and running the machine, management comes in-house and we stay on as your accountability coaches, performance educators and strategic advisors — advising, training and holding the standard, not doing the work for you. The handover point is agreed in writing before you start — it's set by your team's certification, not a calendar date.",
+    a: "Either. We can keep running the system with you, or move it in-house through our Enterprise add-on — a separate add-on scoped to your team, so contact us for details. Under our fair use policy the managed service is a bridge, not a permanent outsourced department: once your team is certified and running the machine, management comes in-house and we stay on as your accountability coaches, performance educators and strategic advisors — advising, training and holding the standard, not doing the work for you. The handover point is agreed in writing before you start — it's set by your team's certification, not a calendar date.",
   },
   {
     q: "What is the online growth audit?",

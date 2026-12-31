@@ -294,10 +294,10 @@ export const OfferBreakdown = () => {
               </div>
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-widest text-primary">
-                  Separate add-on · Contact us
+                  Enterprise add-on · Contact us
                 </p>
                 <h3 className="text-lg font-bold text-foreground">
-                  Team development &amp; handover
+                  Enterprise — run it in-house
                 </h3>
                 <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                   {OFFER.handover}

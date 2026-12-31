@@ -64,7 +64,7 @@ export const TeamBuild = () => {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-primary mb-5">
               <GraduationCap className="h-3.5 w-3.5" />
-              Add-on · Team development & handover
+              Enterprise add-on · Run it in-house
             </span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-5 tracking-tight text-foreground font-display">
               We hire and train your team —{" "}
@@ -73,12 +73,11 @@ export const TeamBuild = () => {
               </span>
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-              A system is only as good as the people running it. With our Team
-              Development & Handover add-on, separate from the managed system,
-              we help you define, hire, train and certify the in-house roles
-              that operate your growth machine — then hand management over and
-              coach them, not you. It's scoped to your team, so contact us for
-              details.
+              On the core A$1,997/mo plan we train your team to work with our
+              systems. Want to run everything in-house? That's our Enterprise
+              add-on: we help you define, hire, train and certify the in-house
+              roles that operate your growth machine — then hand management over
+              and coach them, not you. Contact us for more information.
             </p>
 
             <div className="space-y-3">
@@ -138,7 +137,7 @@ export const TeamBuild = () => {
                     href="#book-session"
                     className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
                   >
-                    Contact us about team development & handover
+                    Contact us about the Enterprise add-on
                     <ArrowRight className="h-4 w-4" />
                   </a>
                 </div>

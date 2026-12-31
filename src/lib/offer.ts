@@ -36,7 +36,7 @@ export interface InHouseRole {
 export const OFFER = {
   headline: "Strategy & automation that sets founders free.",
   intro:
-    "A self-improving growth system with team training and accountability built in. Months 1–3: team training, strategy and the system build. From month 4: automation management, system performance auditing and ongoing training support & guidance — on a 12-month commitment, then month to month. You own your system. Team development and handover is a separate add-on — contact us for details.",
+    "A self-improving growth system with team training and accountability built in. Months 1–3: team training, strategy and the system build. From month 4, at A$1,997/mo, we manage the automation, audit system performance and train your team to work with our systems — on a 12-month commitment, then month to month. You own your system. Want to run everything in-house? That's our Enterprise add-on — contact us for more information.",
 
   core: {
     name: "Core — Click-to-Close Managed System",
@@ -48,10 +48,10 @@ export const OFFER = {
         note: "No lock-in — change your mind anytime.",
       },
       {
-        label: "Months 4–15 · Automation management & auditing",
+        label: "Months 4–15 · Managed + team trained on our systems",
         price: "A$1,997",
         unit: "/mo",
-        note: "12-month commitment once the build is done.",
+        note: "We train your team to work with our systems. 12-month commitment.",
       },
       {
         label: "Month 16+ · Month to month",
@@ -64,6 +64,7 @@ export const OFFER = {
       "Growth strategy & system architecture",
       "System build: CRM, follow-up, nurture & booking pipeline",
       "Team training in months 1–3",
+      "From month 4: your team trained to work with our systems",
       "Automation management from month 4",
       "System performance auditing",
       "Monthly team check-in & accountability",
@@ -119,9 +120,9 @@ export const OFFER = {
       ],
     },
     {
-      name: "Team Development & Handover",
+      name: "Enterprise — run everything in-house",
       price: "Contact us",
-      timing: "Separate add-on · scoped to your team",
+      timing: "Enterprise add-on · scoped to your business",
       includes: [
         "Role scorecards & hiring support",
         "Interviews & onboarding",
@@ -134,7 +135,7 @@ export const OFFER = {
   ] as OfferAddOn[],
 
   maxStack:
-    "A$4,997/mo + ad spend & usage. Team Development & Handover is quoted separately.",
+    "A$4,997/mo + ad spend & usage. Enterprise (in-house) is quoted separately.",
 
   ladder: [
     {
@@ -155,7 +156,7 @@ export const OFFER = {
     {
       step: "04",
       label: "Add-ons",
-      note: "Advanced Strategy, Lead-Flow or Team Development & Handover",
+      note: "Advanced Strategy, Lead-Flow or Enterprise (in-house)",
     },
   ],
 
@@ -246,17 +247,17 @@ export const OFFER = {
 
   fairUse: {
     title: "We manage it, or you move it in-house",
-    body: "The managed system is a bridge, not a permanent outsourced department. We can keep running it with you, or move it in-house through our Team Development & Handover add-on — and at the point your team is certified and running the machine, management comes in-house under our fair use policy.",
+    body: "The managed system is a bridge, not a permanent outsourced department. We can keep running it with you, or move it in-house through our Enterprise add-on — and at the point your team is certified and running the machine, management comes in-house under our fair use policy.",
     points: [
       "Managed by us: we run the system with you, and hold the monthly team check-in, performance audit and accountability.",
-      "Moved in-house (Team Development & Handover add-on): we hire, train and certify your team, then they run the machine day to day — and you keep the system, SOPs and training library.",
+      "Moved in-house (Enterprise add-on): we hire, train and certify your team, then they run the machine day to day — and you keep the system, SOPs and training library.",
       "After handover we stay on as your accountability coaches, performance educators and strategic advisors — advising, training and holding the standard, not doing the work for you.",
       "The handover point is agreed in writing before you start. It's set by your team's certification, not a calendar date.",
     ],
   },
 
   handover:
-    "Team development and handover is a separate add-on. We help you hire, train and certify your in-house team, then hand management over to them — and stay on to keep quality and team performance running smoothly. It's scoped to your team, so contact us for details.",
+    "On the A$1,997/mo plan we train your team to work with our systems. Want to run everything in-house? That's our Enterprise add-on: we help you hire, train and certify your in-house team, then hand management over to them — and stay on to keep quality and team performance running smoothly. Contact us for more information.",
 
   /** The four stages every growth system goes through, on either pathway. */
   stages: [
@@ -287,22 +288,22 @@ export const OFFER = {
       option: "Option 1",
       title: "We manage your growth systems",
       summary:
-        "Months 1–3 we set the strategy, build the system and train your team. From month 4 we manage the automation, audit system performance and keep guiding your team.",
+        "Months 1–3 we set the strategy, build the system and train your team. From month 4 we manage the automation, audit system performance and train your team to work with our systems.",
       price: "A$2,997/mo for months 1–3, then A$1,997/mo",
       contact: false,
       stages: [
         "Design — strategy and system architecture",
         "Build — we build it in your accounts and train your team",
-        "Run — we manage the automation with you",
+        "Run — we manage the automation; your team works with our systems",
         "Improve — system performance audits and ongoing training",
       ],
     },
     {
-      option: "Option 2",
-      title: "We train your team to manage your growth systems",
+      option: "Option 2 · Enterprise add-on",
+      title: "Run everything in-house",
       summary:
         "We design and build the system, then hire, train and certify your team to run and improve it themselves. We stay on as accountability coaches, performance educators and strategic advisors.",
-      price: "Contact us — scoped to your team",
+      price: "Enterprise — contact us for more information",
       contact: true,
       stages: [
         "Design — we audit and architect your system",
