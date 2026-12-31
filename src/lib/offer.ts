@@ -107,7 +107,7 @@ export const OFFER = {
       },
     ] as OfferPrice[],
     termNote:
-      "The term and cancellation details for Managed are confirmed before you start.",
+      "The term and cancellation details for Managed are confirmed before start.",
     includes: [
       "Strategy included",
       "Audit → design → build → manage → improve",
@@ -191,7 +191,7 @@ export const OFFER = {
   terms: [
     {
       label: "Managed Growth Systems",
-      note: "A$2,997/mo for months 1–3, then A$1,997/mo. Term and cancellation details confirmed before you start.",
+      note: "A$2,997/mo for months 1–3, then A$1,997/mo. Term and cancellation details confirmed before start.",
     },
     {
       label: "Ads Growth & Performance Coaching",

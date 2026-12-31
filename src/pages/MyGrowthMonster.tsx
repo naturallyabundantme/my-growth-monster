@@ -169,7 +169,7 @@ const MyGrowthMonster = () => {
                 "@type": "Offer",
                 name: "Managed Growth Systems — month 4 onwards",
                 description:
-                  "Management and reporting of your follow-up system. Term confirmed in writing before you start.",
+                  "Management and reporting of your follow-up system. Term confirmed before start.",
                 price: "1997",
                 priceCurrency: "AUD",
               },
@@ -300,7 +300,7 @@ const MyGrowthMonster = () => {
                 Growth Systems is A$2,997/mo for months 1–3 (audit, design and
                 build), then A$1,997/mo (manage and improve). Strategy and
                 initial PAYG credit included. Term and cancellation details
-                confirmed before you start.
+                confirmed before start.
               </span>
             </p>
             <p className="mt-4 border-t border-primary/15 pt-4 pl-8 text-base leading-relaxed text-muted-foreground">

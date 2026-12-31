@@ -77,7 +77,7 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "How much does it cost?",
-    a: "Managed Growth Systems is A$2,997/mo for months 1–3, then A$1,997/mo. Term and cancellation details confirmed before you start. Optional add-ons: Ads Management from A$100/week (14-day free trial), Ads Growth with a creative director at A$2,997/mo per platform for months 1–3 then A$1,997/mo, and Performance Coaching & Accountability at A$2,997/mo per member for months 1–3 then A$1,997/mo. All prices AUD with no GST added. Ad spend is separate and paid directly to Meta or Google.",
+    a: "Managed Growth Systems is A$2,997/mo for months 1–3, then A$1,997/mo. Term and cancellation details confirmed before start. Optional add-ons: Ads Management from A$100/week (14-day free trial), Ads Growth with a creative director at A$2,997/mo per platform for months 1–3 then A$1,997/mo, and Performance Coaching & Accountability at A$2,997/mo per member for months 1–3 then A$1,997/mo. All prices AUD with no GST added. Ad spend is separate and paid directly to Meta or Google.",
   },
   {
     q: "What's included in Managed Growth Systems?",
