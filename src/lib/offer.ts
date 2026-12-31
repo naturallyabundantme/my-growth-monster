@@ -108,7 +108,7 @@ export const OFFER = {
       "The term and cancellation details for Managed are confirmed in writing before you start.",
     includes: [
       "Strategy included",
-      "Audit → design → build → manage → report",
+      "Audit → design → build → manage → improve",
       "Pipeline, automations, follow-up & nurture, built and managed end to end",
       "Reporting in plain numbers",
       "A$100/mo usage credits (SMS, AI & phone; not email or ad spend)",
@@ -355,7 +355,7 @@ export const OFFER = {
     body: "You don't have to hire, train or manage a growth team to get your follow-up fixed. We build the system and run it for you, and your team keeps doing the real customer conversations.",
     points: [
       "Strategy included. It's never sold separately.",
-      "We audit, design, build, manage and report.",
+      "We audit, design, build, manage and improve.",
       "You approve the exact copy and offers before anything goes out.",
       "Extra work is quoted first. No surprise invoices.",
     ],
@@ -367,6 +367,6 @@ export const OFFER = {
     { step: "02", title: "Design", note: "Plan the follow-up system" },
     { step: "03", title: "Build", note: "Pipeline, automations, nurture" },
     { step: "04", title: "Manage", note: "We keep it running" },
-    { step: "05", title: "Report", note: "Plain numbers every month" },
+    { step: "05", title: "Improve", note: "Maximise and test" },
   ],
 };

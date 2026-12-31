@@ -298,7 +298,7 @@ const MyGrowthMonster = () => {
               <span>
                 <strong className="font-semibold">Investment:</strong> Managed
                 Growth Systems is A$2,997/mo for months 1–3 (audit, design and
-                build), then A$1,997/mo (manage and report). Strategy and
+                build), then A$1,997/mo (manage and improve). Strategy and
                 A$100/mo usage credits included. Term and cancellation details
                 are confirmed in writing before you start.
               </span>
