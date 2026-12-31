@@ -8,6 +8,8 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
+    /* Palette matched to growthmonster.app and growthmonster.org:
+       white page, deep navy ink, one vivid brand green. */
     --background: 0 0% 100%;
     --foreground: 215 24% 15%;
 
@@ -17,9 +19,11 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 215 24% 15%;
 
+    /* hsl(105 85% 48%) — the brand green used on both sites. */
     --primary: 105 85% 48%;
     --primary-foreground: 215 24% 15%;
 
+    /* The deep navy band: footer, dark panels, secondary buttons. */
     --secondary: 215 24% 24%;
     --secondary-foreground: 0 0% 100%;
 
@@ -36,13 +40,11 @@ All colors MUST be HSL.
     --input: 214.3 31.8% 91.4%;
     --ring: 105 85% 48%;
 
-    /* Deeper green used where the light green cannot carry itself: the logo,
-       white buttons, hover states and the big gradient headline. */
-    --primary-text: 105 85% 28%;
-    --primary-text-soft: 105 80% 34%;
-
-    /* The dark band the light green sits on. */
-    --primary-band: 215 24% 24%;
+    /* Readable green for text on light surfaces — the same idea as
+       growthmonster.org's "primary ink". The brand green stays untouched for
+       fills, buttons, icons on dark and the big gradient headline. */
+    --primary-ink: 105 78% 30%;
+    --primary-ink-soft: 105 72% 36%;
 
     --radius: 0.75rem;
   }
@@ -75,6 +77,9 @@ All colors MUST be HSL.
     --border: 215 24% 20%;
     --input: 215 24% 20%;
     --ring: 105 85% 48%;
+
+    --primary-ink: 105 85% 48%;
+    --primary-ink-soft: 105 85% 48%;
   }
 }
 
@@ -117,98 +122,51 @@ All colors MUST be HSL.
 }
 
 /*
-  Readable green
-  --------------
-  The brand green stays light and vivid. On light surfaces it sits on a dark
-  marker band — like a highlighter — so the light green reads without being
-  darkened. On dark surfaces the bright green already reads, so the band
-  switches off.
+  Green text
+  ----------
+  One brand green, used the way growthmonster.app and growthmonster.org use it:
+  bright green for fills, buttons, icons on dark panels and the big gradient
+  headline; a deeper green ink for green text sitting on white, so small labels
+  and links stay readable. No dark bars behind words.
 */
 .text-primary:not(svg),
 .text-primary\/70:not(svg),
 .text-primary\/80:not(svg) {
-  color: hsl(var(--primary));
-  background-color: hsl(var(--primary-band));
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  color: hsl(var(--primary-ink));
+}
+.text-primary\/70:not(svg) {
+  color: hsl(var(--primary-ink) / 0.78);
+}
+.text-primary\/80:not(svg) {
+  color: hsl(var(--primary-ink) / 0.88);
 }
 
-/* Loose green text gets a little breathing room around the band. Chips and
-   pills that already carry their own padding and radius keep their shape. */
-.text-primary:not(svg):not([class*="px-"]),
-.text-primary\/70:not(svg):not([class*="px-"]),
-.text-primary\/80:not(svg):not([class*="px-"]) {
-  padding: 0.08em 0.34em;
-}
-.text-primary:not(svg):not([class*="rounded"]),
-.text-primary\/70:not(svg):not([class*="rounded"]),
-.text-primary\/80:not(svg):not([class*="rounded"]) {
-  border-radius: 0.25em;
+/* Hover states keep the same ink green. */
+.hover\:text-primary:hover,
+.group:hover .group-hover\:text-primary {
+  color: hsl(var(--primary-ink));
 }
 
-/* Block-level green text: the band hugs the words, not the whole column. */
-.text-primary:not(svg):not([class*="w-full"]):not([class*="flex-1"]):not(
-    [class*="absolute"]
-  ):not([class*="inset"]),
-.text-primary\/70:not(svg):not([class*="w-full"]):not([class*="absolute"]),
-.text-primary\/80:not(svg):not([class*="w-full"]):not([class*="absolute"]) {
-  width: fit-content;
-  max-width: 100%;
-}
-
-/* Green text on its own light fill (white buttons) stays dark green. */
-.bg-white.text-primary,
-.bg-background.text-primary {
-  color: hsl(var(--primary-text));
-  background-color: transparent;
-  padding: 0;
-  border-radius: 0;
-  width: auto;
-}
-
-/* The wordmark stays a clean logo: no band, deeper green on light. */
+/* The wordmark stays the bright brand green, like both sites. */
 span.logo-mark.text-primary {
-  color: hsl(var(--primary-text));
-  background-color: transparent;
-  padding: 0;
-  border-radius: 0;
-  width: auto;
+  color: hsl(var(--primary));
 }
 .bg-secondary span.logo-mark.text-primary,
 .bg-foreground span.logo-mark.text-primary {
   color: hsl(var(--primary));
 }
 
-/* Hover states: dark green, no band, so a hover never paints a dark bar. */
-.hover\:text-primary:hover,
-.group:hover .group-hover\:text-primary {
-  color: hsl(var(--primary-text));
-}
-/* …unless the element already carries the band. */
-.text-primary.hover\:text-primary:hover {
-  color: hsl(var(--primary));
-}
-
-/* Gradient headline accents: same light green, same dark band, so the whole
-   page keeps one green instead of two. */
+/* Big gradient headline accents: the brand green, exactly as on
+   growthmonster.app (from-primary to-primary/75). */
 .bg-clip-text.from-primary {
-  color: hsl(var(--primary));
-  -webkit-text-fill-color: hsl(var(--primary));
-  background-image: none;
-  background-color: hsl(var(--primary-band));
-  -webkit-background-clip: border-box;
-  background-clip: border-box;
-  /* Vertical padding closes the gap between wrapped lines so a multi-line
-     phrase reads as one continuous highlight. */
-  padding: 0.13em 0.22em;
-  border-radius: 0.14em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  width: fit-content;
-  max-width: 100%;
+  background-image: linear-gradient(
+    to right,
+    hsl(var(--primary)),
+    hsl(var(--primary) / 0.75)
+  );
 }
 
-/* On dark surfaces the bright green already reads well — keep it, no band. */
+/* On dark surfaces the bright brand green already reads — keep it. */
 .dark .text-primary:not(svg),
 .bg-secondary .text-primary:not(svg),
 .bg-secondary\/80 .text-primary:not(svg),
@@ -225,10 +183,6 @@ span.logo-mark.text-primary {
 .bg-secondary\/90 .text-primary\/80:not(svg),
 .bg-foreground .text-primary\/80:not(svg) {
   color: hsl(var(--primary));
-  background-color: transparent;
-  padding: 0;
-  border-radius: 0;
-  width: auto;
 }
 .dark .hover\:text-primary:hover,
 .bg-secondary .hover\:text-primary:hover,
@@ -240,10 +194,9 @@ span.logo-mark.text-primary {
 .bg-secondary\/80 .bg-clip-text.from-primary,
 .bg-secondary\/90 .bg-clip-text.from-primary,
 .bg-foreground .bg-clip-text.from-primary {
-  color: hsl(var(--primary));
-  -webkit-text-fill-color: hsl(var(--primary));
-  background-color: transparent;
-  padding: 0;
-  border-radius: 0;
-  width: auto;
+  background-image: linear-gradient(
+    to right,
+    hsl(var(--primary)),
+    hsl(var(--primary) / 0.75)
+  );
 }

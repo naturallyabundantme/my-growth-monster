@@ -68,7 +68,7 @@ export const Footer = () => (
             </h4>
             <p className="text-xs text-secondary-foreground/70 mb-3">
               Join today with code{" "}
-              <strong className="text-primary font-mono bg-background/50 px-1 py-0.5 rounded">
+              <strong className="bg-primary text-primary-foreground font-mono px-1.5 py-0.5 rounded">
                 MZ3JXK
               </strong>{" "}
               to plant more trees.
