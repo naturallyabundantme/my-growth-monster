@@ -54,7 +54,7 @@ export const OfferBreakdown = () => {
               </div>
               <div>
                 <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                  Core managed offer
+                  Built and managed
                 </p>
                 <h3 className="text-2xl font-bold text-foreground">
                   {OFFER.core.name}
