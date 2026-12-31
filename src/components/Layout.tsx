@@ -55,7 +55,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
             />
             {/* Hand-scrawled "my" sitting in front of the wordmark. */}
             <span className="relative inline-flex items-baseline mr-1">
-              <span className="font-hand -rotate-[9deg] translate-y-[1px] text-[2rem] leading-none text-primary">
+              <span className="logo-mark font-hand -rotate-[9deg] translate-y-[1px] text-[2rem] leading-none text-primary">
                 my
               </span>
               <svg
@@ -74,7 +74,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               </svg>
             </span>
             <span>
-              GROWTH<span className="text-primary">MONSTER</span>
+              GROWTH<span className="logo-mark text-primary">MONSTER</span>
             </span>
           </a>
 

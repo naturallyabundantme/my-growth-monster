@@ -114,17 +114,65 @@ All colors MUST be HSL.
 }
 
 /*
-  Readable green text: buttons, fills and dark panels use the full brand green,
-  and text on light backgrounds uses --primary-text — the same vivid green,
-  nudged just dark enough to stay legible on white.
+  Readable green: the brand green stays light and vivid. Where it sits on a
+  light surface it gets a dark marker band behind the words — like a
+  highlighter — which is what makes the light green legible on white.
+  On dark surfaces the bright green already reads, so the band switches off.
 */
-.text-primary,
-.text-primary\/70,
-.text-primary\/80,
+.text-primary:not(svg):not([class*="w-full"]),
+.text-primary\/70:not(svg),
+.text-primary\/80:not(svg) {
+  color: hsl(var(--primary));
+  /* A band sized to the type, not to the line box, so it hugs the words. */
+  background-image: linear-gradient(
+    hsl(var(--secondary)),
+    hsl(var(--secondary))
+  );
+  background-repeat: no-repeat;
+  background-size: calc(100% + 0.4em) 1.12em;
+  background-position: -0.2em 50%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* Green chips (light green fill) go fully dark so the band fills the pill. */
+[class*="bg-primary/10"].text-primary,
+[class*="bg-primary/5"].text-primary {
+  background-image: none;
+  background-color: hsl(var(--secondary));
+}
+
+/* Green text on its own light fill (white buttons) stays dark green. */
+.bg-white.text-primary,
+.bg-background.text-primary {
+  color: hsl(var(--primary-text));
+  background-image: none;
+  background-color: transparent;
+  width: auto;
+}
+
+/* The wordmark stays a clean logo: no band, deeper green on light. */
+span.logo-mark.text-primary {
+  color: hsl(var(--primary-text));
+  background-image: none;
+  background-color: transparent;
+  width: auto;
+}
+.bg-secondary span.logo-mark.text-primary,
+.bg-foreground span.logo-mark.text-primary {
+  color: hsl(var(--primary));
+}
+
+/* Hover states: dark green, no band, so a hover never paints a dark bar. */
 .hover\:text-primary:hover,
 .group:hover .group-hover\:text-primary {
   color: hsl(var(--primary-text));
 }
+
+/* Gradient headline accents stay a deeper green: big type reads on white
+   without a band, and the marker bands stay for the smaller green text. */
 .bg-clip-text.from-primary {
   background-image: linear-gradient(
     to right,
@@ -133,15 +181,30 @@ All colors MUST be HSL.
   );
 }
 
-/* On dark surfaces the bright green already reads well — keep it. */
-.dark .text-primary,
-.bg-secondary .text-primary,
+/* On dark surfaces the bright green already reads well — keep it, no band. */
+.dark .text-primary:not(svg),
+.bg-secondary .text-primary:not(svg),
+.bg-foreground .text-primary:not(svg),
+.dark .text-primary\/70:not(svg),
+.bg-secondary .text-primary\/70:not(svg),
+.bg-foreground .text-primary\/70:not(svg),
+.dark .text-primary\/80:not(svg),
+.bg-secondary .text-primary\/80:not(svg),
+.bg-foreground .text-primary\/80:not(svg) {
+  color: hsl(var(--primary));
+  background-image: none;
+  background-color: transparent;
+  border-radius: 0;
+  width: auto;
+}
 .dark .hover\:text-primary:hover,
-.bg-secondary .hover\:text-primary:hover {
+.bg-secondary .hover\:text-primary:hover,
+.bg-foreground .hover\:text-primary:hover {
   color: hsl(var(--primary));
 }
 .dark .bg-clip-text.from-primary,
-.bg-secondary .bg-clip-text.from-primary {
+.bg-secondary .bg-clip-text.from-primary,
+.bg-foreground .bg-clip-text.from-primary {
   background-image: linear-gradient(
     to right,
     hsl(var(--primary)),
