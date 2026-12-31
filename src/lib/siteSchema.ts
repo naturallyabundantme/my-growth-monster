@@ -22,8 +22,12 @@ export const ORGANIZATION_SCHEMA = {
   priceRange: "A$0–A$2,997/mo",
   currenciesAccepted: "AUD",
   knowsAbout: [
+    "Business automation for service businesses",
     "Lead follow-up systems",
+    "Lead nurturing",
+    "CRM for small business",
     "CRM automation",
+    "Building business systems",
     "Sales pipeline management",
     "Meta and Google ads strategy",
     "Offer design",

@@ -87,6 +87,18 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
     a: "We audit, design and build your follow-up system — pipeline, automations, follow-up and nurture — then manage it end to end and report back in plain numbers. Strategy is included. You don't need extra staff: your team handles the real customer conversations and approves the exact copy and offers.",
   },
   {
+    q: "How is this different from a fractional CMO or business growth consultant?",
+    a: "A fractional CMO or business growth consultant usually advises and leaves the doing to you. We audit, design, build and manage your follow-up system ourselves, with strategy included, and report back in plain numbers. Your team keeps handling the real customer conversations.",
+  },
+  {
+    q: "What business automation do you set up?",
+    a: "The automations that stop enquiries slipping through: a fast reply to every new enquiry, quote follow-up, missed-call text-back where it suits your business, nurture for people who aren't ready yet, and a pipeline that shows where every lead is. It all lives in your account, and you approve every word before it goes out.",
+  },
+  {
+    q: "Do I need a CRM for my small business?",
+    a: "If your enquiries live in your inbox, your phone and your head, that's usually where leads get lost, so yes. The Growth Monster App is A$167/mo with a 30-day trial, including custom onboarding and a website, if you want to run it yourself. With Managed Follow-Up, we set it up and run it for you.",
+  },
+  {
     q: "How much does it cost?",
     a: "Managed Follow-Up is A$2,997/mo for months 1–3, then A$1,997/mo. Term and cancellation details are confirmed in writing before you start. Optional add-ons: Ads Management from A$100/week (14-day free trial), Ads Growth with a creative director at A$2,997/mo per platform for months 1–3 then A$1,997/mo, and Performance Coaching & Accountability at A$2,997/mo per member for months 1–3 then A$1,997/mo. All prices AUD with no GST added. Ad spend is separate and paid directly to Meta or Google.",
   },

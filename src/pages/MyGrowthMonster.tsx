@@ -126,8 +126,8 @@ const MyGrowthMonster = () => {
   return (
     <div className="w-full bg-background selection:bg-primary/20">
       <SEOHead
-        title="My Growth Monster — Follow-Up Systems That Set Founders Free"
-        description="For ambitious, fully booked service business owners. We audit, design, build and manage your follow-up so growth stops running through you."
+        title="Business Automation & Follow-Up Systems | My Growth Monster"
+        description="Business automation and CRM follow-up for fully booked Australian service businesses. We audit, build and manage it so growth stops running through you."
         canonical="/"
         schemaJson={[
           ORGANIZATION_SCHEMA,
