@@ -173,41 +173,45 @@ export const OfferBreakdown = () => {
                 {OFFER.maxStack}
               </p>
             </div>
+          </div>
+        </div>
 
-            <div className="rounded-3xl border border-border/60 bg-card p-7">
-              <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
-                  <Users className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-                    Ladder in
-                  </p>
-                  <h3 className="text-lg font-bold text-foreground">
-                    Start where you are
-                  </h3>
-                </div>
-              </div>
-
-              <ol className="space-y-2.5">
-                {OFFER.ladder.map((rung) => (
-                  <li key={rung.step} className="flex items-start gap-3">
-                    <span className="mt-0.5 font-mono text-xs font-bold text-primary">
-                      {rung.step}
-                    </span>
-                    <div>
-                      <p className="text-sm font-semibold leading-tight text-foreground">
-                        {rung.label}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {rung.note}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+        {/* Ladder in — full width, single column */}
+        <div className="mt-8 w-full rounded-3xl border border-border/60 bg-card p-7 md:p-8">
+          <div className="mb-5 flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+              <Users className="h-5 w-5 text-primary" />
+            </div>
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                Ladder in
+              </p>
+              <h3 className="text-lg font-bold text-foreground">
+                Start where you are
+              </h3>
             </div>
           </div>
+
+          <ol className="flex flex-col gap-3">
+            {OFFER.ladder.map((rung) => (
+              <li
+                key={rung.step}
+                className="flex w-full items-start gap-4 rounded-2xl border border-border/50 bg-secondary/5 px-5 py-4"
+              >
+                <span className="mt-0.5 font-mono text-sm font-bold text-primary">
+                  {rung.step}
+                </span>
+                <div>
+                  <p className="text-base font-semibold leading-tight text-foreground">
+                    {rung.label}
+                  </p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {rung.note}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
 
         {/* Commitment */}
