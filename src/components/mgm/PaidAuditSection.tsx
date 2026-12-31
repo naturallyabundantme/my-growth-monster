@@ -7,13 +7,9 @@ import {
   FileText,
   Search,
 } from "lucide-react";
+import { PaidAuditBooking } from "@/components/mgm/PaidAuditBooking";
 
-/*
-  A$997 comprehensive growth audit (offer rung 3).
-  Paste the A$997 payment link here to send buyers straight to checkout.
-  Until then the button books the findings session through the calendar.
-*/
-export const PAID_AUDIT_CHECKOUT_URL: string | null = null;
+/* A$997 comprehensive growth audit (offer rung 3). Booked and paid in the widget below. */
 
 const INCLUDES = [
   {
@@ -34,7 +30,6 @@ const INCLUDES = [
 ];
 
 export const PaidAuditSection = () => {
-  const href = PAID_AUDIT_CHECKOUT_URL ?? "#book-session";
   return (
     <section
       id="paid-audit"
@@ -103,10 +98,8 @@ export const PaidAuditSection = () => {
             asChild
             className="mt-8 rounded-full px-10 py-6 text-base font-semibold shadow-[0_0_30px_-5px_hsl(var(--primary))]"
           >
-            <a href={href}>
-              {PAID_AUDIT_CHECKOUT_URL
-                ? "Buy the A$997 audit"
-                : "Book your A$997 audit"}
+            <a href="#paid-audit-booking">
+              Book &amp; pay for your A$997 audit
               <ArrowRight className="ml-2 h-4 w-4" />
             </a>
           </Button>
@@ -114,6 +107,8 @@ export const PaidAuditSection = () => {
             All prices in AUD. No GST is added. No results guarantee.
           </p>
         </div>
+
+        <PaidAuditBooking />
       </div>
     </section>
   );
