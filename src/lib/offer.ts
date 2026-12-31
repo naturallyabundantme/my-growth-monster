@@ -22,6 +22,8 @@ export interface OfferPrice {
 export interface OfferAddOn {
   /** Anchor id so other sections can link straight to this add-on. */
   id: string;
+  /** Short label for the add-on tab. */
+  tab: string;
   name: string;
   price: string;
   timing: string;
@@ -134,6 +136,7 @@ export const OFFER = {
   addOns: [
     {
       id: "add-on-ads-management",
+      tab: "Ads Management",
       name: "Ads Management — entry",
       price: "A$100/week",
       timing: "14-day free trial · then rolling weekly",
@@ -148,6 +151,7 @@ export const OFFER = {
     },
     {
       id: "add-on-ads-growth",
+      tab: "Ads Growth",
       name: "Ads Growth — creative director",
       price: "A$2,997/mo",
       timing: "Per platform · months 1–3, then A$1,997/mo",
@@ -163,6 +167,7 @@ export const OFFER = {
     },
     {
       id: "add-on-performance-coaching",
+      tab: "Coaching",
       name: "Performance Coaching & Accountability",
       price: "A$2,997/mo",
       timing: "Per member · months 1–3, then A$1,997/mo",

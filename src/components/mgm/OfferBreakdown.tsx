@@ -19,6 +19,7 @@ import {
   Users,
 } from "lucide-react";
 import { OFFER, OFFER_TERMS_NOTE } from "@/lib/offer";
+import { AddOnTabs } from "@/components/mgm/AddOnTabs";
 
 const BOOKING_LINK = "#book-session";
 
@@ -204,46 +205,7 @@ export const OfferBreakdown = () => {
                 </div>
               </div>
 
-              <div className="space-y-5">
-                {OFFER.addOns.map((addOn) => (
-                  <div
-                    key={addOn.name}
-                    id={addOn.id}
-                    className="scroll-mt-24 rounded-2xl border border-border/50 bg-secondary/5 p-4 target:border-primary target:ring-2 target:ring-primary/30"
-                  >
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                      <p className="font-semibold text-foreground">
-                        {addOn.name}
-                      </p>
-                      <p className="font-mono text-sm font-bold text-primary">
-                        {addOn.price}
-                      </p>
-                    </div>
-                    <p className="mt-0.5 text-[11px] uppercase tracking-wider text-muted-foreground">
-                      {addOn.timing}
-                    </p>
-                    <ul className="mt-2.5 space-y-1.5">
-                      {addOn.includes.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground"
-                        >
-                          <Check className="mt-0.5 h-3 w-3 shrink-0 text-primary" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                    {addOn.notIncluded && (
-                      <p className="mt-2.5 text-[11px] leading-relaxed text-muted-foreground">
-                        <span className="font-semibold text-foreground">
-                          Not included:
-                        </span>{" "}
-                        {addOn.notIncluded.join(" · ")}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
+              <AddOnTabs />
 
               <p className="mt-5 border-t border-border/50 pt-4 text-xs leading-relaxed text-muted-foreground">
                 <span className="font-semibold text-foreground">

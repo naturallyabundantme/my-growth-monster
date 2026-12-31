@@ -37,12 +37,22 @@ const PHASES: Phase[] = [
   {
     month: "Month 04+",
     title: "Manage",
-    copy: "We keep the system running and improving, handle the content, and report the numbers every month. Your team handles the real customer conversations.",
+    copy: "We keep the system running, handle the content, and report the numbers every month. Your team handles the real customer conversations.",
     deliverables: [
       "End-to-end management",
       "Daily short content + weekly longer piece",
       "Monthly reporting",
       "A$100/mo usage credits",
+    ],
+  },
+  {
+    month: "Ongoing",
+    title: "Improve",
+    copy: "We maximise what's working and test what could work better, so the system keeps getting sharper month after month.",
+    deliverables: [
+      "Maximise what works",
+      "Test and measure",
+      "Monthly priorities",
     ],
   },
   {
@@ -71,13 +81,13 @@ export const BuildTimeline = () => {
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-foreground font-display">
             Audit, design, build,{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-              then we manage it
+              then we manage and improve it
             </span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Months 1–3: we audit, design and build your follow-up system. From
-            month 4: we manage it and report back. Ads and coaching are optional
-            add-ons.
+            month 4: we manage it, improve it and report back. Ads and coaching
+            are optional add-ons.
           </p>
         </div>
 
