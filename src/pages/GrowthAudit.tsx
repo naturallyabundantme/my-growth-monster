@@ -41,8 +41,8 @@ const GrowthAudit = () => {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col selection:bg-primary/20">
       <SEOHead
-        title="Free Growth Audit — Find Out What's Stopping Your Growth | Growth Monster"
-        description="A free 1-hour diagnostic session that traces your customer journey from click to close. Pin down exactly where leads are leaking and the fastest path to profitable growth."
+        title="Free Growth Audit for Service Businesses | My Growth Monster"
+        description="A free 1-hour session that traces your customer journey from click to close, shows where enquiries are leaking and the fastest fix."
         canonical="/growth-audit"
         ogImage="https://vibe.filesafe.space/1797406855886078559/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
         schemaJson={[

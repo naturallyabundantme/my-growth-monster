@@ -17,7 +17,8 @@ import { GrowthBottleneckAuditSection } from "@/components/mgm/GrowthBottleneckA
 import { AgentHandoffSection } from "@/components/mgm/AgentHandoff";
 import { BookingSectionWrapper } from "@/components/mgm/BookingSection";
 import { ClientProof } from "@/components/mgm/ClientProof";
-import { MY_GROWTH_MONSTER_FAQS } from "@/lib/faqSchema";
+import { MY_GROWTH_MONSTER_FAQS, buildFaqSchema } from "@/lib/faqSchema";
+import { ORGANIZATION_SCHEMA, WEBSITE_SCHEMA } from "@/lib/siteSchema";
 import { OFFER } from "@/lib/offer";
 import {
   ArrowRight,
@@ -125,10 +126,13 @@ const MyGrowthMonster = () => {
   return (
     <div className="w-full bg-background selection:bg-primary/20">
       <SEOHead
-        title="My Growth Monster — Strategy & Automation That Sets Founders Free"
-        description="Managed Follow-Up for busy service businesses: we audit, design, build and manage your follow-up system. A$2,997/mo for months 1–3, then A$1,997/mo."
+        title="My Growth Monster — Follow-Up Systems That Set Founders Free"
+        description="For ambitious, fully booked service business owners. We audit, design, build and manage your follow-up so growth stops running through you."
         canonical="/"
         schemaJson={[
+          ORGANIZATION_SCHEMA,
+          WEBSITE_SCHEMA,
+          buildFaqSchema(MY_GROWTH_MONSTER_FAQS),
           {
             "@context": "https://schema.org",
             "@type": "Service",
@@ -193,9 +197,9 @@ const MyGrowthMonster = () => {
               },
             ],
           },
-          // The FAQPage schema is rendered statically in index.html so crawlers
-          // that don't execute JavaScript can still read it. Adding it here too
-          // would duplicate the FAQPage block.
+          // index.html renders the same Organization, WebSite and FAQPage
+          // blocks statically (data-rh) for crawlers that skip JavaScript;
+          // Helmet replaces them with these once the app runs.
         ]}
       />
 

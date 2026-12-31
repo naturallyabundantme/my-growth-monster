@@ -38,7 +38,7 @@ const CustomWebsite = () => {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col selection:bg-primary/20">
       <SEOHead
-        title="Custom Website Included With the Growth Monster App | Growth Monster"
+        title="Custom Website Included With the Growth Monster App"
         description="Your custom website is included with the Growth Monster App — A$167/mo with a 30-day trial. Fully built, mobile-friendly and conversion-ready."
         canonical="/custom-website"
         ogImage="https://vibe.filesafe.space/1797406855886078559/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"

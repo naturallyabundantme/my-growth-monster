@@ -380,7 +380,7 @@ const RoadmapOptin = () => {
             Terms
           </a>
           <span>|</span>
-          <a href="#" className="hover:text-primary transition-colors">
+          <a href="/terms" className="hover:text-primary transition-colors">
             Disclaimer
           </a>
           <span>|</span>

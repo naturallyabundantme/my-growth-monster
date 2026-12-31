@@ -68,9 +68,10 @@ const Index = () => {
   return (
     <div className="w-full bg-background selection:bg-primary/20">
       <SEOHead
-        title="Growth Monster — Self-Improving Growth Systems for Predictable, Profitable Growth"
-        description="Growth Monster creates and manages self-improving growth systems — data-driven engines that learn and compound results over time. Stop guessing and start growing with predictable leads, automated follow-up and a proven Core 5 methodology."
-        canonical="/home"
+        title="Growth Monster — Legacy Agency Overview"
+        description="Legacy overview of Growth Monster's earlier agency services. For the current offer, visit the My Growth Monster home page."
+        canonical="/"
+        noIndex
         ogImage="https://vibe.filesafe.space/1797406855886078559/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
         schemaJson={[
           {

@@ -6,20 +6,31 @@ import { Layout } from "@/components/Layout";
 const ProcessPage = () => (
   <Layout>
     <SEOHead
-      title="Our Process in 5 Infographics — Self-Improving Systems | Growth Monster"
-      description="The architecture of a self-improving growth system in 5 infographics: why everything runs through the owner, the law of constraints, strategic focus, the speed flywheel, and compounding cycles."
+      title="How We Build Growth Systems in 5 Steps | My Growth Monster"
+      description="How Growth Monster builds a growth system that runs without the owner: find the one constraint, focus on it, speed up the cycle and compound the results."
       canonical="/process"
       schemaJson={[
         {
           "@context": "https://schema.org",
           "@type": "HowTo",
-          name: "Our Process in 5 Infographics — Self-Improving Systems",
+          name: "How We Build Growth Systems in 5 Steps",
           description:
-            "The architecture of a self-improving growth system in 5 infographics: why everything runs through the owner, the law of constraints, strategic focus, the speed flywheel, and compounding cycles.",
+            "How Growth Monster builds a growth system that runs without the owner: find the one constraint, focus on it, speed up the cycle and compound the results.",
+          step: [
+            "See why everything runs through the owner",
+            "Find the single narrowest constraint",
+            "Focus all effort on that one constraint",
+            "Speed up the improvement cycle",
+            "Compound the results cycle after cycle",
+          ].map((name, i) => ({
+            "@type": "HowToStep",
+            position: i + 1,
+            name,
+          })),
         },
       ]}
     />
-    <ProcessInfographsSection />
+    <ProcessInfographsSection asPageHeading />
     <Process />
   </Layout>
 );

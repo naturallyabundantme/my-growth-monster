@@ -60,7 +60,7 @@ export const INFOGRAPHS: InfographItem[] = [
     },
     takeaway: "Empowerment through self-improving systems.",
     actionCta: "Audit your current bottleneck",
-    actionHref: "#growth-audit",
+    actionHref: "/#growth-audit",
   },
   {
     id: "flow-narrowest-point",
@@ -84,7 +84,7 @@ export const INFOGRAPHS: InfographItem[] = [
     takeaway:
       "Flow = width of the bottleneck. Fix the constraint first, then flow increases.",
     actionCta: "Find your narrowest point",
-    actionHref: "#growth-audit",
+    actionHref: "/#growth-audit",
   },
   {
     id: "strategy-highest-return",
@@ -108,7 +108,7 @@ export const INFOGRAPHS: InfographItem[] = [
     takeaway:
       "Every yes has an opportunity cost. Choose the highest-return constraint.",
     actionCta: "See the managed offer",
-    actionHref: "#build",
+    actionHref: "/#build",
   },
   {
     id: "flywheel-system",
@@ -132,7 +132,7 @@ export const INFOGRAPHS: InfographItem[] = [
     takeaway:
       "Speed is the flywheel's fuel. Empowerment through self-improving systems.",
     actionCta: "Run the online growth audit",
-    actionHref: "#growth-audit",
+    actionHref: "/#growth-audit",
   },
   {
     id: "small-cycles-progress",
@@ -155,7 +155,7 @@ export const INFOGRAPHS: InfographItem[] = [
     },
     takeaway: "Each cycle: clearer data, better decision, stronger system.",
     actionCta: "Book a Growth Audit",
-    actionHref: "#book-session",
+    actionHref: "/#book-session",
   },
 ];
 
@@ -371,7 +371,13 @@ export const ProcessInfographs = () => {
   );
 };
 
-export const ProcessInfographsSection = () => {
+/* On the home page this is an H2 section; on /process it is the page's H1. */
+export const ProcessInfographsSection = ({
+  asPageHeading = false,
+}: {
+  asPageHeading?: boolean;
+}) => {
+  const Heading = asPageHeading ? "h1" : "h2";
   return (
     <section
       id="process"
@@ -383,12 +389,12 @@ export const ProcessInfographsSection = () => {
             <Sparkles className="w-3.5 h-3.5 mr-1.5" />
             Why Us — Our Process in 5 Infographics
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-foreground font-display">
+          <Heading className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-foreground font-display">
             The architecture of a{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
               self-improving system
             </span>
-          </h2>
+          </Heading>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Growth isn't magic or endless hustle. It's identifying your single
             narrowest constraint, unblocking it, and compounding rapid cycles so
@@ -408,7 +414,7 @@ export const ProcessInfographsSection = () => {
               asChild
               className="rounded-full px-7 font-semibold shadow-[0_0_30px_-5px_hsl(var(--primary))]"
             >
-              <a href="#growth-audit">
+              <a href="/#growth-audit">
                 Run the 2-minute growth audit
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
@@ -419,7 +425,7 @@ export const ProcessInfographsSection = () => {
               asChild
               className="rounded-full px-7 font-semibold border-primary/30 hover:bg-primary/10 hover:text-primary"
             >
-              <a href="#book-session">Book a Growth Audit</a>
+              <a href="/#book-session">Book a Growth Audit</a>
             </Button>
           </div>
         </div>

@@ -94,8 +94,8 @@ const Challenge = () => {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col selection:bg-primary/20">
       <SEOHead
-        title="5-Day Client Growth Challenge — Build a Machine That Fills Your Calendar | Growth Monster"
-        description="Join our FREE 5-day challenge to build a data-driven lead generation machine. Stop guessing and start growing your service-based business with predictable, high-quality leads and automated booking."
+        title="5-Day Client Growth Challenge | My Growth Monster"
+        description="A 5-day challenge for service business owners: build a lead generation and booking system that fills your calendar with high-quality enquiries."
         canonical="/challenge"
         ogImage="https://vibe.filesafe.space/1797406855886078559/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
         schemaJson={{

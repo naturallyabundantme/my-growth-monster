@@ -43,14 +43,9 @@ export const LEAD_GEN_OFFER_URL = buildUtmUrl("https://offer.aiads.agency", {
   medium: "referral",
 });
 
-export const AUTOMATION_OFFER_URL = buildUtmUrl(
-  "https://offers.aimarketing.monster",
-  {
-    campaign: "services-automation",
-    content: "services-dropdown-automation",
-    medium: "referral",
-  },
-);
+// The old automation offer domain no longer resolves, so this points at the
+// Growth Audit booking section on the home page.
+export const AUTOMATION_OFFER_URL = "/#book-session";
 
 export const REAL_ESTATE_LEADS_URL = buildUtmUrl(
   "https://aigrowthpartnership.com",
@@ -67,7 +62,8 @@ export const MANAGED_AGENTS_URL = buildUtmUrl("https://aigrowthagents.com", {
   medium: "referral",
 });
 
-export const MEMBERSHIP_URL = buildUtmUrl("https://member.mygrowth.monster", {
+// The free Growth Portal lives at mygrowth.monster (member.* returned 404).
+export const MEMBERSHIP_URL = buildUtmUrl("https://mygrowth.monster", {
   campaign: "growth-monster-membership",
   content: "how-we-help-diy",
   medium: "referral",

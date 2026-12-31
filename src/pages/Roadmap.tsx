@@ -179,7 +179,7 @@ const Roadmap = () => {
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary selection:text-primary-foreground">
       <SEOHead
         title="Your 90-Day Growth Roadmap | Growth Monster"
-        description="Build your 90-Day Growth Roadmap. Review your Strategy, Systems & Processes, and Team, then commit to your 3 main goals, the actions behind them, and the KPIs that prove they're working."
+        description="Build your free 90-Day Growth Roadmap: review strategy, systems and team, then set your 3 main goals, the actions behind them and the KPIs to track."
         canonical="/roadmap"
         ogImage="https://vibe.filesafe.space/1797406855886078559/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
         schemaJson={{

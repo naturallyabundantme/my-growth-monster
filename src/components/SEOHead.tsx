@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { SITE_URL } from "@/lib/siteSchema";
 
 interface SEOHeadProps {
   title: string;
@@ -9,7 +10,6 @@ interface SEOHeadProps {
   schemaJson?: object | object[];
 }
 
-const SITE_ORIGIN = "https://mygrowthmonster.com";
 // 1200x630 social preview card — never the square logo, which renders badly in
 // link previews.
 const DEFAULT_OG_IMAGE =
@@ -19,7 +19,9 @@ const DEFAULT_OG_IMAGE =
  * Centralised SEO head component.
  * Renders page-specific title, description, canonical, Open Graph,
  * Twitter Card, robots, and optional JSON-LD structured data.
- * Place this at the top of every page, before the <main> tag.
+ *
+ * The static defaults in index.html carry data-rh="true", so Helmet replaces
+ * them here instead of leaving duplicate canonicals/descriptions behind.
  */
 export const SEOHead = ({
   title,
@@ -31,14 +33,23 @@ export const SEOHead = ({
 }: SEOHeadProps) => {
   const fullCanonical = canonical.startsWith("http")
     ? canonical
-    : `${SITE_ORIGIN}${canonical}`;
+    : `${SITE_URL}${canonical}`;
 
   return (
     <Helmet>
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={fullCanonical} />
-      {noIndex && <meta name="robots" content="noindex, nofollow" />}
+      <meta
+        name="robots"
+        content={
+          noIndex
+            ? "noindex, nofollow"
+            : "index, follow, max-image-preview:large, max-snippet:-1"
+        }
+      />
+      <meta property="og:site_name" content="My Growth Monster" />
+      <meta property="og:locale" content="en_AU" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content="website" />
