@@ -263,25 +263,27 @@ const MyGrowthMonster = () => {
                 </a>{" "}
                 and we'll walk your bottleneck through with you.
               </p>
-
-              <div className="flex flex-col items-start gap-2 text-sm text-muted-foreground font-medium">
-                <span className="flex items-center gap-1.5">
-                  <CalendarClock className="h-4 w-4 text-primary" /> Built in
-                  months 1–3
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Users className="h-4 w-4 text-primary" /> No extra staff
-                  needed
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-primary" /> You approve
-                  every word
-                </span>
-              </div>
             </div>
 
             <ArchitectureStack />
           </div>
+
+          {/* Key points — full width, single column */}
+          <ul className="mt-12 w-full divide-y divide-border/50 rounded-2xl border border-border/60 bg-card">
+            {[
+              { icon: CalendarClock, label: "Built in months 1–3" },
+              { icon: Users, label: "No extra staff needed" },
+              { icon: ShieldCheck, label: "You approve every word" },
+            ].map(({ icon: Icon, label }) => (
+              <li
+                key={label}
+                className="flex w-full items-center gap-3 px-6 py-4 text-base font-medium text-foreground md:px-8"
+              >
+                <Icon className="h-5 w-5 shrink-0 text-primary" />
+                {label}
+              </li>
+            ))}
+          </ul>
 
           {/* Investment + terms — full width, single column */}
           <div className="mt-12 w-full rounded-2xl border border-primary/25 bg-primary/5 p-6 md:p-8">
