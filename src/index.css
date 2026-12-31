@@ -36,6 +36,10 @@ All colors MUST be HSL.
     --input: 214.3 31.8% 91.4%;
     --ring: 105 85% 48%;
 
+    /* Deeper brand green for text on light backgrounds (readable contrast). */
+    --primary-text: 105 75% 26%;
+    --primary-text-soft: 105 70% 34%;
+
     --radius: 0.75rem;
   }
 
@@ -106,4 +110,39 @@ All colors MUST be HSL.
 .font-hand {
   font-family: "Caveat", "Segoe Script", "Bradley Hand", cursive;
   font-weight: 700;
+}
+
+/*
+  Readable green text: the bright brand green is kept for buttons, fills and
+  dark panels, but text on light backgrounds uses the deeper --primary-text.
+*/
+.text-primary,
+.text-primary\/70,
+.text-primary\/80,
+.hover\:text-primary:hover,
+.group:hover .group-hover\:text-primary {
+  color: hsl(var(--primary-text));
+}
+.bg-clip-text.from-primary {
+  background-image: linear-gradient(
+    to right,
+    hsl(var(--primary-text)),
+    hsl(var(--primary-text-soft))
+  );
+}
+
+/* On dark surfaces the bright green already reads well — keep it. */
+.dark .text-primary,
+.bg-secondary .text-primary,
+.dark .hover\:text-primary:hover,
+.bg-secondary .hover\:text-primary:hover {
+  color: hsl(var(--primary));
+}
+.dark .bg-clip-text.from-primary,
+.bg-secondary .bg-clip-text.from-primary {
+  background-image: linear-gradient(
+    to right,
+    hsl(var(--primary)),
+    hsl(var(--primary) / 0.6)
+  );
 }
