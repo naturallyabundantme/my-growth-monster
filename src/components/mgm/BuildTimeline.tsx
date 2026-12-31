@@ -30,7 +30,7 @@ const PHASES: Phase[] = [
   },
   {
     month: "Month 04+",
-    title: "Manage & report",
+    title: "Manage",
     copy: "We keep the system running and improving, handle the content, and report the numbers every month. Your team handles the real customer conversations.",
     deliverables: [
       "End-to-end management",

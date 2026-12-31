@@ -45,7 +45,7 @@ describe("computeAuditResult", () => {
     expect(result.bottleneckTitle).toBe(
       "Leads are going cold before they convert",
     );
-    expect(result.bottleneckPhase).toBe("Month 04+ · Manage & report");
+    expect(result.bottleneckPhase).toBe("Month 04+ · Manage");
     expect(result.fixes).toHaveLength(3);
   });
 

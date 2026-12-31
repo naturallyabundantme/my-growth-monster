@@ -17,8 +17,8 @@ export const PROGRAM_PHASES = {
   team: "Add-on · Performance Coaching & Accountability",
   foundation: "Months 01–03 · Design & build",
   acquisition: "Add-on · Ads Management or Ads Growth",
-  optimize: "Month 04+ · Manage & report",
-  handover: "Month 04+ · Manage & report",
+  optimize: "Month 04+ · Manage",
+  handover: "Month 04+ · Manage",
 } as const;
 
 export type ProgramPhase = keyof typeof PROGRAM_PHASES;

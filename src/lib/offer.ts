@@ -64,7 +64,7 @@ export const OFFER = {
         note: "We build your follow-up system and start managing it.",
       },
       {
-        label: "Month 4 onwards · Manage & report",
+        label: "Month 4 onwards · Manage",
         price: "A$1,997",
         unit: "/mo",
         note: "We keep it running, improve it and report the numbers.",
