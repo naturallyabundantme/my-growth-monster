@@ -51,169 +51,172 @@ export const OfferBreakdown = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-5 lg:gap-8">
-          {/* Core */}
-          <div className="relative flex flex-col rounded-3xl border-2 border-primary bg-card p-7 shadow-2xl md:p-10 lg:col-span-3 lg:self-start">
+        <div className="flex flex-col gap-8">
+          {/* Core — full width, two balanced columns inside */}
+          <div className="relative rounded-3xl border-2 border-primary bg-card p-7 shadow-2xl md:p-10">
             <div className="absolute -top-3 left-8 rounded-full bg-primary px-4 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground">
               Done for you
             </div>
 
-            <div className="mb-5 flex items-start gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-                <Rocket className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                  Built and managed
-                </p>
-                <h3 className="text-2xl font-bold text-foreground md:text-3xl">
-                  {OFFER.core.name}
-                </h3>
-              </div>
-            </div>
-            <p className="mb-6 text-lg leading-relaxed text-foreground">
-              {OFFER.core.promise}
-            </p>
-
-            <img
-              src={TEAM_IMAGE}
-              alt="The Growth Monster team reviewing a client's follow-up pipeline on a video call"
-              loading="lazy"
-              className="mb-7 aspect-video w-full rounded-2xl border border-border/50 object-cover"
-            />
-
-            {/* Price, as a simple two-step timeline */}
-            <div className="mb-2 grid grid-cols-1 items-stretch gap-3 sm:grid-cols-[1fr_auto_1fr]">
-              {OFFER.core.prices.map((p, i) => (
-                <Fragment key={p.label}>
-                  {i === 1 && (
-                    <div className="flex items-center justify-center text-primary">
-                      <ArrowRight className="h-5 w-5 rotate-90 sm:rotate-0" />
-                    </div>
-                  )}
-                  <div className="rounded-2xl border border-border/60 bg-secondary/5 px-5 py-4">
-                    <p className="font-mono text-[11px] uppercase tracking-widest text-primary">
-                      {p.label.split(" · ")[0]}
-                    </p>
-                    <p className="mt-1 text-3xl font-bold tracking-tight text-foreground">
-                      {p.price}
-                      <span className="text-sm font-medium text-muted-foreground">
-                        {p.unit}
-                      </span>
-                    </p>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {p.note}
-                    </p>
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
+              {/* Left: what it is and what it costs */}
+              <div className="flex flex-col">
+                <div className="mb-5 flex items-start gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+                    <Rocket className="h-5 w-5 text-primary" />
                   </div>
-                </Fragment>
-              ))}
-            </div>
-            <p className="mb-8 text-xs leading-relaxed text-muted-foreground">
-              {OFFER.core.termNote}
-            </p>
+                  <div>
+                    <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                      Built and managed
+                    </p>
+                    <h3 className="text-2xl font-bold text-foreground md:text-3xl">
+                      {OFFER.core.name}
+                    </h3>
+                  </div>
+                </div>
+                <p className="mb-6 text-lg leading-relaxed text-foreground">
+                  {OFFER.core.promise}
+                </p>
 
-            {/* What happens, in three plain groups */}
-            <div className="mb-6 space-y-4">
-              {OFFER.core.groups.map((g, i) => {
-                const Icon = GROUP_ICONS[i] ?? Check;
-                return (
-                  <div
-                    key={g.title}
-                    className="rounded-2xl border border-border/50 bg-secondary/5 p-5"
-                  >
-                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2.5">
-                        <Icon className="h-5 w-5 text-primary" />
-                        <p className="text-base font-bold text-foreground">
-                          {g.title}
+                <img
+                  src={TEAM_IMAGE}
+                  alt="The Growth Monster team reviewing a client's follow-up pipeline on a video call"
+                  loading="lazy"
+                  className="mb-7 aspect-video w-full rounded-2xl border border-border/50 object-cover"
+                />
+
+                {/* Price, as a simple two-step timeline */}
+                <div className="mb-2 grid grid-cols-1 items-stretch gap-3 sm:grid-cols-[1fr_auto_1fr]">
+                  {OFFER.core.prices.map((p, i) => (
+                    <Fragment key={p.label}>
+                      {i === 1 && (
+                        <div className="flex items-center justify-center text-primary">
+                          <ArrowRight className="h-5 w-5 rotate-90 sm:rotate-0" />
+                        </div>
+                      )}
+                      <div className="rounded-2xl border border-border/60 bg-secondary/5 px-5 py-4">
+                        <p className="font-mono text-[11px] uppercase tracking-widest text-primary">
+                          {p.label.split(" · ")[0]}
+                        </p>
+                        <p className="mt-1 text-3xl font-bold tracking-tight text-foreground">
+                          {p.price}
+                          <span className="text-sm font-medium text-muted-foreground">
+                            {p.unit}
+                          </span>
+                        </p>
+                        <p className="mt-1 text-sm text-muted-foreground">
+                          {p.note}
                         </p>
                       </div>
-                      <span className="rounded-full bg-primary/10 px-3 py-0.5 font-mono text-[11px] uppercase tracking-wider text-primary">
-                        {g.when}
-                      </span>
-                    </div>
-                    <ul className="space-y-2">
-                      {g.items.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground"
-                        >
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="mb-3 rounded-2xl border border-primary/25 bg-primary/5 p-5">
-              <p className="mb-2 flex items-center gap-2 text-sm font-bold text-foreground">
-                <Users className="h-4 w-4 text-primary" /> Your part
-              </p>
-              <p className="text-sm leading-relaxed text-foreground">
-                {OFFER.core.youDo.join(" · ")}
-              </p>
-            </div>
-
-            <details className="group mb-8 rounded-2xl border border-border/50 px-5 py-3">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-foreground">
-                What's not included
-                <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" />
-              </summary>
-              <ul className="mt-3 space-y-2">
-                {OFFER.core.notIncluded.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2 text-sm text-muted-foreground"
-                  >
-                    <Minus className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                {OFFER.core.usageNote}
-              </p>
-            </details>
-
-            <Button
-              size="lg"
-              asChild
-              className="mt-auto w-full rounded-full py-6 text-base font-semibold shadow-[0_0_30px_-5px_hsl(var(--primary))] transition-all hover:shadow-[0_0_40px_-5px_hsl(var(--primary))]"
-            >
-              <a href={BOOKING_LINK}>
-                Book a Growth Audit
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </a>
-            </Button>
-          </div>
-
-          {/* Add-ons */}
-          <div className="flex flex-col gap-6 lg:col-span-2">
-            <div className="rounded-3xl border border-border/60 bg-card p-7">
-              <div className="mb-5 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
-                  <Layers className="h-5 w-5 text-primary" />
+                    </Fragment>
+                  ))}
                 </div>
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-                    Combine as you grow
-                  </p>
-                  <h3 className="text-lg font-bold text-foreground">Add-ons</h3>
-                </div>
+                <p className="mb-8 text-xs leading-relaxed text-muted-foreground">
+                  {OFFER.core.termNote}
+                </p>
+
+                <Button
+                  size="lg"
+                  asChild
+                  className="mt-auto w-full rounded-full py-6 text-base font-semibold shadow-[0_0_30px_-5px_hsl(var(--primary))] transition-all hover:shadow-[0_0_40px_-5px_hsl(var(--primary))]"
+                >
+                  <a href={BOOKING_LINK}>
+                    Book a Growth Audit
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
               </div>
 
-              <AddOnTabs />
+              {/* Right: what happens, your part, what's not included */}
+              <div className="flex flex-col">
+                <div className="mb-6 space-y-4">
+                  {OFFER.core.groups.map((g, i) => {
+                    const Icon = GROUP_ICONS[i] ?? Check;
+                    return (
+                      <div
+                        key={g.title}
+                        className="rounded-2xl border border-border/50 bg-secondary/5 p-5"
+                      >
+                        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2.5">
+                            <Icon className="h-5 w-5 text-primary" />
+                            <p className="text-base font-bold text-foreground">
+                              {g.title}
+                            </p>
+                          </div>
+                          <span className="rounded-full bg-primary/10 px-3 py-0.5 font-mono text-[11px] uppercase tracking-wider text-primary">
+                            {g.when}
+                          </span>
+                        </div>
+                        <ul className="space-y-2">
+                          {g.items.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground"
+                            >
+                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  })}
+                </div>
 
-              <p className="mt-5 border-t border-border/50 pt-4 text-xs leading-relaxed text-muted-foreground">
-                <span className="font-semibold text-foreground">
-                  Full stack:
-                </span>{" "}
-                {OFFER.fullStack}
-              </p>
+                <div className="mb-3 rounded-2xl border border-primary/25 bg-primary/5 p-5">
+                  <p className="mb-2 flex items-center gap-2 text-sm font-bold text-foreground">
+                    <Users className="h-4 w-4 text-primary" /> Your part
+                  </p>
+                  <p className="text-sm leading-relaxed text-foreground">
+                    {OFFER.core.youDo.join(" · ")}
+                  </p>
+                </div>
+
+                <details className="group rounded-2xl border border-border/50 px-5 py-3">
+                  <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-foreground">
+                    What's not included
+                    <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" />
+                  </summary>
+                  <ul className="mt-3 space-y-2">
+                    {OFFER.core.notIncluded.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 text-sm text-muted-foreground"
+                      >
+                        <Minus className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                    {OFFER.core.usageNote}
+                  </p>
+                </details>
+              </div>
             </div>
+          </div>
+
+          {/* Add-ons — full width */}
+          <div className="rounded-3xl border border-border/60 bg-card p-7 md:p-8">
+            <div className="mb-5 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+                <Layers className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                  Combine as you grow
+                </p>
+                <h3 className="text-lg font-bold text-foreground">Add-ons</h3>
+              </div>
+            </div>
+
+            <AddOnTabs />
+
+            <p className="mt-5 border-t border-border/50 pt-4 text-xs leading-relaxed text-muted-foreground">
+              <span className="font-semibold text-foreground">Full stack:</span>{" "}
+              {OFFER.fullStack}
+            </p>
           </div>
         </div>
 
