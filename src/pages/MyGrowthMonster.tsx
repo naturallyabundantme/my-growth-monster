@@ -268,8 +268,8 @@ const MyGrowthMonster = () => {
             <ArchitectureStack />
           </div>
 
-          {/* Key points — full width, single column */}
-          <ul className="mt-12 w-full divide-y divide-border/50 rounded-2xl border border-border/60 bg-card">
+          {/* Key points — one line across the full page width */}
+          <ul className="mt-12 flex w-full flex-wrap items-center justify-between gap-x-8 gap-y-3 rounded-2xl border border-border/60 bg-card px-6 py-4 md:flex-nowrap md:px-10">
             {[
               { icon: CalendarClock, label: "Built in months 1–3" },
               { icon: Users, label: "No extra staff needed" },
@@ -277,7 +277,7 @@ const MyGrowthMonster = () => {
             ].map(({ icon: Icon, label }) => (
               <li
                 key={label}
-                className="flex w-full items-center gap-3 px-6 py-4 text-base font-medium text-foreground md:px-8"
+                className="flex items-center gap-3 whitespace-nowrap text-base font-medium text-foreground"
               >
                 <Icon className="h-5 w-5 shrink-0 text-primary" />
                 {label}
