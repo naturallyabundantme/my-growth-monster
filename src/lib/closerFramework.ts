@@ -12,7 +12,7 @@ export interface InterestOption {
 /** The offer rungs, as survey options. Matches src/lib/offer.ts. */
 const OFFER_OPTIONS: InterestOption[] = [
   {
-    value: "Managed Follow-Up",
+    value: "Managed Growth Systems",
     hint: "A$2,997/mo for months 1–3, then A$1,997/mo. Strategy included, no extra staff needed.",
   },
   {
@@ -434,7 +434,7 @@ const OPPORTUNITY: Record<string, OpportunityPoint[]> = {
       id: "no-hire",
       headline: "Follow-up runs without a new hire.",
       promise:
-        "Managed Follow-Up: we build and run the follow-up system, so you don't have to hire, train or manage someone to do it.",
+        "Managed Growth Systems: we build and run the follow-up system, so you don't have to hire, train or manage someone to do it.",
       bridge: {
         before: "Hiring feels like the only way to stop leads slipping.",
         turn: "Then you're managing someone into a job nobody defined.",
@@ -493,13 +493,13 @@ export const CONCERNS: Concern[] = [
     id: "cost",
     label: "It's a big commitment right now",
     answer:
-      "Managed Follow-Up is A$2,997/mo for months 1–3, then A$1,997/mo. We'll show you the leak in your own numbers first: if one extra job a month wouldn't comfortably cover the fee, we'll point you to a smaller rung — the A$197/week Follow-Up Management, the A$997 paid audit or the A$167/mo app — rather than sell you up.",
+      "Managed Growth Systems is A$2,997/mo for months 1–3, then A$1,997/mo. We'll show you the leak in your own numbers first: if one extra job a month wouldn't comfortably cover the fee, we'll point you to a smaller rung — the A$197/week Follow-Up Management, the A$997 paid audit or the A$167/mo app — rather than sell you up.",
   },
   {
     id: "team",
     label: "We don't have the team or the time",
     answer:
-      "You don't need extra staff. With Managed Follow-Up we build the system and run it for you. Your side is approving the exact copy and offers and handling the real customer conversations.",
+      "You don't need extra staff. With Managed Growth Systems we build the system and run it for you. Your side is approving the exact copy and offers and handling the real customer conversations.",
   },
   {
     id: "agency",

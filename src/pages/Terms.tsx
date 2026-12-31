@@ -59,8 +59,8 @@ export const Terms = () => (
             </p>
             <p className="mt-3">
               The prices shown on this site are in Australian dollars with no
-              GST added. Managed Follow-Up is shown as A$2,997/mo for months
-              1–3, then A$1,997/mo; its term and cancellation details are
+              GST added. Managed Growth Systems is shown as A$2,997/mo for
+              months 1–3, then A$1,997/mo; its term and cancellation details are
               confirmed in that agreement. Ad spend is always separate and paid
               by you directly to the ad platform. Extra work is quoted before it
               starts. We don't guarantee results on any plan.

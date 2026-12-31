@@ -83,7 +83,7 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
     a: "Established service businesses that are fully booked, but enquiries slip through, quotes go quiet and everything still runs through the owner. It's not a fit if you can't take on extra work, want a results guarantee, or want Growth Monster's founder personally on daily delivery.",
   },
   {
-    q: "What exactly is Managed Follow-Up?",
+    q: "What exactly is Managed Growth Systems?",
     a: "We audit, design and build your follow-up system — pipeline, automations, follow-up and nurture — then manage it end to end and report back in plain numbers. Strategy is included. You don't need extra staff: your team handles the real customer conversations and approves the exact copy and offers.",
   },
   {
@@ -96,14 +96,14 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "Do I need a CRM for my small business?",
-    a: "If your enquiries live in your inbox, your phone and your head, that's usually where leads get lost, so yes. The Growth Monster App is A$167/mo with a 30-day trial, including custom onboarding and a website, if you want to run it yourself. With Managed Follow-Up, we set it up and run it for you.",
+    a: "If your enquiries live in your inbox, your phone and your head, that's usually where leads get lost, so yes. The Growth Monster App is A$167/mo with a 30-day trial, including custom onboarding and a website, if you want to run it yourself. With Managed Growth Systems, we set it up and run it for you.",
   },
   {
     q: "How much does it cost?",
-    a: "Managed Follow-Up is A$2,997/mo for months 1–3, then A$1,997/mo. Term and cancellation details are confirmed in writing before you start. Optional add-ons: Ads Management from A$100/week (14-day free trial), Ads Growth with a creative director at A$2,997/mo per platform for months 1–3 then A$1,997/mo, and Performance Coaching & Accountability at A$2,997/mo per member for months 1–3 then A$1,997/mo. All prices AUD with no GST added. Ad spend is separate and paid directly to Meta or Google.",
+    a: "Managed Growth Systems is A$2,997/mo for months 1–3, then A$1,997/mo. Term and cancellation details are confirmed in writing before you start. Optional add-ons: Ads Management from A$100/week (14-day free trial), Ads Growth with a creative director at A$2,997/mo per platform for months 1–3 then A$1,997/mo, and Performance Coaching & Accountability at A$2,997/mo per member for months 1–3 then A$1,997/mo. All prices AUD with no GST added. Ad spend is separate and paid directly to Meta or Google.",
   },
   {
-    q: "What's included in Managed Follow-Up?",
+    q: "What's included in Managed Growth Systems?",
     a: "Strategy; the audit, design and build of your follow-up system; end-to-end management of the pipeline, automations, follow-up and nurture; reporting; daily short content plus a weekly longer piece; and A$100/mo usage credits for SMS, AI and phone (not email or ad spend). Usage beyond that is pay-as-you-go at rates shown before you start. Not included: ad spend, ads management or coaching (those are add-ons), unlimited Josh time, and out-of-scope work, which is always quoted first.",
   },
   {
@@ -128,7 +128,7 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "What would it cost to hire this in-house instead?",
-    a: "A growth department needs four seats: a growth operator or manager (indicatively A$95k–A$130k), a media buyer or creative (A$80k–A$110k), an automation and CRM specialist (A$85k–A$115k) and a setter or closer (A$65k–A$85k plus commission). That's roughly A$325,000–A$440,000 a year before superannuation, recruitment fees, software and ramp — or indicatively A$61,000–A$104,000 a year remote from the Philippines, before you design the system and manage the team. Managed Follow-Up needs no extra staff.",
+    a: "A growth department needs four seats: a growth operator or manager (indicatively A$95k–A$130k), a media buyer or creative (A$80k–A$110k), an automation and CRM specialist (A$85k–A$115k) and a setter or closer (A$65k–A$85k plus commission). That's roughly A$325,000–A$440,000 a year before superannuation, recruitment fees, software and ramp — or indicatively A$61,000–A$104,000 a year remote from the Philippines, before you design the system and manage the team. Managed Growth Systems needs no extra staff.",
   },
   {
     q: "What is the online growth audit?",
@@ -136,7 +136,7 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "How do we get started?",
-    a: "Run the free online growth audit or book a Growth Audit call. We'll look at your numbers and tell you which rung fits — including whether Managed Follow-Up makes sense yet.",
+    a: "Run the free online growth audit or book a Growth Audit call. We'll look at your numbers and tell you which rung fits — including whether Managed Growth Systems makes sense yet.",
   },
 ];
 

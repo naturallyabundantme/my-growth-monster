@@ -37,6 +37,10 @@ export const CLIENT_LOGOS: ClientLogo[] = [
     alt: "Mi Co",
   },
   {
+    src: "https://assets.cdn.filesafe.space/lUf1CSM3REFIgrILaL01/media/674d11ae3956652676c93581.png",
+    alt: "Entice Digital Marketing",
+  },
+  {
     src: "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/776fb6ad-6f30-49a9-9b75-62737b8f449e.png",
     alt: "Ray White",
   },
@@ -53,6 +57,9 @@ export interface Testimonial {
   video?: { src: string; poster: string };
 }
 
+/* Mirrors the testimonials on growthmonster.app (31 Dec 2026), except
+   Cheyne Kilburn's review, which praises "Kushner" rather than Growth Monster
+   and was removed from Growth Monster proof on 17 Dec 2026. */
 export const TESTIMONIALS: Testimonial[] = [
   {
     name: "Anna Woodley",
@@ -61,17 +68,17 @@ export const TESTIMONIALS: Testimonial[] = [
     video: {
       src: "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447c12f95ed6eaf8d2b.mp4",
       poster:
-        "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66fc9cd946783e3a55966c89.png",
+        "https://vibe.filesafe.space/1797392340012962990/assets/3aa95071-9f25-44af-8bbb-eb27c83145fc.png",
     },
   },
   {
     name: "Santosh",
-    company: "Growth Partner client",
+    company: "Entrepreneur",
     initials: "SK",
     video: {
       src: "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447a3b05e73b2a129ef.mp4",
       poster:
-        "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/668784478f5b122d3bfb6841.png",
+        "https://vibe.filesafe.space/1797392340012962990/assets/578f0bc8-ac92-4e77-ae74-00be3d36b0c8.png",
     },
   },
   {
@@ -98,7 +105,7 @@ export const TESTIMONIALS: Testimonial[] = [
     video: {
       src: "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447789b902a06ab2882.mp4",
       poster:
-        "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447a3b05eb6baa129ee.png",
+        "https://vibe.filesafe.space/1797392340012962990/assets/ff1e7229-7120-4ed5-b5e2-3b2acb0ae19c.png",
     },
   },
   {
@@ -128,7 +135,8 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     name: "Lainie",
+    company: "Success Session",
     initials: "LA",
-    quote: "…Very informative and knowledgeable…",
+    quote: "Very informative and knowledgeable.",
   },
 ];

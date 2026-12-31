@@ -52,10 +52,42 @@ export const OFFER_TERMS_NOTE =
 export const OFFER = {
   headline: "Strategy & automation that sets founders free.",
   intro:
-    "Managed Follow-Up: we audit, design and build your follow-up system, then manage it end to end and report back. Strategy is included, and you don't need to hire anyone to run it. A$2,997/mo for months 1–3, then A$1,997/mo. Add ads or coaching when you're ready.",
+    "Managed Growth Systems: we audit, design and build your follow-up system, then manage it end to end and report back. Strategy is included, and you don't need to hire anyone to run it. A$2,997/mo for months 1–3, then A$1,997/mo. Add ads or coaching when you're ready.",
 
   core: {
-    name: "Managed Follow-Up",
+    name: "Managed Growth Systems",
+    promise:
+      "We build it. We run it. You get your evenings back — and you still approve every word.",
+    /** Plain-language summary of the core, grouped for easy reading. */
+    groups: [
+      {
+        title: "We build it",
+        when: "Months 1–3",
+        items: [
+          "Audit your numbers and find where enquiries slip away",
+          "Plan the strategy — it's included, never sold separately",
+          "Set up your pipeline, follow-up, nurture and booking",
+        ],
+      },
+      {
+        title: "We run it",
+        when: "Month 4 onwards",
+        items: [
+          "Keep every automation running and fix what breaks",
+          "Daily short content + a weekly longer piece",
+          "A$100/mo usage credits for SMS, AI & phone",
+        ],
+      },
+      {
+        title: "You stay in control",
+        when: "Every month",
+        items: [
+          "Plain-numbers report on what came in and what closed",
+          "Nothing goes public without your written approval",
+          "No extra staff needed on your side",
+        ],
+      },
+    ],
     prices: [
       {
         label: "Months 1–3 · Audit, design & build",
@@ -148,7 +180,7 @@ export const OFFER = {
 
   terms: [
     {
-      label: "Managed Follow-Up",
+      label: "Managed Growth Systems",
       note: "A$2,997/mo for months 1–3, then A$1,997/mo. Term and cancellation details are confirmed in writing before you start.",
     },
     {
@@ -212,7 +244,7 @@ export const OFFER = {
     },
     {
       step: "05",
-      label: "Managed Follow-Up",
+      label: "Managed Growth Systems",
       price: "A$2,997/mo → A$1,997/mo",
       note: "Done for you: strategy, build and management of your follow-up system.",
       highlight: true,
@@ -314,7 +346,7 @@ export const OFFER = {
   },
 
   managedVsHire: {
-    title: "Managed Follow-Up needs no extra staff",
+    title: "Managed Growth Systems needs no extra staff",
     body: "You don't have to hire, train or manage a growth team to get your follow-up fixed. We build the system and run it for you, and your team keeps doing the real customer conversations.",
     points: [
       "Strategy included. It's never sold separately.",
@@ -324,7 +356,7 @@ export const OFFER = {
     ],
   },
 
-  /** What Managed Follow-Up does, in order. */
+  /** What Managed Growth Systems does, in order. */
   stages: [
     { step: "01", title: "Audit", note: "Find the leak in your numbers" },
     { step: "02", title: "Design", note: "Plan the follow-up system" },

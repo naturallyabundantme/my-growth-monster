@@ -17,6 +17,8 @@ import { GrowthBottleneckAuditSection } from "@/components/mgm/GrowthBottleneckA
 import { AgentHandoffSection } from "@/components/mgm/AgentHandoff";
 import { BookingSectionWrapper } from "@/components/mgm/BookingSection";
 import { ClientProof } from "@/components/mgm/ClientProof";
+import { EmotionalClarity } from "@/components/mgm/EmotionalClarity";
+import { EnquiryLeakDiagram } from "@/components/mgm/EnquiryLeakDiagram";
 import { MY_GROWTH_MONSTER_FAQS, buildFaqSchema } from "@/lib/faqSchema";
 import { ORGANIZATION_SCHEMA, WEBSITE_SCHEMA } from "@/lib/siteSchema";
 import { OFFER } from "@/lib/offer";
@@ -136,9 +138,9 @@ const MyGrowthMonster = () => {
           {
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "My Growth Monster — Managed Follow-Up",
+            name: "My Growth Monster — Managed Growth Systems",
             serviceType:
-              "Managed follow-up system: strategy, build, management and reporting",
+              "Managed growth systems: strategy, build, management and reporting",
             provider: {
               "@type": "Organization",
               name: "Growth Monster",
@@ -157,7 +159,7 @@ const MyGrowthMonster = () => {
             offers: [
               {
                 "@type": "Offer",
-                name: "Managed Follow-Up — months 1–3",
+                name: "Managed Growth Systems — months 1–3",
                 description:
                   "Audit, design and build of your follow-up system, with strategy included.",
                 price: "2997",
@@ -165,7 +167,7 @@ const MyGrowthMonster = () => {
               },
               {
                 "@type": "Offer",
-                name: "Managed Follow-Up — month 4 onwards",
+                name: "Managed Growth Systems — month 4 onwards",
                 description:
                   "Management and reporting of your follow-up system. Term confirmed in writing before you start.",
                 price: "1997",
@@ -295,7 +297,7 @@ const MyGrowthMonster = () => {
               <ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-primary" />
               <span>
                 <strong className="font-semibold">Investment:</strong> Managed
-                Follow-Up is A$2,997/mo for months 1–3 (audit, design and
+                Growth Systems is A$2,997/mo for months 1–3 (audit, design and
                 build), then A$1,997/mo (manage and report). Strategy and
                 A$100/mo usage credits included. Term and cancellation details
                 are confirmed in writing before you start.
@@ -316,6 +318,9 @@ const MyGrowthMonster = () => {
           </div>
         </div>
       </section>
+
+      <EmotionalClarity />
+      <EnquiryLeakDiagram />
 
       {/* The shift */}
       <section className="py-16 md:py-24 border-b border-border/40">

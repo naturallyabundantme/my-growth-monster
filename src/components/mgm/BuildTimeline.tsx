@@ -5,7 +5,7 @@ interface Phase {
   title: string;
   copy: string;
   deliverables: string[];
-  /** An optional add-on, not part of Managed Follow-Up. */
+  /** An optional add-on, not part of Managed Growth Systems. */
   addOn?: boolean;
 }
 

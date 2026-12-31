@@ -390,7 +390,7 @@ const Roadmap = () => {
           </div>
 
           <h3 className="text-3xl md:text-4xl font-extrabold font-display text-foreground tracking-tight max-w-2xl mx-auto">
-            My Growth Monster — Managed Follow-Up
+            My Growth Monster — Managed Growth Systems
           </h3>
 
           <p className="text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
