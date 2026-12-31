@@ -36,9 +36,10 @@ All colors MUST be HSL.
     --input: 214.3 31.8% 91.4%;
     --ring: 105 85% 48%;
 
-    /* Deeper brand green for text on light backgrounds (readable contrast). */
-    --primary-text: 105 75% 26%;
-    --primary-text-soft: 105 70% 34%;
+    /* Brand green for text on light backgrounds: kept as light and vivid as the
+       brand green allows while still passing contrast on white. */
+    --primary-text: 105 85% 28%;
+    --primary-text-soft: 105 80% 34%;
 
     --radius: 0.75rem;
   }
@@ -113,8 +114,9 @@ All colors MUST be HSL.
 }
 
 /*
-  Readable green text: the bright brand green is kept for buttons, fills and
-  dark panels, but text on light backgrounds uses the deeper --primary-text.
+  Readable green text: buttons, fills and dark panels use the full brand green,
+  and text on light backgrounds uses --primary-text — the same vivid green,
+  nudged just dark enough to stay legible on white.
 */
 .text-primary,
 .text-primary\/70,
