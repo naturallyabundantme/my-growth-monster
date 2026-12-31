@@ -224,8 +224,8 @@ const MyGrowthMonster = () => {
                 free — a self-improving growth system with team training and
                 accountability built in. Months 1–3 we train your team, set the
                 strategy and build the system. From month 4 we manage the
-                automation, audit system performance and train your team to
-                work with our systems. You own your system.
+                automation, audit system performance and train your team to work
+                with our systems. You own your system.
               </p>
 
               {/* What you buy, how long it takes, what you end up with. */}
@@ -293,33 +293,34 @@ const MyGrowthMonster = () => {
                   everything
                 </span>
               </div>
-
-              <div className="mt-6 rounded-2xl border border-primary/25 bg-primary/5 p-4">
-                <p className="flex items-start gap-2.5 text-sm leading-relaxed text-foreground">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  <span>
-                    <strong className="font-semibold">
-                      No lock-in for the first 3 months.
-                    </strong>{" "}
-                    Change your mind anytime. After that it's a 12-month growth
-                    management commitment at A$1,997/mo, then month to month —
-                    cancel anytime with 30 days' notice. You own your system
-                    either way.
-                  </span>
-                </p>
-                <p className="mt-3 border-t border-primary/15 pt-3 text-sm leading-relaxed text-muted-foreground">
-                  <strong className="font-semibold text-foreground">
-                    Investment:
-                  </strong>{" "}
-                  A$2,997/mo for months 1–3 (team training, strategy and system
-                  build), then A$1,997/mo for automation management and
-                  performance auditing on a 12-month commitment, then month to
-                  month. Add-ons optional. Ad spend and usage billed separately.
-                </p>
-              </div>
             </div>
 
             <ArchitectureStack />
+          </div>
+
+          {/* Commitment + investment — full width, single column */}
+          <div className="mt-12 w-full rounded-2xl border border-primary/25 bg-primary/5 p-6 md:p-8">
+            <p className="flex items-start gap-3 text-base leading-relaxed text-foreground md:text-lg">
+              <ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-primary" />
+              <span>
+                <strong className="font-semibold">
+                  No lock-in for the first 3 months.
+                </strong>{" "}
+                Change your mind anytime. After that it's a 12-month growth
+                management commitment at A$1,997/mo, then month to month —
+                cancel anytime with 30 days' notice. You own your system either
+                way.
+              </span>
+            </p>
+            <p className="mt-4 border-t border-primary/15 pt-4 pl-8 text-base leading-relaxed text-muted-foreground">
+              <strong className="font-semibold text-foreground">
+                Investment:
+              </strong>{" "}
+              A$2,997/mo for months 1–3 (team training, strategy and system
+              build), then A$1,997/mo for automation management and performance
+              auditing on a 12-month commitment, then month to month. Add-ons
+              optional. Ad spend and usage billed separately.
+            </p>
           </div>
         </div>
       </section>
