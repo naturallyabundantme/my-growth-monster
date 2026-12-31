@@ -122,7 +122,7 @@ export const OFFER = {
     notIncluded: [
       "Ad spend",
       "Ads management or coaching (add-ons)",
-      "Unlimited Josh time",
+      "Unlimited one-to-one time with Growth Monster's founder",
       "Out-of-scope work (quoted first, no surprise invoices)",
     ],
     usageNote:

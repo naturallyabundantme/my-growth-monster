@@ -104,7 +104,7 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "What's included in Managed Growth Systems?",
-    a: "Strategy; the audit, design and build of your follow-up system; end-to-end management of the pipeline, automations, follow-up and nurture; reporting; daily short content plus a weekly longer piece; and A$100/mo usage credits for SMS, AI and phone (not email or ad spend). Usage beyond that is pay-as-you-go at rates shown before you start. Not included: ad spend, ads management or coaching (those are add-ons), unlimited Josh time, and out-of-scope work, which is always quoted first.",
+    a: "Strategy; the audit, design and build of your follow-up system; end-to-end management of the pipeline, automations, follow-up and nurture; reporting; daily short content plus a weekly longer piece; and A$100/mo usage credits for SMS, AI and phone (not email or ad spend). Usage beyond that is pay-as-you-go at rates shown before you start. Not included: ad spend, ads management or coaching (those are add-ons), unlimited one-to-one time with Growth Monster's founder, and out-of-scope work, which is always quoted first.",
   },
   {
     q: "How do the add-on terms work?",
