@@ -208,7 +208,8 @@ export const OfferBreakdown = () => {
                 {OFFER.addOns.map((addOn) => (
                   <div
                     key={addOn.name}
-                    className="rounded-2xl border border-border/50 bg-secondary/5 p-4"
+                    id={addOn.id}
+                    className="scroll-mt-24 rounded-2xl border border-border/50 bg-secondary/5 p-4 target:border-primary target:ring-2 target:ring-primary/30"
                   >
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                       <p className="font-semibold text-foreground">

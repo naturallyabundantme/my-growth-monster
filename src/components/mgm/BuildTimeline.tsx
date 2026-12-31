@@ -1,10 +1,16 @@
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
+
+interface Deliverable {
+  label: string;
+  /** Optional in-page link, e.g. to an add-on in the offer section. */
+  href?: string;
+}
 
 interface Phase {
   month: string;
   title: string;
   copy: string;
-  deliverables: string[];
+  deliverables: (string | Deliverable)[];
   /** An optional add-on, not part of Managed Growth Systems. */
   addOn?: boolean;
 }
@@ -43,7 +49,10 @@ const PHASES: Phase[] = [
     month: "When ready",
     title: "Add ads or coaching",
     copy: "Once follow-up stops leaking, add Ads Growth (per platform) or Performance Coaching & Accountability (per member). A$2,997/mo for months 1–3, then A$1,997/mo each.",
-    deliverables: ["Ads Growth", "Performance Coaching"],
+    deliverables: [
+      { label: "Ads Growth", href: "#add-on-ads-growth" },
+      { label: "Performance Coaching", href: "#add-on-performance-coaching" },
+    ],
     addOn: true,
   },
 ];
@@ -111,15 +120,27 @@ export const BuildTimeline = () => {
                     {phase.copy}
                   </p>
                   <ul className="flex flex-wrap gap-2">
-                    {phase.deliverables.map((d) => (
-                      <li
-                        key={d}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-secondary/5 px-3 py-1 text-xs font-medium text-foreground"
-                      >
-                        <Check className="h-3 w-3 text-primary" />
-                        {d}
-                      </li>
-                    ))}
+                    {phase.deliverables.map((raw) => {
+                      const d = typeof raw === "string" ? { label: raw } : raw;
+                      return (
+                        <li key={d.label}>
+                          {d.href ? (
+                            <a
+                              href={d.href}
+                              className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary underline-offset-4 transition-colors hover:bg-primary/20 hover:underline"
+                            >
+                              {d.label}
+                              <ArrowRight className="h-3 w-3" />
+                            </a>
+                          ) : (
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-secondary/5 px-3 py-1 text-xs font-medium text-foreground">
+                              <Check className="h-3 w-3 text-primary" />
+                              {d.label}
+                            </span>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </div>
