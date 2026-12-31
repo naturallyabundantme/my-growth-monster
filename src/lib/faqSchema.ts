@@ -80,7 +80,7 @@ export const GROWTH_AUDIT_FAQS: FaqItem[] = [
 export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   {
     q: "Who is My Growth Monster for?",
-    a: "Established service businesses that are fully booked, but enquiries slip through, quotes go quiet and everything still runs through the owner. It's not a fit if you can't take on extra work, want a results guarantee, or want Josh personally on daily delivery.",
+    a: "Established service businesses that are fully booked, but enquiries slip through, quotes go quiet and everything still runs through the owner. It's not a fit if you can't take on extra work, want a results guarantee, or want Growth Monster's founder personally on daily delivery.",
   },
   {
     q: "What exactly is Managed Follow-Up?",
