@@ -6,7 +6,9 @@ import {
   BookOpenCheck,
   Check,
   ChevronDown,
+  Compass,
   FileText,
+  Gauge,
   GraduationCap,
   Hammer,
   Layers,
@@ -220,54 +222,56 @@ export const OfferBreakdown = () => {
           </div>
         </div>
 
-        {/* Ladder in — full width, single column */}
+        {/* Where you are now — free self-audit + the growth stages page */}
         <div className="mt-8 w-full rounded-3xl border border-border/60 bg-card p-7 md:p-8">
           <div className="mb-5 flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
-              <Users className="h-5 w-5 text-primary" />
+              <Compass className="h-5 w-5 text-primary" />
             </div>
             <div>
               <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-                Ladder in
+                Start where you are
               </p>
               <h3 className="text-lg font-bold text-foreground">
-                Start where you are
+                Not sure which stage you're at?
               </h3>
             </div>
           </div>
 
-          <ol className="flex flex-col gap-3">
-            {OFFER.ladder.map((rung) => (
-              <li
-                key={rung.step}
-                className={`flex w-full items-start gap-4 rounded-2xl border px-5 py-4 ${
-                  rung.highlight
-                    ? "border-primary/40 bg-primary/5"
-                    : "border-border/50 bg-secondary/5"
-                }`}
-              >
-                <span className="mt-0.5 w-7 shrink-0 font-mono text-sm font-bold text-primary">
-                  {rung.step}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <p className="text-base font-semibold leading-tight text-foreground">
-                      {rung.label}
-                    </p>
-                    <p className="font-mono text-sm font-bold text-primary">
-                      {rung.price}
-                    </p>
-                  </div>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {rung.note}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-4 text-sm text-muted-foreground">
-            {OFFER.ladderNote}
-          </p>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <a
+              href="#growth-audit"
+              className="rounded-2xl border border-primary/40 bg-primary/5 p-5 transition-colors hover:bg-primary/10"
+            >
+              <p className="flex items-center gap-2 text-base font-semibold text-foreground">
+                <Gauge className="h-4 w-4 text-primary" /> Run the free
+                self-audit
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                Six questions, two minutes, no email. It names the leak in your
+                own numbers and the order we'd fix it in.
+              </p>
+              <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                Start the audit <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </a>
+            <a
+              href="/growth-stages"
+              className="rounded-2xl border border-border/60 bg-secondary/5 p-5 transition-colors hover:border-primary/40"
+            >
+              <p className="flex items-center gap-2 text-base font-semibold text-foreground">
+                <Compass className="h-4 w-4 text-primary" /> See the growth
+                stages
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                Every stage from the free self-audit to managed systems: the
+                pain at that stage, and the opportunity our services open up.
+              </p>
+              <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                Compare the stages <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </a>
+          </div>
         </div>
 
         {/* Terms */}

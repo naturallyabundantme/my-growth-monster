@@ -18,6 +18,7 @@ import Saas from "./pages/Saas";
 import IntroPricing from "./pages/IntroPricing";
 import GrowthPlan from "./pages/GrowthPlan";
 import ProcessPage from "./pages/Process";
+import GrowthStages from "./pages/GrowthStages";
 import MyGrowthMonster from "./pages/MyGrowthMonster";
 import NotFound from "./pages/NotFound";
 import Privacy from "./pages/Privacy";
@@ -67,6 +68,14 @@ const App = () => (
           <Route path="/saas" element={<Saas />} />
           <Route path="/intro-pricing" element={<IntroPricing />} />
           <Route path="/process" element={<ProcessPage />} />
+          <Route
+            path="/growth-stages"
+            element={
+              <Layout>
+                <GrowthStages />
+              </Layout>
+            }
+          />
           <Route
             path="/growth-plan"
             element={

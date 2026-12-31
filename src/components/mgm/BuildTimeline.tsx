@@ -20,7 +20,12 @@ const PHASES: Phase[] = [
     month: "Month 01",
     title: "Audit",
     copy: "We look at your enquiries, missed follow-ups, average job value and close rate, and show you the leak in your own numbers.",
-    deliverables: ["Follow-up audit", "Leak in your numbers", "Priorities"],
+    deliverables: [
+      "Follow-up audit",
+      "Leak in your numbers",
+      "Priorities",
+      { label: "Run the free self-audit", href: "#growth-audit" },
+    ],
   },
   {
     month: "Months 01–02",
