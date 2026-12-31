@@ -99,7 +99,7 @@ export const PaidAuditSection = () => {
             className="mt-8 rounded-full px-10 py-6 text-base font-semibold shadow-[0_0_30px_-5px_hsl(var(--primary))]"
           >
             <a href="#book-session">
-              Book &amp; pay for your A$997 audit
+              Book your A$997 audit
               <ArrowRight className="ml-2 h-4 w-4" />
             </a>
           </Button>
