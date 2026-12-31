@@ -16,7 +16,6 @@ import { ProcessInfographsSection } from "@/components/mgm/ProcessInfographs";
 import { GrowthBottleneckAuditSection } from "@/components/mgm/GrowthBottleneckAudit";
 import { PaidAuditSection } from "@/components/mgm/PaidAuditSection";
 import { AgentHandoffSection } from "@/components/mgm/AgentHandoff";
-import { BookingSectionWrapper } from "@/components/mgm/BookingSection";
 import { ClientProof } from "@/components/mgm/ClientProof";
 import { EmotionalClarity } from "@/components/mgm/EmotionalClarity";
 import { EnquiryLeakDiagram } from "@/components/mgm/EnquiryLeakDiagram";
@@ -266,9 +265,9 @@ const MyGrowthMonster = () => {
                   href={BOOKING_LINK}
                   className="font-semibold text-primary underline-offset-4 hover:underline"
                 >
-                  book a Growth Audit session
+                  book the A$997 Comprehensive Growth Audit
                 </a>{" "}
-                and we'll walk your bottleneck through with you.
+                and we'll find every leak for you.
               </p>
             </div>
 
@@ -429,7 +428,6 @@ const MyGrowthMonster = () => {
 
       <PaidAuditSection />
       <AgentHandoffSection />
-      <BookingSectionWrapper />
 
       <BuildTimeline />
       <OfferBreakdown />

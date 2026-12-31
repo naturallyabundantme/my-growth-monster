@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import Index from "./pages/Index";
 import RoadmapOptin from "./pages/RoadmapOptin";
@@ -13,7 +13,6 @@ import AdAuditOptin from "./pages/AdAuditOptin";
 import AdAudit from "./pages/AdAudit";
 import FunnelAuditOptin from "./pages/FunnelAuditOptin";
 import FunnelAudit from "./pages/FunnelAudit";
-import GrowthAudit from "./pages/GrowthAudit";
 import CustomWebsite from "./pages/CustomWebsite";
 import Saas from "./pages/Saas";
 import IntroPricing from "./pages/IntroPricing";
@@ -60,7 +59,10 @@ const App = () => (
           <Route path="/ad-audit" element={<AdAudit />} />
           <Route path="/funnel-audit-optin" element={<FunnelAuditOptin />} />
           <Route path="/funnel-audit" element={<FunnelAudit />} />
-          <Route path="/growth-audit" element={<GrowthAudit />} />
+          <Route
+            path="/growth-audit"
+            element={<Navigate to="/#book-session" replace />}
+          />
           <Route path="/custom-website" element={<CustomWebsite />} />
           <Route path="/saas" element={<Saas />} />
           <Route path="/intro-pricing" element={<IntroPricing />} />

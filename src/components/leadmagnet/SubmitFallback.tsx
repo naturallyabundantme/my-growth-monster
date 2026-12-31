@@ -39,7 +39,7 @@ export const SubmitFallback = ({
         href="/#book-session"
         className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
       >
-        <CalendarClock className="h-3.5 w-3.5" /> Book a Growth Audit session
+        <CalendarClock className="h-3.5 w-3.5" /> Book the A$997 Growth Audit
       </a>
     </div>
   </div>

@@ -54,29 +54,6 @@ export const HOME_FAQS: FaqItem[] = [
   },
 ];
 
-export const GROWTH_AUDIT_FAQS: FaqItem[] = [
-  {
-    q: "Is the Growth Audit session really free?",
-    a: "Yes — the Growth Audit is completely free with no obligation. We diagnose your funnel and give you a prioritised plan. If it makes sense to work together afterwards, we'll discuss it. If not, you keep the plan.",
-  },
-  {
-    q: "How long does the Growth Audit session take?",
-    a: "The session runs for about 1 hour. We use every minute to review your funnel from click to close and identify your biggest growth leaks.",
-  },
-  {
-    q: "What do I need to prepare for the Growth Audit?",
-    a: "Just bring your numbers — ad spend, leads, bookings, and closes if you have them. After booking you'll get a short intake form so we can review your business before we meet.",
-  },
-  {
-    q: "What if I don't have much data yet?",
-    a: "That's fine. The audit is just as valuable for newer businesses — we'll help you set up the right tracking and benchmarks from day one so you build on a solid foundation.",
-  },
-  {
-    q: "Will I get a written plan from the Growth Audit?",
-    a: "Yes. You'll walk away with a prioritised fix-first list and a click-to-close funnel map, so you know exactly what to change and in what order.",
-  },
-];
-
 export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   {
     q: "Who is My Growth Monster for?",
@@ -136,7 +113,7 @@ export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   },
   {
     q: "How do we get started?",
-    a: "Run the free online growth audit or book a Growth Audit call. We'll look at your numbers and tell you which rung fits — including whether Managed Growth Systems makes sense yet.",
+    a: "Run the free self-audit on this site, or book the A$997 Comprehensive Growth Audit and we'll go through your real accounts and numbers. The audit fee is credited to Managed Growth Systems month 1 if you start within 30 days of the report.",
   },
 ];
 

@@ -18,7 +18,7 @@ export const PaidAuditBooking = () => {
 
   return (
     <div
-      id="paid-audit-booking"
+      id="book-session"
       className="mt-10 scroll-mt-24 overflow-hidden rounded-3xl border border-border/60 bg-card p-2 md:p-4"
     >
       <iframe
