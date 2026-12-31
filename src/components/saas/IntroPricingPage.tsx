@@ -158,9 +158,7 @@ const SaaSPage = () => (
                   </span>
                   <span className="text-muted-foreground">/month</span>
                 </div>
-                <p className="text-sm text-muted-foreground">
-                  No GST added
-                </p>
+                <p className="text-sm text-muted-foreground">No GST added</p>
               </div>
               <ul className="flex-1 space-y-3 px-8">
                 {plan.features.map((f) => (

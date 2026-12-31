@@ -52,8 +52,8 @@ export const Terms = () => (
             </h2>
             <p>
               The scope, fees, payment schedule and deliverables for Managed
-              Follow-Up and any add-ons are set out in a separate
-              written agreement signed by you and us. Where these terms and that
+              Follow-Up and any add-ons are set out in a separate written
+              agreement signed by you and us. Where these terms and that
               agreement conflict, the signed agreement prevails. Nothing on this
               website is an offer capable of acceptance on its own.
             </p>
@@ -62,8 +62,8 @@ export const Terms = () => (
               GST added. Managed Follow-Up is shown as A$2,997/mo for months
               1–3, then A$1,997/mo; its term and cancellation details are
               confirmed in that agreement. Ad spend is always separate and paid
-              by you directly to the ad platform. Extra work is quoted before
-              it starts. We don't guarantee results on any plan.
+              by you directly to the ad platform. Extra work is quoted before it
+              starts. We don't guarantee results on any plan.
             </p>
           </section>
 

@@ -264,7 +264,7 @@ const MyGrowthMonster = () => {
                 and we'll walk your bottleneck through with you.
               </p>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground font-medium">
+              <div className="flex flex-col items-start gap-2 text-sm text-muted-foreground font-medium">
                 <span className="flex items-center gap-1.5">
                   <CalendarClock className="h-4 w-4 text-primary" /> Built in
                   months 1–3
@@ -298,7 +298,10 @@ const MyGrowthMonster = () => {
             <p className="mt-4 border-t border-primary/15 pt-4 pl-8 text-base leading-relaxed text-muted-foreground">
               Not ready for done-for-you? Start with the free self-audit, the
               app from A$167/mo, or a{" "}
-              <a href="#offer" className="font-semibold text-primary hover:underline">
+              <a
+                href="#offer"
+                className="font-semibold text-primary hover:underline"
+              >
                 smaller rung
               </a>
               . All prices AUD, no GST added. Ad spend is separate and paid by
@@ -430,8 +433,8 @@ const MyGrowthMonster = () => {
               Frequently asked questions
             </h2>
             <p className="text-lg text-muted-foreground">
-              Straight answers about what's included, what it costs and how
-              the terms work.
+              Straight answers about what's included, what it costs and how the
+              terms work.
             </p>
           </div>
           <Accordion type="single" collapsible className="w-full space-y-4">
@@ -475,8 +478,8 @@ const MyGrowthMonster = () => {
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-6">
             A few quick questions — details last — and we'll send your growth
-            plan, mapped to what the audit found, with the order we'd fix
-            things in and the rung that fits. No obligation.
+            plan, mapped to what the audit found, with the order we'd fix things
+            in and the rung that fits. No obligation.
           </p>
           <div className="mb-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">

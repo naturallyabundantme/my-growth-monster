@@ -80,7 +80,8 @@ const CustomWebsite = () => {
             <span className="inline-flex items-center rounded-full bg-primary px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-primary-foreground">
               Included
             </span>
-            A custom website comes with the Growth Monster App — A$167/mo, 30-day trial.
+            A custom website comes with the Growth Monster App — A$167/mo,
+            30-day trial.
           </span>
         </div>
 
@@ -102,9 +103,8 @@ const CustomWebsite = () => {
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed">
               Stop settling for a template that looks like everyone else's.
               Start the Growth Monster App and we'll design, build and launch a
-              custom website for your business — fully branded,
-              mobile-friendly and built to convert. A$167/mo with a 30-day
-              trial, no GST added.
+              custom website for your business — fully branded, mobile-friendly
+              and built to convert. A$167/mo with a 30-day trial, no GST added.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button
@@ -128,7 +128,8 @@ const CustomWebsite = () => {
             </div>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground font-medium">
               <span className="flex items-center gap-1.5">
-                <CreditCard className="h-4 w-4 text-primary" /> A$167/mo · 30-day trial
+                <CreditCard className="h-4 w-4 text-primary" /> A$167/mo ·
+                30-day trial
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-primary/50"></span>
               <span className="flex items-center gap-1.5">
