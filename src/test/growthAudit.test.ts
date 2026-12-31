@@ -29,7 +29,9 @@ describe("computeAuditResult", () => {
     expect(result.hasBottleneck).toBe(false);
     // still names the thinnest layer as the scaling focus
     expect(result.bottleneckId).toBe("team");
-    expect(result.bottleneckPhase).toBe("Month 02 · Hire & train your team");
+    expect(result.bottleneckPhase).toBe(
+      "Add-on · Performance Coaching & Accountability",
+    );
   });
 
   it("names the weakest layer as the bottleneck when it is genuinely broken", () => {
@@ -43,7 +45,7 @@ describe("computeAuditResult", () => {
     expect(result.bottleneckTitle).toBe(
       "Leads are going cold before they convert",
     );
-    expect(result.bottleneckPhase).toBe("Month 05 · Automate & optimize");
+    expect(result.bottleneckPhase).toBe("Month 04+ · Manage & report");
     expect(result.fixes).toHaveLength(3);
   });
 

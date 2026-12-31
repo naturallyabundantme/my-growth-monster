@@ -38,8 +38,8 @@ const CustomWebsite = () => {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col selection:bg-primary/20">
       <SEOHead
-        title="Free Custom Website With Any Subscription — From $7/m | Growth Monster"
-        description="Get a free custom website when you start any Growth Monster subscription. Fully built, mobile-friendly and conversion-ready — starting at only $7/m."
+        title="Custom Website Included With the Growth Monster App | Growth Monster"
+        description="Your custom website is included with the Growth Monster App — A$167/mo with a 30-day trial. Fully built, mobile-friendly and conversion-ready."
         canonical="/custom-website"
         ogImage="https://vibe.filesafe.space/1797406855886078559/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
       />
@@ -78,9 +78,9 @@ const CustomWebsite = () => {
         <div className="w-full border-b border-border/40 bg-secondary/5 text-center py-2.5 px-4">
           <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
             <span className="inline-flex items-center rounded-full bg-primary px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-primary-foreground">
-              Limited Offer
+              Included
             </span>
-            A free custom website with any subscription — starting at only $7/m.
+            A custom website comes with the Growth Monster App — A$167/mo, 30-day trial.
           </span>
         </div>
 
@@ -90,20 +90,21 @@ const CustomWebsite = () => {
           <div className="container relative mx-auto px-4 text-center z-10 max-w-4xl">
             <div className="inline-flex items-center justify-center px-4 py-1.5 mb-6 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
               <Globe className="w-4 h-4 mr-2" />
-              Free Custom Website With Any Subscription
+              Custom Website Included With the App
             </div>
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold max-w-4xl mx-auto leading-tight mb-8 tracking-tight text-foreground">
               Get A{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-                Free Custom Website
+                Custom Website
               </span>{" "}
-              With Any Subscription
+              With the Growth Monster App
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed">
               Stop settling for a template that looks like everyone else's.
-              Start any Growth Monster subscription and we'll design, build and
-              launch a custom website for your business — fully branded,
-              mobile-friendly and built to convert. Plans start at only $7/m.
+              Start the Growth Monster App and we'll design, build and launch a
+              custom website for your business — fully branded,
+              mobile-friendly and built to convert. A$167/mo with a 30-day
+              trial, no GST added.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button
@@ -127,7 +128,7 @@ const CustomWebsite = () => {
             </div>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground font-medium">
               <span className="flex items-center gap-1.5">
-                <CreditCard className="h-4 w-4 text-primary" /> From Only $7/m
+                <CreditCard className="h-4 w-4 text-primary" /> A$167/mo · 30-day trial
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-primary/50"></span>
               <span className="flex items-center gap-1.5">
@@ -282,8 +283,8 @@ const CustomWebsite = () => {
                 {
                   icon: ClipboardList,
                   step: "Step 1",
-                  title: "Pick Your Subscription",
-                  desc: "Choose any Growth Monster subscription — plans start at only $7/m. Every tier includes your free custom website build.",
+                  title: "Start the App",
+                  desc: "Start the Growth Monster App — A$167/mo with a 30-day trial. Your custom website build is included.",
                 },
                 {
                   icon: Sparkles,
@@ -327,24 +328,22 @@ const CustomWebsite = () => {
             <div className="relative text-center rounded-3xl border-2 border-primary bg-card p-10 md:p-14 shadow-2xl">
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_0%,hsl(var(--primary)/0.1),transparent)] rounded-3xl pointer-events-none"></div>
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wider px-5 py-1 rounded-full whitespace-nowrap z-20">
-                Free Custom Website
+                Custom Website Included
               </div>
               <div className="relative z-10">
                 <h3 className="text-2xl md:text-3xl font-bold mb-3 text-foreground">
-                  Free Custom Website — With Any Subscription
+                  Custom Website — Included With the App
                 </h3>
                 <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
                   A fully custom, conversion-ready website designed and built by
-                  our team — yours free when you start any subscription. Plans
-                  start at only $7/m.
+                  our team — included when you start the Growth Monster App.
                 </p>
                 <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 border border-primary/20 px-4 py-2 mb-8 text-sm text-foreground">
                   <CreditCard className="h-4 w-4 text-primary" />
-                  From only{" "}
                   <strong className="text-foreground font-semibold">
-                    $7/m
+                    A$167/mo
                   </strong>{" "}
-                  · Website build included
+                  · 30-day trial · Website build included
                 </div>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                   <Button
@@ -395,13 +394,13 @@ const CustomWebsite = () => {
               {[
                 {
                   icon: CreditCard,
-                  q: "Is the website really free?",
-                  a: "Yes — the design and build of your custom website is included at no extra cost with any Growth Monster subscription. Subscriptions start at only $7/m, and your website build is part of the package.",
+                  q: "Is the website included?",
+                  a: "Yes — the design and build of your custom website is included with the Growth Monster App at A$167/mo (30-day trial, no GST added).",
                 },
                 {
                   icon: Globe,
                   q: "What do I need to qualify?",
-                  a: "Just an active Growth Monster subscription at any tier. Whether you're on the entry plan or a full growth package, your free custom website build is included.",
+                  a: "An active Growth Monster App subscription (A$167/mo, or A$197/mo with weekly group coaching). The starter plans don't include a website build.",
                 },
                 {
                   icon: CalendarClock,
@@ -445,7 +444,7 @@ const CustomWebsite = () => {
           <div className="container relative mx-auto px-4 text-center z-10 max-w-3xl">
             <div className="inline-flex items-center justify-center px-4 py-1.5 mb-6 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
               <Sparkles className="w-4 h-4 mr-2" />
-              Free Custom Website · From Only $7/m
+              Custom Website · Included With the App
             </div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight text-foreground">
               A Website That Works As Hard As{" "}

@@ -10,11 +10,12 @@ export const Charity = () => {
             <Heart className="w-4 h-4 mr-2" /> Growth For Good
           </div>
           <h2 className="text-2xl md:text-3xl font-bold mb-3 tracking-tight text-foreground">
-            Free Software for Registered Charities
+            Free CRM for Registered Charities
           </h2>
           <p className="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Every registered charity gets our complete CRM & Automation platform
-            — free, including onboarding and support.
+            Registered charities can apply for a free CRM account with
+            automations through growthmonster.org. Eligibility and terms are
+            confirmed when you apply.
           </p>
         </div>
 

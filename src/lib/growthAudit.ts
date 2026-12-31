@@ -13,12 +13,12 @@ import {
    Each layer carries the phase of the program where it gets fixed, so the audit
    result always points at a real step in our process. */
 export const PROGRAM_PHASES = {
-  audit: "Month 01 · Audit & architecture",
-  team: "Month 02 · Hire & train your team",
-  foundation: "Month 03 · Foundation build",
-  acquisition: "Month 04+ · Acquisition live",
-  optimize: "Ongoing · Automate & optimize",
-  handover: "When ready · Handover & operate",
+  audit: "Month 01 · Audit",
+  team: "Add-on · Performance Coaching & Accountability",
+  foundation: "Months 01–03 · Design & build",
+  acquisition: "Add-on · Ads Management or Ads Growth",
+  optimize: "Month 04+ · Manage & report",
+  handover: "Month 04+ · Manage & report",
 } as const;
 
 export type ProgramPhase = keyof typeof PROGRAM_PHASES;

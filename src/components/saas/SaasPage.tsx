@@ -263,32 +263,27 @@ const SaaSPage = () => (
           <div className="mx-auto grid max-w-4xl grid-cols-1 items-stretch gap-8 md:grid-cols-2">
             <div className="relative flex flex-col rounded-2xl border border-border/50 bg-card p-8 shadow-sm transition-all hover:shadow-lg">
               <h3 className="text-2xl font-bold text-foreground">
-                Professional
+                Growth Monster App
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                Perfect for agents getting started. Full feature access.
+                You or your team run it. We set it up and support you.
               </p>
               <div className="mt-6 flex items-baseline gap-2">
                 <span className="text-4xl font-black text-foreground">
-                  $167
+                  A$167
                 </span>
                 <span className="text-muted-foreground">/month</span>
               </div>
               <p className="text-sm font-medium text-muted-foreground">
-                or $1670/year
+                30-day trial · No GST added
               </p>
               <ul className="mt-6 flex-1 space-y-3">
                 {[
-                  "10,000 Contacts & 10 Users",
-                  "Online Bookings & Pipelines",
-                  "Social Media Calendar",
-                  "Website Builder",
-                  "Nurture & Close Leads",
-                  "Unlimited Websites & Automations",
-                  "Account Setup Call (Value $997)",
-                  "Learning Hub ($5,000 Value)",
-                  "Support Portal ($997 Value)",
-                  "Resource Library ($997 Value)",
+                  "The Growth Monster App",
+                  "Account setup & custom onboarding",
+                  "Your website",
+                  "Support portal",
+                  "Free Growth Portal: training, templates & SOPs",
                 ].map((f) => (
                   <li key={f} className="flex items-start gap-2 text-sm">
                     <CircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
@@ -301,35 +296,36 @@ const SaaSPage = () => (
                 variant="outline"
                 className="mt-8 w-full rounded-full border-primary/20 py-6 font-bold hover:bg-primary/10 hover:text-primary"
               >
-                <a href={PRICING_LINK}>Sign Up - 30 Day Free Trial</a>
+                <a href={PRICING_LINK}>Start 30-day trial</a>
               </Button>
             </div>
 
             <div className="relative flex flex-col rounded-2xl border-2 border-primary bg-card p-8 shadow-2xl shadow-primary/10">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-primary px-4 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground">
-                Most Popular
+                With coaching
               </div>
-              <h3 className="text-2xl font-bold text-foreground">Expert</h3>
+              <h3 className="text-2xl font-bold text-foreground">
+                App + weekly group coaching
+              </h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                For established teams and high-volume growth.
+                Teaching, priorities and accountability every week.
               </p>
               <div className="mt-6 flex items-baseline gap-2">
                 <span className="text-4xl font-black text-foreground">
-                  $197
+                  A$197
                 </span>
                 <span className="text-muted-foreground">/month</span>
               </div>
               <p className="text-sm font-medium text-muted-foreground">
-                or $1970/year
+                30-day trial · No GST added
               </p>
               <ul className="mt-6 flex-1 space-y-3">
                 {[
-                  "Everything in Professional +",
-                  "Unlimited Contacts & Users",
-                  "Priority Support",
-                  "Lowest Pay-Per-Use Rates",
-                  "Success Consultant Access",
-                  "Marketing & Sales SOPs",
+                  "Everything in the Growth Monster App +",
+                  "Weekly group coaching call, led by our manager",
+                  "Josh joins monthly as a guest",
+                  "Monthly performance audit",
+                  "Questions answered through the portal",
                 ].map((f) => (
                   <li key={f} className="flex items-start gap-2 text-sm">
                     <CircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
@@ -341,7 +337,7 @@ const SaaSPage = () => (
                 asChild
                 className="mt-8 w-full rounded-full py-6 font-bold shadow-lg shadow-primary/25"
               >
-                <a href={PRICING_LINK}>Sign Up - 30 Day Free Trial</a>
+                <a href={PRICING_LINK}>Start 30-day trial</a>
               </Button>
             </div>
           </div>

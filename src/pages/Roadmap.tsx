@@ -386,19 +386,18 @@ const Roadmap = () => {
         <section className="rounded-3xl border border-primary/40 bg-gradient-to-b from-card via-card to-background p-8 md:p-12 text-center space-y-5 relative overflow-hidden shadow-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
-            Want us to build this with you, in-house?
+            Want us to build and run this for you?
           </div>
 
           <h3 className="text-3xl md:text-4xl font-extrabold font-display text-foreground tracking-tight max-w-2xl mx-auto">
-            My Growth Monster — We Build Your Self-Improving Growth Machine With
-            You
+            My Growth Monster — Managed Follow-Up
           </h3>
 
           <p className="text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            A managed click-to-close system: months 1–3 we install it in your
-            accounts — strategy, software, systems and SOPs — and teach your
-            team to run everything. From month 4 we run it with you and stay on.
-            No lock-in, you own your system.
+            Months 1–3 we audit, design and build your follow-up system in your
+            accounts (A$2,997/mo). From month 4 we manage it and report back
+            (A$1,997/mo). Strategy included, no extra staff needed. All prices
+            AUD, no GST added.
           </p>
 
           <div className="pt-2">

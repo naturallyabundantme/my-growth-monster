@@ -124,7 +124,7 @@ export const InHouseCost = () => {
             </p>
           </div>
 
-          {/* Fair use */}
+          {/* Managed vs hiring */}
           <div className="flex flex-col rounded-3xl border-2 border-primary bg-card p-7 shadow-2xl md:p-8 lg:col-span-2">
             <div className="mb-5 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
@@ -132,20 +132,20 @@ export const InHouseCost = () => {
               </div>
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-                  Fair use policy
+                  The alternative
                 </p>
                 <h3 className="text-lg font-bold text-foreground">
-                  {OFFER.fairUse.title}
+                  {OFFER.managedVsHire.title}
                 </h3>
               </div>
             </div>
 
             <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
-              {OFFER.fairUse.body}
+              {OFFER.managedVsHire.body}
             </p>
 
             <ul className="mb-7 space-y-2.5">
-              {OFFER.fairUse.points.map((p) => (
+              {OFFER.managedVsHire.points.map((p) => (
                 <li key={p} className="flex items-start gap-2.5 text-sm">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                   <span className="leading-relaxed text-foreground">{p}</span>

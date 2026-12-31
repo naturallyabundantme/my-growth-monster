@@ -80,67 +80,51 @@ export const GROWTH_AUDIT_FAQS: FaqItem[] = [
 export const MY_GROWTH_MONSTER_FAQS: FaqItem[] = [
   {
     q: "Who is My Growth Monster for?",
-    a: "Service-based business owners — trades, clinics, professional services, agencies and similar — who have outgrown word of mouth and want strategy and automation that set them free, instead of more hustle. It works whether you already have a team or are about to hire one: months 1–3 we train your team, set the strategy and build the system, then we manage the automation and audit its performance.",
+    a: "Established service businesses that are fully booked, but enquiries slip through, quotes go quiet and everything still runs through the owner. It's not a fit if you can't take on extra work, want a results guarantee, or want Josh personally on daily delivery.",
   },
   {
-    q: "What exactly is My Growth Monster?",
-    a: "The strategy and automation that sets founders free — a self-improving growth system with team training and accountability built in. Months 1–3 we train your team, set the strategy and build the system: tracking, CRM, follow-up, nurture and booking pipeline, plus the reporting your team works from. From month 4 we manage the automation, audit system performance and provide ongoing training support and guidance. Want to run everything in-house? That's our Enterprise add-on — contact us for details.",
-  },
-  {
-    q: "What are the two pathways?",
-    a: "Every growth system goes through four stages: design, build, run and improve. Option 1 — we manage your growth systems: we set the strategy, build the system and train your team in months 1–3, then manage the automation, audit performance and train your team to work with our systems (A$2,997/mo for months 1–3, then A$1,997/mo). Option 2 — run everything in-house (Enterprise add-on): we design and build it, then hire, train and certify your team to run and improve it in-house, and stay on as accountability coaches. Enterprise is scoped to your business, so contact us for more information.",
-  },
-  {
-    q: "What happens in the first 3 months?",
-    a: "Team training, strategy and the system build. We audit your funnel and set the growth strategy, build the foundation — tracking, CRM, pipelines, automations and attribution — take acquisition live, and train your team on all of it from day one. From month 4 we manage the automation, audit system performance and keep supporting your team. Hiring and certifying new team members is part of the separate Enterprise add-on.",
-  },
-  {
-    q: "Do you hire and train our team?",
-    a: "Training your existing team is part of the core offer: hands-on team training in months 1–3, then from month 4 (A$1,997/mo) we train your team to work with our systems, with ongoing training support and guidance (2 hours a month). Want to run everything in-house? Hiring, onboarding and certifying your team, and handing management over to them, is our Enterprise add-on — contact us for more information.",
+    q: "What exactly is Managed Follow-Up?",
+    a: "We audit, design and build your follow-up system — pipeline, automations, follow-up and nurture — then manage it end to end and report back in plain numbers. Strategy is included. You don't need extra staff: your team handles the real customer conversations and approves the exact copy and offers.",
   },
   {
     q: "How much does it cost?",
-    a: "Core — Click-to-Close Managed System: A$2,997/mo for the first three months while we install it, with no lock-in — change your mind anytime. From month 4 it's A$1,997/mo on a 12-month growth management commitment, and from month 16 it stays at A$1,997/mo month to month. Cancel anytime with 30 days' notice. Optional add-ons for core clients: Advanced Strategy from +A$1,000/mo, Lead-Flow +A$2,000/mo once follow-up is fixed. Max stack is A$4,997/mo, plus ad spend and usage. Running everything in-house is our Enterprise add-on, quoted on request — contact us for details. Software only is A$167/mo with account setup and a custom website, or A$197/mo with a monthly group coaching session added.",
+    a: "Managed Follow-Up is A$2,997/mo for months 1–3, then A$1,997/mo. Term and cancellation details are confirmed in writing before you start. Optional add-ons: Ads Management from A$100/week (14-day free trial), Ads Growth with a creative director at A$2,997/mo per platform for months 1–3 then A$1,997/mo, and Performance Coaching & Accountability at A$2,997/mo per member for months 1–3 then A$1,997/mo. All prices AUD with no GST added. Ad spend is separate and paid directly to Meta or Google.",
   },
   {
-    q: "What's included in the core offer?",
-    a: "Months 1–3: growth strategy and system architecture, the system build (CRM, follow-up, nurture and booking pipeline) and team training. From month 4: automation management, system performance auditing, a monthly team check-in and accountability, and ongoing training support and guidance (2 hours a month). Throughout: step-by-step process instructions with SOPs and templates, the learning hub for your team, continual support, standard reporting and the Growth Monster App. Usage is capped and included to the cap, then rebilled.",
+    q: "What's included in Managed Follow-Up?",
+    a: "Strategy; the audit, design and build of your follow-up system; end-to-end management of the pipeline, automations, follow-up and nurture; reporting; daily short content plus a weekly longer piece; and A$100/mo usage credits for SMS, AI and phone (not email or ad spend). Usage beyond that is pay-as-you-go at rates shown before you start. Not included: ad spend, ads management or coaching (those are add-ons), unlimited Josh time, and out-of-scope work, which is always quoted first.",
   },
   {
-    q: "Do we get instructions, SOPs and training for our team?",
-    a: "Yes — it's built into the core offer. Every process we install comes with step-by-step instructions, written SOPs and templates (call scripts, email and SMS templates, offer frameworks, reporting), plus a learning hub where your team works through recorded walkthroughs and short lessons at their own pace. We're available continually to support you and your team — questions between sessions, blockers, and the monthly team check-in — so nothing stalls waiting for an answer.",
+    q: "How do the add-on terms work?",
+    a: "Ads Growth and Performance Coaching are month to month for months 1–3 at A$2,997/mo, then A$1,997/mo on a 12-month commitment, then month to month. Each platform or member runs on its own clock from its start date. Ads Management at A$100/week has a 14-day free trial ($0 until day 14), then runs weekly with no lock-in and 7 days' written notice.",
   },
   {
-    q: "Is there a lock-in?",
-    a: "The first three months are no lock-in — change your mind anytime. From month 4 it's a 12-month growth management commitment at A$1,997/mo, and from month 16 it stays at A$1,997/mo month to month, cancellable anytime with 30 days' notice. You own your system throughout — accounts, data, pipelines, SOPs and training library. Terms apply and are shared in writing before you start.",
+    q: "What if I'm not ready for done-for-you?",
+    a: "Start lower on the ladder. The self-audit and Growth Portal are free. The Growth Monster App is A$167/mo with a 30-day trial (app, support portal, custom onboarding and website). A$197/mo adds a weekly group coaching call led by our manager, with Josh joining monthly as a guest, and a monthly performance audit. A paid audit is A$997 once and is credited to Managed month 1 if you start within 30 days of the report. Follow-Up Management and CRO Audit & Testing are A$197/week each.",
   },
   {
-    q: "What happens after month 3?",
-    a: "From month 4 we manage the automation, audit system performance every month and provide ongoing training support and guidance, with a monthly team check-in and accountability — on a 12-month commitment at A$1,997/mo. After that it stays at A$1,997/mo month to month, cancellable with 30 days' notice. You can add Advanced Strategy — a 1-1 growth session with your operations manager — or Lead-Flow once the core is working.",
+    q: "Do you guarantee results?",
+    a: "No. We don't offer a results guarantee on any plan. We show you the leak in your own numbers first, and if one extra job a month wouldn't comfortably cover the fee, we'll point you to a smaller rung instead.",
+  },
+  {
+    q: "Is GST added?",
+    a: "No. All prices are in Australian dollars and no GST is added — the price shown is the total charged.",
   },
   {
     q: "Do I own the system?",
-    a: "Yes. Everything we build lives in your accounts and belongs to you — pipelines, automations, data, SOPs and training library. You're never renting your growth.",
+    a: "Yes. Everything we build lives in your accounts — pipelines, automations and data. For ads, you own the ad account, Page, pixel, audiences and the materials you supply.",
   },
   {
     q: "What would it cost to hire this in-house instead?",
-    a: "A growth machine needs four seats: a growth operator or manager (indicatively A$95k–A$130k), a media buyer or creative (A$80k–A$110k), an automation and CRM specialist (A$85k–A$115k) and a setter or closer (A$65k–A$85k plus commission). That's roughly A$325,000–A$440,000 a year before superannuation, recruitment fees, software and 3–6 months of ramp. Hiring the same four seats remotely from the Philippines costs indicatively A$61,000–A$104,000 a year — cheaper on paper, but you still design the system, write the SOPs, hire, train and manage performance across a time zone. With the managed system you still build that team, on-shore or remote, but you don't need to hire a senior growth lead to design it: we install the system first, then you hire into it.",
-  },
-  {
-    q: "Do you manage it forever, or do we take it in-house?",
-    a: "Either. We can keep running the system with you, or move it in-house through our Enterprise add-on — a separate add-on scoped to your team, so contact us for details. Under our fair use policy the managed service is a bridge, not a permanent outsourced department: once your team is certified and running the machine, management comes in-house and we stay on as your accountability coaches, performance educators and strategic advisors — advising, training and holding the standard, not doing the work for you. The handover point is agreed in writing before you start — it's set by your team's certification, not a calendar date.",
+    a: "A growth department needs four seats: a growth operator or manager (indicatively A$95k–A$130k), a media buyer or creative (A$80k–A$110k), an automation and CRM specialist (A$85k–A$115k) and a setter or closer (A$65k–A$85k plus commission). That's roughly A$325,000–A$440,000 a year before superannuation, recruitment fees, software and ramp — or indicatively A$61,000–A$104,000 a year remote from the Philippines, before you design the system and manage the team. Managed Follow-Up needs no extra staff.",
   },
   {
     q: "What is the online growth audit?",
-    a: "Six questions across the six layers of a growth machine — data, acquisition, conversion, CRM, AI and team. It scores each layer out of 100, names the bottleneck capping your growth, and gives you the first three fixes. It takes about two minutes and needs no email.",
-  },
-  {
-    q: "Do I have to book a call to get my result?",
-    a: "No. The online audit is free and instant. If you want the bottleneck walked through with you, book a free Growth Audit session — one hour, no obligation, and you keep the plan either way.",
+    a: "Six questions across six layers of your growth system — data, acquisition, conversion, CRM, AI and team. It scores each layer out of 100, names the layer holding you back, and gives you the first three fixes. It takes about two minutes and needs no email.",
   },
   {
     q: "How do we get started?",
-    a: "Run the online growth audit or book a Growth Audit session. We'll review your funnel, map the system we'd install for your business, and confirm whether the managed system is the right fit.",
+    a: "Run the free online growth audit or book a Growth Audit call. We'll look at your numbers and tell you which rung fits — including whether Managed Follow-Up makes sense yet.",
   },
 ];
 

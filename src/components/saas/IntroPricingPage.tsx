@@ -34,39 +34,34 @@ const SectionHeading = ({
   </div>
 );
 
+/* Starter tier inclusions and limits are still being confirmed, so the cards
+   show price only — no invented user/contact limits, annual plans or value
+   stacks. */
 const INTRO_PLANS = [
   {
-    name: "Tester Intro",
+    name: "Starter A$7",
     tagline: "Just testing the waters",
-    price: "$7",
-    yearly: "$70/year",
+    price: "A$7",
     popular: false,
     link: TESTER_PLAN_LINK,
     features: [
-      "All CRM Features",
-      "1 User",
-      "1,000 Contacts",
-      "24/7 Support Portal",
-      "*Plans include 'Pay Per Use' Email, SMS, AI, etc.",
-      "Learning Hub (Value $5,000+)",
-      "Resource Library (Value $997)",
+      "Entry-level Growth Monster software",
+      "Inclusions confirmed at sign-up",
+      "*Pay-per-use email, SMS, AI etc. billed separately",
+      "Free Growth Portal: training, templates & SOPs",
     ],
   },
   {
-    name: "Starter Intro",
+    name: "Starter A$27",
     tagline: "Ready to start building",
-    price: "$27",
-    yearly: "$270/year",
+    price: "A$27",
     popular: true,
     link: STARTER_PLAN_LINK,
     features: [
-      "All CRM Features",
-      "2 Users",
-      "2,500 Contacts",
-      "24/7 Support Portal",
-      "*Plans include 'Pay Per Use' Email, SMS, AI, etc.",
-      "Learning Hub (Value $5,000+)",
-      "Resource Library (Value $997)",
+      "Entry-level Growth Monster software",
+      "Inclusions confirmed at sign-up",
+      "*Pay-per-use email, SMS, AI etc. billed separately",
+      "Free Growth Portal: training, templates & SOPs",
     ],
   },
 ];
@@ -115,7 +110,7 @@ const SaaSPage = () => (
             asChild
             className="h-11 rounded-full px-6 font-bold shadow-lg shadow-primary/25"
           >
-            <a href={INTRO_PLANS_LINK}>30 Days Free</a>
+            <a href={INTRO_PLANS_LINK}>See plans</a>
           </Button>
         </div>
       </div>
@@ -164,7 +159,7 @@ const SaaSPage = () => (
                   <span className="text-muted-foreground">/month</span>
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  or {plan.yearly}
+                  No GST added
                 </p>
               </div>
               <ul className="flex-1 space-y-3 px-8">

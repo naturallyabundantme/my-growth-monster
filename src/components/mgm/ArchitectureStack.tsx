@@ -12,7 +12,7 @@ const LAYERS = [
   {
     id: "06",
     label: "Team & SOPs",
-    note: "Hired, trained, certified",
+    note: "Documented, repeatable",
     icon: Users,
   },
   {

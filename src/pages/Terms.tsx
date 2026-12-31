@@ -51,20 +51,19 @@ export const Terms = () => (
               The managed system
             </h2>
             <p>
-              The scope, fees, payment schedule, deliverables and add-ons for
-              the Core Click-to-Close Managed System are set out in a separate
+              The scope, fees, payment schedule and deliverables for Managed
+              Follow-Up and any add-ons are set out in a separate
               written agreement signed by you and us. Where these terms and that
               agreement conflict, the signed agreement prevails. Nothing on this
               website is an offer capable of acceptance on its own.
             </p>
             <p className="mt-3">
-              The prices shown on this site — A$2,997/mo for the first three
-              install months, A$1,997/mo from month 4 on a 12-month growth
-              management commitment, then A$1,997/mo month to month with 30
-              days' notice to cancel, plus the optional add-ons — are indicative
-              and confirmed in that agreement. The first three months carry no
-              lock-in. If you choose to run the system fully yourselves, we
-              train your team and hand it over.
+              The prices shown on this site are in Australian dollars with no
+              GST added. Managed Follow-Up is shown as A$2,997/mo for months
+              1–3, then A$1,997/mo; its term and cancellation details are
+              confirmed in that agreement. Ad spend is always separate and paid
+              by you directly to the ad platform. Extra work is quoted before
+              it starts. We don't guarantee results on any plan.
             </p>
           </section>
 

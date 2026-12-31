@@ -55,7 +55,7 @@ export const INFOGRAPHS: InfographItem[] = [
       points: [
         "The Trap: Every decision, client issue, and operational fire lands on your desk.",
         "The Personal Cost: Constant stress, burnout, and zero time for the people you love.",
-        "The Solution: We engineer documented SOPs and train your in-house team so the machine runs without you.",
+        "The Solution: We build and manage the follow-up system so enquiries and quotes stop depending on you.",
       ],
     },
     takeaway: "Empowerment through self-improving systems.",

@@ -98,7 +98,7 @@ export const FAQS = [
   },
   {
     q: "What is Pay Per Use",
-    a: "Some high-volume services like SMS, calls and email are billed per use at very competitive rates rather than inflating your subscription. Professional plans include standard rates; Expert plans unlock our lowest Pay-Per-Use rates.",
+    a: "Some high-volume services like SMS, calls and email are billed per use rather than inflating your subscription. Usage and third-party costs are separate from the plan price unless a plan includes credits.",
   },
   {
     q: "Upgrading and Downgrading Plans",
@@ -122,7 +122,7 @@ export const FAQS = [
   },
   {
     q: "What type of support is available",
-    a: "Every plan includes our support portal, learning hub, and resource library. Expert members also get priority support and access to a Success Consultant for one-on-one guidance.",
+    a: "The A$167/mo App includes the support portal, custom onboarding and your website. The A$197/mo plan adds a weekly group coaching call led by our manager (Josh joins monthly) and a monthly performance audit. Everyone gets the free Growth Portal: learning hub, templates, SOPs and resource library.",
   },
   {
     q: "How does the CRM help with Lead Generation?",

@@ -5,71 +5,45 @@ interface Phase {
   title: string;
   copy: string;
   deliverables: string[];
-  /** Part of the separate Enterprise add-on. */
+  /** An optional add-on, not part of Managed Follow-Up. */
   addOn?: boolean;
 }
 
 const PHASES: Phase[] = [
   {
     month: "Month 01",
-    title: "Strategy & architecture",
-    copy: "We map your funnel from click to close, audit your data, and set the growth strategy and blueprint for the system we're going to build.",
-    deliverables: [
-      "Growth diagnostic",
-      "Growth strategy",
-      "System architecture map",
-    ],
+    title: "Audit",
+    copy: "We look at your enquiries, missed follow-ups, average job value and close rate, and show you the leak in your own numbers.",
+    deliverables: ["Follow-up audit", "Leak in your numbers", "Priorities"],
   },
   {
-    month: "Months 01–03",
-    title: "Team training",
-    copy: "Your team is trained from day one — on the strategy, the system and the follow-up — backed by SOPs, templates and recorded walkthroughs, so they know exactly how it works.",
-    deliverables: [
-      "Hands-on team training",
-      "SOPs & recorded walkthroughs",
-      "Learning hub access",
-    ],
+    month: "Months 01–02",
+    title: "Design",
+    copy: "We set the strategy and plan the follow-up system: new enquiries, quote follow-up, nurture and booking. You approve the exact copy and offers.",
+    deliverables: ["Strategy", "System plan", "Copy for your approval"],
   },
   {
-    month: "Month 02",
-    title: "System build",
-    copy: "Tracking, CRM, pipelines, automations and attribution go in — so every dollar and every lead is measured and followed up from the start.",
-    deliverables: [
-      "CRM & pipeline build",
-      "Tracking & attribution",
-      "Core automations",
-    ],
-  },
-  {
-    month: "Month 03",
-    title: "Acquisition live",
-    copy: "We launch your acquisition engine — offers, creative, landing pages and campaigns — inside your own accounts.",
-    deliverables: [
-      "Offer & funnel build",
-      "Campaign launch",
-      "Speed-to-lead follow-up",
-    ],
+    month: "Months 02–03",
+    title: "Build",
+    copy: "We build the pipeline, automations, follow-up and nurture in your accounts, with tracking so every enquiry is accounted for.",
+    deliverables: ["Pipeline", "Automations", "Follow-up & nurture"],
   },
   {
     month: "Month 04+",
-    title: "Automation management & performance auditing",
-    copy: "The system is built and your team is trained. We manage the automation, audit system performance every month and keep supporting and guiding your team — so the machine keeps improving itself.",
+    title: "Manage & report",
+    copy: "We keep the system running and improving, handle the content, and report the numbers every month. Your team handles the real customer conversations.",
     deliverables: [
-      "Automation management",
-      "System performance audit",
-      "Ongoing training support & guidance",
-      "Monthly team check-in & accountability",
+      "End-to-end management",
+      "Daily short content + weekly longer piece",
+      "Monthly reporting",
+      "A$100/mo usage credits",
     ],
   },
   {
     month: "When ready",
-    title: "Hiring, certification & handover",
-    copy: "Via the Enterprise add-on: we help you hire, certify your team and move management in-house, then stay on as accountability coaches, performance educators and strategic advisors. Scoped to your team — contact us for details.",
-    deliverables: [
-      "Role scorecards & hiring",
-      "Team certification",
-      "Management handover",
-    ],
+    title: "Add ads or coaching",
+    copy: "Once follow-up stops leaking, add Ads Growth (per platform) or Performance Coaching & Accountability (per member). A$2,997/mo for months 1–3, then A$1,997/mo each.",
+    deliverables: ["Ads Growth", "Performance Coaching"],
     addOn: true,
   },
 ];
@@ -86,16 +60,15 @@ export const BuildTimeline = () => {
             How it runs
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-foreground font-display">
-            From blank page to{" "}
+            Audit, design, build,{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-              self-improving system
+              then we manage it
             </span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Months 1–3: team training, strategy and the system build. From month
-            4: automation management, system performance auditing and ongoing
-            training support &amp; guidance. Hiring, certification and handover
-            are a separate add-on — contact us for details.
+            Months 1–3: we audit, design and build your follow-up system. From
+            month 4: we manage it and report back. Ads and coaching are optional
+            add-ons.
           </p>
         </div>
 
@@ -128,7 +101,7 @@ export const BuildTimeline = () => {
                       href="#book-session"
                       className="mb-2 inline-flex items-center rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-widest text-primary hover:bg-primary/20"
                     >
-                      Add-on · Contact us
+                      Optional add-on
                     </a>
                   )}
                   <h3 className="text-xl font-bold text-foreground mb-2">

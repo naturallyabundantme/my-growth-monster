@@ -5,19 +5,19 @@ import {
   Check,
   FileText,
   GraduationCap,
-  Handshake,
   Layers,
   LifeBuoy,
+  Minus,
   Rocket,
   ShieldCheck,
   Sparkles,
   Users,
 } from "lucide-react";
-import { OFFER } from "@/lib/offer";
+import { OFFER, OFFER_TERMS_NOTE } from "@/lib/offer";
 
 const BOOKING_LINK = "#book-session";
 
-const SUPPORT_ICONS = [FileText, BookOpenCheck, GraduationCap, LifeBuoy];
+const PORTAL_ICONS = [GraduationCap, FileText, BookOpenCheck, LifeBuoy];
 
 export const OfferBreakdown = () => {
   return (
@@ -45,7 +45,7 @@ export const OfferBreakdown = () => {
           {/* Core */}
           <div className="relative flex flex-col rounded-3xl border-2 border-primary bg-card p-8 shadow-2xl md:p-10 lg:col-span-3 lg:self-start">
             <div className="absolute -top-3 left-8 rounded-full bg-primary px-4 py-1 text-xs font-bold uppercase tracking-wider text-primary-foreground">
-              Core
+              Done for you
             </div>
 
             <div className="mb-7 flex items-start gap-3">
@@ -54,7 +54,7 @@ export const OfferBreakdown = () => {
               </div>
               <div>
                 <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                  Managed system
+                  Core managed offer
                 </p>
                 <h3 className="text-2xl font-bold text-foreground">
                   {OFFER.core.name}
@@ -62,7 +62,7 @@ export const OfferBreakdown = () => {
               </div>
             </div>
 
-            <div className="mb-7 space-y-3">
+            <div className="mb-3 space-y-3">
               {OFFER.core.prices.map((p) => (
                 <div
                   key={p.label}
@@ -83,11 +83,14 @@ export const OfferBreakdown = () => {
                 </div>
               ))}
             </div>
+            <p className="mb-7 text-xs leading-relaxed text-muted-foreground">
+              {OFFER.core.termNote}
+            </p>
 
             <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
               What's included
             </p>
-            <ul className="mb-8 grid grid-cols-1 content-start gap-2.5 sm:grid-cols-2">
+            <ul className="mb-3 grid grid-cols-1 content-start gap-2.5 sm:grid-cols-2">
               {OFFER.core.includes.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
@@ -97,6 +100,44 @@ export const OfferBreakdown = () => {
                 </li>
               ))}
             </ul>
+            <p className="mb-7 text-xs leading-relaxed text-muted-foreground">
+              {OFFER.core.usageNote}
+            </p>
+
+            <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <p className="mb-2.5 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                  You do
+                </p>
+                <ul className="space-y-2">
+                  {OFFER.core.youDo.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2 text-sm text-foreground"
+                    >
+                      <Users className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="mb-2.5 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                  Not included
+                </p>
+                <ul className="space-y-2">
+                  {OFFER.core.notIncluded.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2 text-sm text-muted-foreground"
+                    >
+                      <Minus className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
 
             <Button
               size="lg"
@@ -110,7 +151,7 @@ export const OfferBreakdown = () => {
             </Button>
           </div>
 
-          {/* Add-ons + ladder */}
+          {/* Add-ons */}
           <div className="flex flex-col gap-6 lg:col-span-2">
             <div className="rounded-3xl border border-border/60 bg-card p-7">
               <div className="mb-5 flex items-center gap-3">
@@ -119,7 +160,7 @@ export const OfferBreakdown = () => {
                 </div>
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-                    Core clients only
+                    Combine as you grow
                   </p>
                   <h3 className="text-lg font-bold text-foreground">Add-ons</h3>
                 </div>
@@ -153,14 +194,13 @@ export const OfferBreakdown = () => {
                         </li>
                       ))}
                     </ul>
-                    {addOn.contact && (
-                      <a
-                        href={BOOKING_LINK}
-                        className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
-                      >
-                        Contact us for details
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </a>
+                    {addOn.notIncluded && (
+                      <p className="mt-2.5 text-[11px] leading-relaxed text-muted-foreground">
+                        <span className="font-semibold text-foreground">
+                          Not included:
+                        </span>{" "}
+                        {addOn.notIncluded.join(" · ")}
+                      </p>
                     )}
                   </div>
                 ))}
@@ -168,9 +208,9 @@ export const OfferBreakdown = () => {
 
               <p className="mt-5 border-t border-border/50 pt-4 text-xs leading-relaxed text-muted-foreground">
                 <span className="font-semibold text-foreground">
-                  Max stack:
+                  Full stack:
                 </span>{" "}
-                {OFFER.maxStack}
+                {OFFER.fullStack}
               </p>
             </div>
           </div>
@@ -196,15 +236,24 @@ export const OfferBreakdown = () => {
             {OFFER.ladder.map((rung) => (
               <li
                 key={rung.step}
-                className="flex w-full items-start gap-4 rounded-2xl border border-border/50 bg-secondary/5 px-5 py-4"
+                className={`flex w-full items-start gap-4 rounded-2xl border px-5 py-4 ${
+                  rung.highlight
+                    ? "border-primary/40 bg-primary/5"
+                    : "border-border/50 bg-secondary/5"
+                }`}
               >
-                <span className="mt-0.5 font-mono text-sm font-bold text-primary">
+                <span className="mt-0.5 w-7 shrink-0 font-mono text-sm font-bold text-primary">
                   {rung.step}
                 </span>
-                <div>
-                  <p className="text-base font-semibold leading-tight text-foreground">
-                    {rung.label}
-                  </p>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <p className="text-base font-semibold leading-tight text-foreground">
+                      {rung.label}
+                    </p>
+                    <p className="font-mono text-sm font-bold text-primary">
+                      {rung.price}
+                    </p>
+                  </div>
                   <p className="mt-1 text-sm text-muted-foreground">
                     {rung.note}
                   </p>
@@ -212,9 +261,12 @@ export const OfferBreakdown = () => {
               </li>
             ))}
           </ol>
+          <p className="mt-4 text-sm text-muted-foreground">
+            {OFFER.ladderNote}
+          </p>
         </div>
 
-        {/* Commitment */}
+        {/* Terms */}
         <div className="mt-8 rounded-3xl border border-border/60 bg-card p-7 md:p-8">
           <div className="mb-5 flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
@@ -222,32 +274,35 @@ export const OfferBreakdown = () => {
             </div>
             <div>
               <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-                How the commitment works
+                How the terms work
               </p>
               <h3 className="text-lg font-bold text-foreground">
-                No lock-in to start. Then 12 months. Then month to month.
+                Clear terms. No surprise invoices.
               </h3>
             </div>
           </div>
 
           <ol className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {OFFER.commitment.map((c) => (
+            {OFFER.terms.map((t) => (
               <li
-                key={c.step}
+                key={t.label}
                 className="rounded-2xl border border-border/50 bg-secondary/5 p-4"
               >
                 <p className="font-mono text-[11px] uppercase tracking-widest text-primary">
-                  {c.step} · {c.label}
+                  {t.label}
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-foreground">
-                  {c.note}
+                  {t.note}
                 </p>
               </li>
             ))}
           </ol>
+          <p className="mt-4 text-sm text-muted-foreground">
+            {OFFER_TERMS_NOTE}
+          </p>
         </div>
 
-        {/* Instructions, SOPs, learning hub, support */}
+        {/* Growth Portal */}
         <div className="mt-8 rounded-3xl border border-border/60 bg-card p-7 md:p-8">
           <div className="mb-6 flex items-start gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10">
@@ -255,20 +310,20 @@ export const OfferBreakdown = () => {
             </div>
             <div>
               <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-                Instructions, SOPs &amp; support
+                Free · Training, not software
               </p>
               <h3 className="text-lg font-bold text-foreground">
-                {OFFER.support.title}
+                {OFFER.portal.title}
               </h3>
               <p className="mt-1 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                {OFFER.support.intro}
+                {OFFER.portal.intro}
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {OFFER.support.cards.map((card, i) => {
-              const Icon = SUPPORT_ICONS[i] ?? Check;
+            {OFFER.portal.cards.map((card, i) => {
+              const Icon = PORTAL_ICONS[i] ?? Check;
               return (
                 <div
                   key={card.title}
@@ -286,42 +341,6 @@ export const OfferBreakdown = () => {
                 </div>
               );
             })}
-          </div>
-        </div>
-
-        {/* Handover */}
-        <div className="mt-8 rounded-3xl border border-primary/30 bg-primary/5 p-7 md:p-8">
-          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-            <div className="flex items-start gap-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-                <Handshake className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-widest text-primary">
-                  Enterprise add-on · Contact us
-                </p>
-                <h3 className="text-lg font-bold text-foreground">
-                  Enterprise — run it in-house
-                </h3>
-                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                  {OFFER.handover}
-                </p>
-                <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
-                  <ShieldCheck className="h-3.5 w-3.5" /> No lock-in for the
-                  first 3 months · You own your system
-                </p>
-              </div>
-            </div>
-            <Button
-              asChild
-              variant="outline"
-              className="shrink-0 rounded-full border-primary/30 px-6 font-semibold hover:bg-primary/10 hover:text-primary"
-            >
-              <a href={BOOKING_LINK}>
-                Contact us for details
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </a>
-            </Button>
           </div>
         </div>
       </div>

@@ -9,7 +9,6 @@ import {
 import { SEOHead } from "@/components/SEOHead";
 import { ArchitectureStack } from "@/components/mgm/ArchitectureStack";
 import { BuildTimeline } from "@/components/mgm/BuildTimeline";
-import { TeamBuild } from "@/components/mgm/TeamBuild";
 import { OfferBreakdown } from "@/components/mgm/OfferBreakdown";
 import { InHouseCost } from "@/components/mgm/InHouseCost";
 import { CloserSurvey } from "@/components/mgm/CloserSurvey";
@@ -19,7 +18,6 @@ import { AgentHandoffSection } from "@/components/mgm/AgentHandoff";
 import { BookingSectionWrapper } from "@/components/mgm/BookingSection";
 import { ClientProof } from "@/components/mgm/ClientProof";
 import { MY_GROWTH_MONSTER_FAQS } from "@/lib/faqSchema";
-import { TwoPathways } from "@/components/mgm/TwoPathways";
 import { OFFER } from "@/lib/offer";
 import {
   ArrowRight,
@@ -97,10 +95,10 @@ const COMPARE = [
     label: "My Growth Monster",
     tone: "primary" as const,
     points: [
-      "Strategy, system build & team training in months 1–3",
-      "Automation managed for you from month 4",
-      "Monthly system performance audit + accountability",
-      "No lock-in for the first 3 months",
+      "Follow-up system built in your accounts in months 1–3",
+      "Managed and reported for you from month 4",
+      "Strategy included, no extra staff needed",
+      "You approve every word before it goes out",
     ],
   },
 ];
@@ -128,15 +126,15 @@ const MyGrowthMonster = () => {
     <div className="w-full bg-background selection:bg-primary/20">
       <SEOHead
         title="My Growth Monster — Strategy & Automation That Sets Founders Free"
-        description="Strategy, system build and team training in months 1–3, then managed automation, performance audits and ongoing training support. From A$1,997/mo."
+        description="Managed Follow-Up for busy service businesses: we audit, design, build and manage your follow-up system. A$2,997/mo for months 1–3, then A$1,997/mo."
         canonical="/"
         schemaJson={[
           {
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "My Growth Monster — Strategy & Automation That Sets Founders Free",
+            name: "My Growth Monster — Managed Follow-Up",
             serviceType:
-              "Growth strategy, system build, automation management, performance auditing, team training and accountability",
+              "Managed follow-up system: strategy, build, management and reporting",
             provider: {
               "@type": "Organization",
               name: "Growth Monster",
@@ -148,49 +146,49 @@ const MyGrowthMonster = () => {
             },
             audience: {
               "@type": "BusinessAudience",
-              name: "Service-based business owners",
+              name: "Established service businesses",
             },
             description:
-              "A self-improving growth system with team training and accountability. Months 1–3: team training, strategy and system build. From month 4: automation management, system performance auditing and ongoing training support and guidance. No lock-in for the first three months — you own the system.",
+              "We audit, design, build and manage your follow-up system end to end — pipeline, automations, follow-up, nurture and reporting. Strategy and A$100/mo usage credits included. All prices AUD, no GST added. Ad spend separate.",
             offers: [
               {
                 "@type": "Offer",
-                name: "Core — strategy, system build & team training (months 1–3)",
+                name: "Managed Follow-Up — months 1–3",
                 description:
-                  "Months 1–3: growth strategy and architecture, system build (CRM, follow-up, nurture and booking pipeline), team training, standard reporting and the Growth Monster App. No lock-in — change your mind anytime.",
+                  "Audit, design and build of your follow-up system, with strategy included.",
                 price: "2997",
                 priceCurrency: "AUD",
               },
               {
                 "@type": "Offer",
-                name: "Core — automation management & performance auditing (months 4–15)",
+                name: "Managed Follow-Up — month 4 onwards",
                 description:
-                  "Months 4–15: 12-month commitment at A$1,997/mo. Automation management, system performance auditing, monthly team check-in and accountability, and ongoing training support and guidance.",
+                  "Management and reporting of your follow-up system. Term confirmed in writing before you start.",
                 price: "1997",
                 priceCurrency: "AUD",
               },
               {
                 "@type": "Offer",
-                name: "Core — Click-to-Close Managed System (month to month)",
+                name: "Growth Monster App",
                 description:
-                  "From month 16: stays at A$1,997/mo on a month-to-month basis. Cancel anytime with 30 days' notice.",
-                price: "1997",
+                  "App, support portal, custom onboarding and website. 30-day trial.",
+                price: "167",
                 priceCurrency: "AUD",
               },
               {
                 "@type": "Offer",
-                name: "Advanced Strategy add-on",
+                name: "Growth Monster App + weekly group coaching",
                 description:
-                  "Core clients only, from A$1,000/mo: a 1-1 growth session with your operations manager, helping them with strategy, implementation performance and leadership skills, plus custom dashboards and a monthly pipeline conversion audit.",
-                price: "1000",
+                  "Everything in the App plus a weekly manager-led group coaching call and a monthly performance audit. 30-day trial.",
+                price: "197",
                 priceCurrency: "AUD",
               },
               {
                 "@type": "Offer",
-                name: "Lead-Flow add-on",
+                name: "Paid audit",
                 description:
-                  "Once follow-up is fixed: ads inside the system, creative and retargeting. Ad spend billed separately.",
-                price: "2000",
+                  "Full diagnosis, written priority plan and findings session. Credited to Managed month 1 if you start within 30 days of the report.",
+                price: "997",
                 priceCurrency: "AUD",
               },
             ],
@@ -220,16 +218,14 @@ const MyGrowthMonster = () => {
                 </span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
-                Growth Monster is the strategy and automation that sets founders
-                free — a self-improving growth system with team training and
-                accountability built in. Months 1–3 we train your team, set the
-                strategy and build the system. From month 4 we manage the
-                automation, audit system performance and train your team to work
-                with our systems. You own your system.
+                Enquiries slip through, quotes go quiet and everything runs
+                through you. We audit, design and build your follow-up system,
+                then manage it for you and report back in plain numbers.
+                Strategy included. No extra staff needed.
               </p>
 
-              {/* What you buy, how long it takes, what you end up with. */}
-              <ol className="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {/* What we do, in order. */}
+              <ol className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-5">
                 {OFFER.stages.map((s) => (
                   <li
                     key={s.step}
@@ -244,17 +240,6 @@ const MyGrowthMonster = () => {
                   </li>
                 ))}
               </ol>
-              <p className="mb-8 text-sm text-muted-foreground">
-                Two pathways:{" "}
-                <a
-                  href="#pathways"
-                  className="font-semibold text-primary hover:underline"
-                >
-                  we manage it with your team, or you run everything in-house
-                  (Enterprise)
-                </a>
-                .
-              </p>
 
               <div className="mb-4 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
                 <Button
@@ -281,16 +266,16 @@ const MyGrowthMonster = () => {
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground font-medium">
                 <span className="flex items-center gap-1.5">
-                  <CalendarClock className="h-4 w-4 text-primary" /> Strategy,
-                  build &amp; training in months 1–3
+                  <CalendarClock className="h-4 w-4 text-primary" /> Built in
+                  months 1–3
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Users className="h-4 w-4 text-primary" /> Team trained &amp;
-                  accountable
+                  <Users className="h-4 w-4 text-primary" /> No extra staff
+                  needed
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-primary" /> You own
-                  everything
+                  <ShieldCheck className="h-4 w-4 text-primary" /> You approve
+                  every word
                 </span>
               </div>
             </div>
@@ -298,28 +283,26 @@ const MyGrowthMonster = () => {
             <ArchitectureStack />
           </div>
 
-          {/* Commitment + investment — full width, single column */}
+          {/* Investment + terms — full width, single column */}
           <div className="mt-12 w-full rounded-2xl border border-primary/25 bg-primary/5 p-6 md:p-8">
             <p className="flex items-start gap-3 text-base leading-relaxed text-foreground md:text-lg">
               <ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-primary" />
               <span>
-                <strong className="font-semibold">
-                  No lock-in for the first 3 months.
-                </strong>{" "}
-                Change your mind anytime. After that it's a 12-month growth
-                management commitment at A$1,997/mo, then month to month —
-                cancel anytime with 30 days' notice. You own your system either
-                way.
+                <strong className="font-semibold">Investment:</strong> Managed
+                Follow-Up is A$2,997/mo for months 1–3 (audit, design and
+                build), then A$1,997/mo (manage and report). Strategy and
+                A$100/mo usage credits included. Term and cancellation details
+                are confirmed in writing before you start.
               </span>
             </p>
             <p className="mt-4 border-t border-primary/15 pt-4 pl-8 text-base leading-relaxed text-muted-foreground">
-              <strong className="font-semibold text-foreground">
-                Investment:
-              </strong>{" "}
-              A$2,997/mo for months 1–3 (team training, strategy and system
-              build), then A$1,997/mo for automation management and performance
-              auditing on a 12-month commitment, then month to month. Add-ons
-              optional. Ad spend and usage billed separately.
+              Not ready for done-for-you? Start with the free self-audit, the
+              app from A$167/mo, or a{" "}
+              <a href="#offer" className="font-semibold text-primary hover:underline">
+                smaller rung
+              </a>
+              . All prices AUD, no GST added. Ad spend is separate and paid by
+              you directly to Meta or Google. No results guarantee.
             </p>
           </div>
         </div>
@@ -337,7 +320,7 @@ const MyGrowthMonster = () => {
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Agencies rent you results. Hiring in-house is a gamble. We build
-              the system and the team that runs it — inside your business.
+              your follow-up system inside your accounts and run it for you.
             </p>
           </div>
 
@@ -431,9 +414,7 @@ const MyGrowthMonster = () => {
       <AgentHandoffSection />
       <BookingSectionWrapper />
 
-      <TwoPathways />
       <BuildTimeline />
-      <TeamBuild />
       <OfferBreakdown />
       <InHouseCost />
       <ClientProof />
@@ -449,8 +430,8 @@ const MyGrowthMonster = () => {
               Frequently asked questions
             </h2>
             <p className="text-lg text-muted-foreground">
-              Straight answers about the install, the team and what happens
-              after month three.
+              Straight answers about what's included, what it costs and how
+              the terms work.
             </p>
           </div>
           <Accordion type="single" collapsible className="w-full space-y-4">
@@ -494,8 +475,8 @@ const MyGrowthMonster = () => {
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-6">
             A few quick questions — details last — and we'll send your growth
-            plan, mapped to the bottleneck the audit found, with the install
-            sequence and the team we'd teach to run it. No obligation.
+            plan, mapped to what the audit found, with the order we'd fix
+            things in and the rung that fits. No obligation.
           </p>
           <div className="mb-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">

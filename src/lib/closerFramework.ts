@@ -9,28 +9,43 @@ export interface InterestOption {
   hint: string;
 }
 
-export const DEFAULT_INTEREST_OPTIONS: InterestOption[] = [
+/** The offer rungs, as survey options. Matches src/lib/offer.ts. */
+const OFFER_OPTIONS: InterestOption[] = [
   {
-    value: "Core — Click-to-Close Managed System",
-    hint: "A$2,997/mo for months 1–3, no lock-in. Then A$1,997/mo on a 12-month commitment, then month to month.",
+    value: "Managed Follow-Up",
+    hint: "A$2,997/mo for months 1–3, then A$1,997/mo. Strategy included, no extra staff needed.",
   },
   {
-    value: "Core + Advanced Strategy add-on",
-    hint: "From +A$1,000/mo — a 1-1 growth session with your operations manager on strategy, implementation performance and leadership skills.",
+    value: "Managed + Ads Growth add-on",
+    hint: "Creative director, per platform: A$2,997/mo for months 1–3, then A$1,997/mo. Ad spend separate.",
   },
   {
-    value: "Core + Lead-Flow add-on",
-    hint: "+A$2,000/mo once follow-up is fixed — ads inside the system, creative and retargeting, spend separate.",
+    value: "Managed + Performance Coaching add-on",
+    hint: "Per member: A$2,997/mo for months 1–3, then A$1,997/mo.",
   },
   {
-    value: "Software only — Growth Monster App",
-    hint: "A$167/mo with account setup and a custom website, or A$197/mo with a monthly group coaching session.",
+    value: "Ads Management — entry",
+    hint: "A$100/week, 14-day free trial. One campaign, static images. Ad spend separate.",
+  },
+  {
+    value: "Follow-Up Management or CRO Audit & Testing",
+    hint: "A$197/week each. One pipeline or one page/funnel.",
+  },
+  {
+    value: "Paid audit",
+    hint: "A$997 once. Credited to Managed month 1 if you start within 30 days of the report.",
+  },
+  {
+    value: "Growth Monster App",
+    hint: "A$167/mo (30-day trial), or A$197/mo with weekly group coaching.",
   },
   {
     value: "Not sure yet — walk me through it",
-    hint: "We'll recommend the right option from your audit in the session.",
+    hint: "We'll recommend the right rung from your audit.",
   },
 ];
+
+export const DEFAULT_INTEREST_OPTIONS: InterestOption[] = OFFER_OPTIONS;
 
 export const buildInterestOptions = (
   audit: AuditResult | null,
@@ -61,29 +76,7 @@ export const buildInterestOptions = (
     });
   }
 
-  options.push(
-    {
-      value: "Core — Click-to-Close Managed System",
-      hint: "Install months 1–3 at A$2,997/mo with no lock-in, then A$1,997/mo.",
-    },
-    {
-      value: "Core + Advanced Strategy add-on",
-      hint: "From +A$1,000/mo — a 1-1 growth session with your operations manager on strategy, implementation performance and leadership skills.",
-    },
-    {
-      value: "Core + Lead-Flow add-on",
-      hint: "+A$2,000/mo once follow-up is fixed — ads inside the system, spend separate.",
-    },
-    {
-      value: "Software only — Growth Monster App",
-      hint: "A$167/mo with account setup and a custom website, or A$197/mo with a monthly group coaching session.",
-    },
-    {
-      value: "Not sure yet — walk me through it",
-      hint: "We'll recommend the right option from your audit in the session.",
-    },
-  );
-
+  options.push(...OFFER_OPTIONS);
   return options;
 };
 
@@ -438,40 +431,40 @@ const OPPORTUNITY: Record<string, OpportunityPoint[]> = {
   ],
   team: [
     {
-      id: "first-hire",
-      headline: "Your first hire is obvious — and scorecarded.",
+      id: "no-hire",
+      headline: "Follow-up runs without a new hire.",
       promise:
-        "A role scorecard, a hiring sequence and a certified ramp plan for the first growth hire.",
+        "Managed Follow-Up: we build and run the follow-up system, so you don't have to hire, train or manage someone to do it.",
       bridge: {
-        before: "Hiring feels like a gamble on a CV.",
-        turn: "Then three months later you're managing someone into a job nobody defined.",
+        before: "Hiring feels like the only way to stop leads slipping.",
+        turn: "Then you're managing someone into a job nobody defined.",
         after:
-          "Hiring to a scorecard shortens the ramp by months — you're measuring outcomes, not vibes.",
+          "When the system does the chasing, your team only handles the real conversations.",
       },
     },
     {
       id: "sops",
-      headline: "Ten processes documented, recorded, certified.",
+      headline: "Processes written down, not stuck in your head.",
       promise:
-        "The ten processes that produce revenue, written down, recorded and trained to a standard.",
+        "The free Growth Portal gives your team step-by-step instructions, SOPs and templates to learn from.",
       bridge: {
         before: "Documentation is the thing you'll do when it's quiet.",
         turn: "Then the quiet never comes and everything lives in one person's head.",
         after:
-          "Documented processes are what let you delegate without losing quality — the machine's memory.",
+          "Documented processes are what let you delegate without losing quality.",
       },
     },
     {
-      id: "ownership",
-      headline: "Your team runs the machine; you run the business.",
+      id: "leadership",
+      headline: "Your leaders follow through.",
       promise:
-        "Ownership moved to your team with weekly 1-1s on the numbers — you don't need to attend.",
+        "Optional Performance Coaching & Accountability, per member: client communication, team skills, commitments and follow-through review.",
       bridge: {
         before:
-          "You assume you'll always be the bottleneck in your own business.",
+          "You assume you'll always be the one holding everyone to account.",
         turn: "Then you realise the business has been scaling your hours, not your output.",
         after:
-          "When your team owns the machine, growth stops costing you your calendar.",
+          "When your leaders own their commitments, growth stops costing you your calendar.",
       },
     },
   ],
@@ -500,19 +493,19 @@ export const CONCERNS: Concern[] = [
     id: "cost",
     label: "It's a big commitment right now",
     answer:
-      "The core system is A$2,997/mo for the first three months while we install it — no lock-in, change your mind anytime. From month 4 it's A$1,997/mo on a 12-month growth management commitment, then month to month with 30 days' notice. That's less than a full-time growth hire, and you own the system at the end. If your bottleneck is costing more per month than that, the maths is on your side, and we show you that number in the session before you decide anything.",
+      "Managed Follow-Up is A$2,997/mo for months 1–3, then A$1,997/mo. We'll show you the leak in your own numbers first: if one extra job a month wouldn't comfortably cover the fee, we'll point you to a smaller rung — the A$197/week Follow-Up Management, the A$997 paid audit or the A$167/mo app — rather than sell you up.",
   },
   {
     id: "team",
     label: "We don't have the team or the time",
     answer:
-      "You don't need a growth team before we start. Months 1–3 we install the system and teach your people to run everything, with teaching capped at 2 hours a month. If you need help hiring, certifying and handing over to a team, that's our separate Enterprise add-on — contact us for details.",
+      "You don't need extra staff. With Managed Follow-Up we build the system and run it for you. Your side is approving the exact copy and offers and handling the real customer conversations.",
   },
   {
     id: "agency",
     label: "We've been burned by agencies before",
     answer:
-      "Fair. Agencies rent you execution and keep the system. We install it inside your accounts, document everything and teach your team to run it. The first three months are no lock-in — if you left after month three, the system is still yours and still running.",
+      "Fair. We build inside your accounts, so the pipeline, automations and data stay yours. Nothing goes public or gets spent without your written approval, extra work is quoted first, and we report in plain numbers every month.",
   },
   {
     id: "timing",

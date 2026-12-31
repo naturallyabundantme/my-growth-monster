@@ -5,7 +5,7 @@ const IntroPricing = () => (
   <>
     <SEOHead
       title="Intro Plans | Growth Monster App"
-      description="Intro CRM plans from just $7/month. Perfect for testing or starting out — all CRM features, support portal, learning hub and resource library included."
+      description="Starter software plans at A$7/mo and A$27/mo for businesses just testing or starting out. No GST added. Inclusions confirmed at sign-up."
       canonical="/intro-pricing"
       ogImage="https://vibe.filesafe.space/1797406855886078559/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
       schemaJson={{
