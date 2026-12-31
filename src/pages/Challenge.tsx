@@ -139,7 +139,7 @@ const Challenge = () => {
               className="h-10 w-10 object-contain drop-shadow-[0_0_12px_rgba(6,226,122,0.35)]"
             />
             <span className="font-display font-extrabold text-lg tracking-tight uppercase text-foreground">
-              GROWTH <span className="text-primary">MONSTER</span>
+              GROWTH <span className="logo-mark text-primary">MONSTER</span>
             </span>
           </a>
 

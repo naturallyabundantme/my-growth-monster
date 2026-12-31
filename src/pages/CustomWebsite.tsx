@@ -66,7 +66,7 @@ const CustomWebsite = () => {
               className="h-12 w-12 object-contain drop-shadow-[0_0_12px_rgba(6,226,122,0.35)]"
             />
             <span className="font-display font-extrabold text-xl tracking-tight uppercase text-foreground">
-              GROWTH <span className="text-primary">MONSTER</span>
+              GROWTH <span className="logo-mark text-primary">MONSTER</span>
             </span>
           </a>
           <div className="w-[72px]" aria-hidden="true" />
