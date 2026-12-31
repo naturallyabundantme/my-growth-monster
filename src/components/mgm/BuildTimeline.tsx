@@ -42,7 +42,7 @@ const PHASES: Phase[] = [
       "End-to-end management",
       "Daily short content + weekly longer piece",
       "Monthly reporting",
-      "A$100/mo usage credits",
+      "Initial PAYG credit included",
     ],
   },
   {

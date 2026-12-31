@@ -155,7 +155,7 @@ const MyGrowthMonster = () => {
               name: "Established service businesses",
             },
             description:
-              "We audit, design, build and manage your follow-up system end to end — pipeline, automations, follow-up, nurture and reporting. Strategy and A$100/mo usage credits included. All prices AUD, no GST added. Ad spend separate.",
+              "We audit, design, build and manage your follow-up system end to end — pipeline, automations, follow-up, nurture and reporting. Strategy and initial PAYG credit included. All prices AUD, no GST added. Ad spend separate.",
             offers: [
               {
                 "@type": "Offer",
@@ -299,8 +299,8 @@ const MyGrowthMonster = () => {
                 <strong className="font-semibold">Investment:</strong> Managed
                 Growth Systems is A$2,997/mo for months 1–3 (audit, design and
                 build), then A$1,997/mo (manage and improve). Strategy and
-                A$100/mo usage credits included. Term and cancellation details
-                are confirmed in writing before you start.
+                initial PAYG credit included. Term and cancellation details are
+                confirmed in writing before you start.
               </span>
             </p>
             <p className="mt-4 border-t border-primary/15 pt-4 pl-8 text-base leading-relaxed text-muted-foreground">

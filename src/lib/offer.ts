@@ -79,7 +79,7 @@ export const OFFER = {
         items: [
           "Keep every automation running and fix what breaks",
           "Daily short content + a weekly longer piece",
-          "A$100/mo usage credits for SMS, AI & phone",
+          "Initial PAYG credit included",
         ],
       },
       {
@@ -113,7 +113,7 @@ export const OFFER = {
       "Audit → design → build → manage → improve",
       "Pipeline, automations, follow-up & nurture, built and managed end to end",
       "Reporting in plain numbers",
-      "A$100/mo usage credits (SMS, AI & phone; not email or ad spend)",
+      "Initial PAYG credit included",
       "Daily short content + a weekly longer piece",
       "No extra staff needed on your side",
       "Nothing goes public without your written approval",
@@ -130,7 +130,7 @@ export const OFFER = {
       "Out-of-scope work (quoted first, no surprise invoices)",
     ],
     usageNote:
-      "Usage beyond the A$100/mo credit is pay-as-you-go, at rates shown before you start.",
+      "Usage beyond the initial PAYG credit is pay-as-you-go, at rates shown before you start.",
   },
 
   addOns: [
