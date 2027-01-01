@@ -213,17 +213,17 @@ const MyGrowthMonster = () => {
         <div className="container relative z-10 mx-auto px-4 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div>
-              <div className="inline-flex items-center justify-center px-4 py-1.5 mb-6 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
-                <Sparkles className="w-4 h-4 mr-2" />
+              <div className="mb-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-primary sm:text-xs">
+                <Sparkles className="h-3.5 w-3.5 shrink-0" />
                 For service-based business owners
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.08] mb-6 tracking-tight text-foreground font-display">
+              <h1 className="mb-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-foreground font-display sm:text-5xl lg:text-6xl">
                 Your growth depends on you.{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
+                <span className="bg-gradient-to-r from-primary to-primary/75 bg-clip-text text-transparent">
                   We install the systems that set you free.
                 </span>
               </h1>
-              <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed">
+              <p className="mb-8 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
                 Enquiries slip through, quotes go quiet and everything runs
                 through you. We audit, design and build your follow-up system,
                 then manage it for you and report back in plain numbers.
@@ -235,12 +235,12 @@ const MyGrowthMonster = () => {
                 {OFFER.stages.map((s) => (
                   <li
                     key={s.step}
-                    className="rounded-xl border border-border/60 bg-card px-4 py-3"
+                    className="rounded-xl border border-border/60 bg-card px-3 py-3 transition-colors hover:border-primary/40"
                   >
-                    <p className="font-mono text-[0.6rem] uppercase tracking-wider text-primary">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-primary">
                       Step {s.step}
                     </p>
-                    <p className="text-sm font-semibold text-foreground">
+                    <p className="mt-0.5 text-sm font-bold text-foreground">
                       {s.title}
                     </p>
                   </li>
@@ -251,11 +251,11 @@ const MyGrowthMonster = () => {
                 <Button
                   size="lg"
                   asChild
-                  className="rounded-full text-base px-8 py-6 shadow-[0_0_30px_-5px_hsl(var(--primary))] hover:shadow-[0_0_40px_-5px_hsl(var(--primary))] transition-all font-semibold"
+                  className="h-14 rounded-full px-8 text-base font-bold shadow-xl shadow-primary/25"
                 >
                   <a href="#growth-audit">
                     Run the free growth audit
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    <ArrowRight className="ml-2 h-5 w-5" />
                   </a>
                 </Button>
               </div>
@@ -283,9 +283,9 @@ const MyGrowthMonster = () => {
             ].map(({ icon: Icon, label }) => (
               <li
                 key={label}
-                className="flex items-center gap-3 whitespace-nowrap text-base font-medium text-foreground"
+                className="flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-muted-foreground"
               >
-                <Icon className="h-5 w-5 shrink-0 text-primary" />
+                <Icon className="h-4 w-4 shrink-0 text-primary" />
                 {label}
               </li>
             ))}

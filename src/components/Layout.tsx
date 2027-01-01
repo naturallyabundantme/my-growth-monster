@@ -46,12 +46,12 @@ export const Layout = ({ children }: { children: ReactNode }) => {
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <a
             href={PAGE}
-            className="flex items-center gap-2 font-bold text-xl tracking-tight hover:opacity-90 transition-opacity"
+            className="flex min-w-0 items-center gap-2 font-display text-xl font-extrabold uppercase tracking-tight hover:opacity-90 transition-opacity"
           >
             <img
               src="https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/32b0721e-91f9-44c2-90ce-c170959627a0.png"
               alt="Growth Monster"
-              className="w-10 h-10 object-contain"
+              className="h-10 w-10 shrink-0 object-contain drop-shadow-[0_0_12px_rgba(6,226,122,0.35)]"
             />
             {/* Hand-scrawled "my" sitting in front of the wordmark. */}
             <span className="relative inline-flex items-baseline mr-1">
@@ -79,19 +79,19 @@ export const Layout = ({ children }: { children: ReactNode }) => {
           </a>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium">
+          <nav className="hidden lg:flex items-center gap-0.5 text-[13px] font-medium">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="transition-colors hover:text-primary text-muted-foreground"
+                className="whitespace-nowrap rounded-md px-2.5 py-2 text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
               >
                 {link.label}
               </a>
             ))}
 
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-1 transition-colors hover:text-primary text-muted-foreground outline-none">
+              <DropdownMenuTrigger className="flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-2 text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground outline-none">
                 Free Resources <ChevronDown className="h-4 w-4" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-64">
@@ -114,7 +114,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
             </DropdownMenu>
 
             <Button
-              className="rounded-full shadow-lg shadow-primary/20"
+              className="ml-2 h-11 rounded-full px-5 text-sm font-bold shadow-lg shadow-primary/25"
               asChild
             >
               <a href={BOOKING_LINK}>Book Audit</a>
