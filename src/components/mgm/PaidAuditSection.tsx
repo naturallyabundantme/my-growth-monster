@@ -1,8 +1,11 @@
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
   CalendarCheck,
+  CalendarClock,
   CheckCircle2,
+  ChevronDown,
   ClipboardList,
   FileText,
   Search,
@@ -30,6 +33,19 @@ const INCLUDES = [
 ];
 
 export const PaidAuditSection = () => {
+  /* The calendar stays tucked away until someone asks to book — either with the
+     button below or any /#book-session link elsewhere on the site. */
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const openIfTargeted = () => {
+      if (window.location.hash === "#book-session") setOpen(true);
+    };
+    openIfTargeted();
+    window.addEventListener("hashchange", openIfTargeted);
+    return () => window.removeEventListener("hashchange", openIfTargeted);
+  }, []);
+
   return (
     <section
       id="paid-audit"
@@ -98,8 +114,8 @@ export const PaidAuditSection = () => {
             asChild
             className="mt-8 rounded-full px-10 py-6 text-base font-semibold shadow-[0_0_30px_-5px_hsl(var(--primary))]"
           >
-            <a href="#book-session">
-              Book your A$997 audit
+            <a href="#book-session" onClick={() => setOpen(true)}>
+              Book your audit
               <ArrowRight className="ml-2 h-4 w-4" />
             </a>
           </Button>
@@ -108,7 +124,34 @@ export const PaidAuditSection = () => {
           </p>
         </div>
 
-        <PaidAuditBooking />
+        <div id="book-session" className="mt-10 scroll-mt-24">
+          {open ? (
+            <PaidAuditBooking />
+          ) : (
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-expanded={false}
+              aria-controls="book-session"
+              className="group flex w-full items-center justify-between gap-4 rounded-3xl border border-border/60 bg-card px-6 py-5 text-left shadow-sm transition-colors hover:border-primary/40 md:px-8"
+            >
+              <span className="flex items-center gap-4">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10">
+                  <CalendarClock className="h-6 w-6 text-primary" />
+                </span>
+                <span>
+                  <span className="block font-display text-lg font-bold text-foreground md:text-xl">
+                    Book your audit
+                  </span>
+                  <span className="mt-0.5 block text-sm text-muted-foreground">
+                    Pick a time that suits you — the calendar opens right here.
+                  </span>
+                </span>
+              </span>
+              <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-y-0.5" />
+            </button>
+          )}
+        </div>
       </div>
     </section>
   );

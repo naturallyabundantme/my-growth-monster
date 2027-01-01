@@ -84,10 +84,7 @@ export const PaidAuditBooking = () => {
   const stepIndex = stage === "time" ? 0 : stage === "details" ? 1 : 2;
 
   return (
-    <div
-      id="book-session"
-      className="mt-10 scroll-mt-24 overflow-hidden rounded-3xl border border-border/60 bg-card shadow-xl"
-    >
+    <div className="overflow-hidden rounded-3xl border border-border/60 bg-card shadow-xl">
       <div className="border-b border-border/60 bg-secondary/5 p-6 md:p-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
