@@ -13,12 +13,19 @@
 export interface ClientLogo {
   src: string;
   alt: string;
+  /** Optional height override — for very wide lockups that would otherwise
+      dominate the strip. Defaults to h-8 md:h-10. */
+  className?: string;
 }
 
 export const CLIENT_LOGOS: ClientLogo[] = [
   {
-    src: "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/579c6768-577a-41e4-94d1-f5c18873847f.png",
-    alt: "First National",
+    // First National Real Estate Moreton — logo supplied by the office
+    // (firstnationalmoreton.com.au), used with permission. The lockup is
+    // 9:1, so it runs shorter than the square-ish marks beside it.
+    src: "https://vibe.filesafe.space/1797406855886078559/assets/89dc06b5-64a5-4747-a444-1a346bb8caaf.png",
+    alt: "First National Real Estate Moreton",
+    className: "h-6 md:h-7",
   },
   {
     src: "https://vibe.filesafe.space/1797406855886078559/attachments/134f705e-1497-49a0-94d6-638d3e3bbf9a.png",

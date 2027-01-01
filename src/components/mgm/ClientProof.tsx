@@ -35,7 +35,9 @@ export const ClientProof = () => (
                   src={logo.src}
                   alt={logo.alt}
                   loading="lazy"
-                  className="h-8 w-auto object-contain dark:invert md:h-10"
+                  className={`w-auto object-contain dark:invert ${
+                    logo.className ?? "h-8 md:h-10"
+                  }`}
                 />
               ))}
               {CLIENT_NAMES_TEXT_ONLY.map((name) => (
