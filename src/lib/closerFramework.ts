@@ -211,7 +211,7 @@ const DEFAULT_OPPORTUNITY: OpportunityPoint[] = [
     id: "system",
     headline: "One connected system instead of six loose tactics.",
     promise:
-      "Data, acquisition, follow-up, pipeline, agents and SOPs built as one machine that feeds itself.",
+      "Enquiries, quotes and follow-up all handled in one place, so nothing is left to whoever remembers.",
     bridge: {
       before: "Most owners believe the next tactic is the answer.",
       turn: "Then they add a funnel, a channel and a tool, and the business gets busier without getting bigger.",
@@ -414,14 +414,15 @@ const OPPORTUNITY: Record<string, OpportunityPoint[]> = {
     },
     {
       id: "agents",
-      headline: "Agents do the follow-up and reporting work.",
+      headline: "The chasing happens without anyone remembering to do it.",
       promise:
-        "AI agents handle qualification, follow-up nudges and the weekly summary your team reviews.",
+        "Every enquiry gets answered in minutes and every quote gets followed up until they answer — your team only handles the real conversations.",
       bridge: {
-        before: "AI sounds like a project you don't have time for.",
-        turn: "Then the team spends 40% of the week on work a machine should do.",
+        before:
+          "You assume the follow-up is being done, because nobody's complaining.",
+        turn: "Then a quiet week shows how much of it was living in one person's memory.",
         after:
-          "Agents take the repeatable work, your team takes the judgement calls — capacity without headcount.",
+          "When the chasing happens on its own, your team's week goes to the conversations that actually close.",
       },
     },
     {
@@ -537,9 +538,9 @@ export const REINFORCEMENT = {
   headline: "You've already done the hard part.",
   body: "Most owners skip diagnosis and jump straight to another tactic. You just named the bottleneck, the history behind it and the outcome you want. That's the difference between buying activity and building a machine.",
   bullets: [
-    "Your audit, answers and research brief go to the agents first",
-    "A strategist QC/QA's the findings before anything reaches you",
-    "You walk into the session with the data already on the table",
+    "You'll see the leak in your own numbers, not a generic pitch",
+    "You'll get the order to fix things in, ranked by what it costs you",
+    "You'll leave knowing the step that fits where you are — not the biggest one",
   ],
 };
 

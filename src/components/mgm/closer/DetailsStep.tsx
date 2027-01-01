@@ -10,7 +10,6 @@ import {
 import {
   Activity,
   AlertTriangle,
-  Bot,
   CheckCircle2,
   ClipboardCheck,
 } from "lucide-react";
@@ -187,11 +186,12 @@ export const DetailsStep = ({
         </p>
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
-            <Bot className="h-3.5 w-3.5 text-primary" /> Agent research queued
+            <CheckCircle2 className="h-3.5 w-3.5 text-primary" /> Your answers
+            travel with this request
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <ClipboardCheck className="h-3.5 w-3.5 text-primary" /> QC/QA before
-            your session
+            <ClipboardCheck className="h-3.5 w-3.5 text-primary" /> Nothing gets
+            asked twice
           </span>
         </div>
         <a

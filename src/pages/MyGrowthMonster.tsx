@@ -7,7 +7,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { SEOHead } from "@/components/SEOHead";
-import { ArchitectureStack } from "@/components/mgm/ArchitectureStack";
 import { BuildTimeline } from "@/components/mgm/BuildTimeline";
 import { OfferBreakdown } from "@/components/mgm/OfferBreakdown";
 import { InHouseCost } from "@/components/mgm/InHouseCost";
@@ -15,22 +14,16 @@ import { CloserSurvey } from "@/components/mgm/CloserSurvey";
 import { ProcessInfographsSection } from "@/components/mgm/ProcessInfographs";
 import { GrowthBottleneckAuditSection } from "@/components/mgm/GrowthBottleneckAudit";
 import { PaidAuditSection } from "@/components/mgm/PaidAuditSection";
-import { AgentHandoffSection } from "@/components/mgm/AgentHandoff";
 import { ClientProof } from "@/components/mgm/ClientProof";
 import { EmotionalClarity } from "@/components/mgm/EmotionalClarity";
 import { EnquiryLeakDiagram } from "@/components/mgm/EnquiryLeakDiagram";
+import { OutcomeCard, OutcomesSection } from "@/components/mgm/Outcomes";
 import { MY_GROWTH_MONSTER_FAQS, buildFaqSchema } from "@/lib/faqSchema";
 import { ORGANIZATION_SCHEMA, WEBSITE_SCHEMA } from "@/lib/siteSchema";
 import { OFFER } from "@/lib/offer";
 import {
   ArrowRight,
   Check,
-  Database,
-  Magnet,
-  MousePointerClick,
-  Workflow,
-  Bot,
-  BookOpenCheck,
   CalendarClock,
   Users,
   ShieldCheck,
@@ -39,39 +32,6 @@ import {
 } from "lucide-react";
 
 const BOOKING_LINK = "#book-session";
-
-const MODULES = [
-  {
-    icon: Database,
-    title: "Data & attribution",
-    copy: "One source of truth. Tracking, UTMs, call and lead attribution wired so you know what every dollar returns.",
-  },
-  {
-    icon: Magnet,
-    title: "Acquisition engine",
-    copy: "The system that fills your diary: offers, creative, landing pages and campaigns built to produce qualified conversations predictably.",
-  },
-  {
-    icon: MousePointerClick,
-    title: "Conversion & follow-up",
-    copy: "Speed-to-lead, nurture sequences and booking flows that stop good leads from going cold.",
-  },
-  {
-    icon: Workflow,
-    title: "CRM & pipeline ops",
-    copy: "Pipelines, stages, tasks and handoffs designed so nothing depends on someone remembering.",
-  },
-  {
-    icon: Bot,
-    title: "AI agents & reporting",
-    copy: "Agents that qualify, follow up and surface the numbers that matter — decisions, not dashboards.",
-  },
-  {
-    icon: BookOpenCheck,
-    title: "SOPs & training library",
-    copy: "Every process documented and recorded, so your team can run the machine without us.",
-  },
-];
 
 const COMPARE = [
   {
@@ -271,7 +231,7 @@ const MyGrowthMonster = () => {
               </p>
             </div>
 
-            <ArchitectureStack />
+            <OutcomeCard />
           </div>
 
           {/* Key points — one line across the full page width */}
@@ -382,52 +342,12 @@ const MyGrowthMonster = () => {
         </div>
       </section>
 
-      {/* What we engineer */}
-      <section className="py-16 md:py-24 bg-secondary/5 border-b border-border/40">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="text-center mb-14">
-            <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-primary mb-5">
-              What we build
-            </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-foreground font-display">
-              Six layers of your{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-                growth machine
-              </span>
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              We engineer the whole stack — not one campaign or one funnel. Each
-              layer is built in your accounts, documented, and handed to your
-              team.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {MODULES.map((m) => (
-              <div
-                key={m.title}
-                className="group rounded-2xl border border-border/50 bg-card p-7 transition-all hover:border-primary/40 hover:shadow-md"
-              >
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 transition-transform group-hover:scale-110">
-                  <m.icon className="h-6 w-6 text-primary" />
-                </div>
-                <h3 className="text-lg font-bold text-foreground mb-2">
-                  {m.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {m.copy}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <OutcomesSection />
 
       <ProcessInfographsSection />
       <GrowthBottleneckAuditSection />
 
       <PaidAuditSection />
-      <AgentHandoffSection />
 
       <BuildTimeline />
       <OfferBreakdown />
@@ -495,15 +415,15 @@ const MyGrowthMonster = () => {
           </p>
           <div className="mb-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
-              <Check className="h-4 w-4 text-primary" /> Plan built on your
-              bottleneck
+              <Check className="h-4 w-4 text-primary" /> Built on your answers
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Bot className="h-4 w-4 text-primary" /> Agents research it first
+              <CalendarClock className="h-4 w-4 text-primary" /> The order to
+              fix things in
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-primary" /> QC/QA'd before
-              your session
+              <ShieldCheck className="h-4 w-4 text-primary" /> The step that
+              fits your stage
             </span>
           </div>
           <CloserSurvey />

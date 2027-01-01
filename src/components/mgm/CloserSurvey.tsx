@@ -7,11 +7,7 @@ import {
   isHoneypotFilled,
   SUBMIT_FAILED_MESSAGE,
 } from "@/lib/tracking";
-import {
-  auditFocusLine,
-  auditFocusShort,
-  useAuditResult,
-} from "@/lib/growthAudit";
+import { auditFocusShort, useAuditResult } from "@/lib/growthAudit";
 import {
   buildInterestOptions,
   buildPainLabel,
@@ -198,17 +194,15 @@ export const CloserSurvey = () => {
           Request received
         </h3>
         <p className="leading-relaxed text-muted-foreground">
-          Thanks {name.trim().split(" ")[0] || "there"} — your brief is queued.
-          The agents are researching{" "}
-          {audit ? auditFocusShort(audit) : "your bottleneck"} first, a
-          strategist QC/QA's the findings, then we'll be in touch to walk it
-          through with you.
+          Thanks {name.trim().split(" ")[0] || "there"} — we've got your
+          answers. We'll come back to you with the plan for{" "}
+          {audit ? auditFocusShort(audit) : "your business"}: what to fix first,
+          what it's worth, and the step that fits where you are right now.
         </p>
         {audit && (
           <p className="mt-3 text-xs text-muted-foreground">
-            Attached to your request: audit score {audit.overall}/100 ·{" "}
-            {auditFocusLine(audit)} · {audit.bottleneckPhase} · your CLOSER
-            answers · research brief + QC checklist.
+            Your audit score ({audit.overall}/100) and your answers travel with
+            this request, so nothing gets asked twice.
           </p>
         )}
       </div>

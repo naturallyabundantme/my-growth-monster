@@ -51,7 +51,7 @@ export const INFOGRAPHS: InfographItem[] = [
     summary:
       "When every decision, every client and every problem routes directly through you, you become the narrowest point in your entire company. The harder you push, the more exhausted you get.",
     breakdown: {
-      label: "What this creates vs What we engineer",
+      label: "What this creates vs what changes",
       points: [
         "The Trap: Every decision, client issue, and operational fire lands on your desk.",
         "The Personal Cost: Constant stress, burnout, and zero time for the people you love.",
@@ -102,7 +102,7 @@ export const INFOGRAPHS: InfographItem[] = [
       points: [
         "Highest Return Curve: Focused execution on the primary revenue bottleneck yields outsized gains.",
         "Medium & Low Traps: Busywork, minor cosmetic tweaks, and shiny new tools dilute focus and yield flat curves.",
-        "Ruthless Prioritization: Every week, prioritize fixes strictly by revenue impact before touching code or copy.",
+        "Ruthless Prioritization: Every week, fix the thing costing you the most first — not the loudest one.",
       ],
     },
     takeaway:
@@ -126,7 +126,7 @@ export const INFOGRAPHS: InfographItem[] = [
       points: [
         "1. Bottleneck & 2. Clarity: Spot the constraint and define the exact root cause.",
         "3. Data & 4. Decision: Look at real numbers (cost per booked call, pipeline velocity) to make clear decisions.",
-        "5. System & 6. Repeat: Lock the fix into documented SOPs and automations, then cycle again with speed.",
+        "5. System & 6. Repeat: The fix becomes how the business runs, then you go looking for the next constraint.",
       ],
     },
     takeaway:
@@ -149,7 +149,7 @@ export const INFOGRAPHS: InfographItem[] = [
       label: "How momentum compounds",
       points: [
         "Cycle 1 Foundation: Establishing baseline tracking and stabilizing the core acquisition offer.",
-        "Cycles 2 & 3 Optimization: Automating speed-to-lead and training team members on daily SOPs.",
+        "Cycles 2 & 3: Enquiries answered in minutes and your team owning the follow-up.",
         "Cycle 4+ Scale: A self-improving machine producing predictable revenue with owner freedom.",
       ],
     },
@@ -330,7 +330,7 @@ export const ProcessInfographs = () => {
       {/* Grid Thumbnail Preview for all 5 Infographs */}
       <div className="space-y-4">
         <p className="text-xs font-mono uppercase tracking-widest text-center text-muted-foreground">
-          All 5 stages of the Growth Monster methodology
+          All 5 stages — the whole picture
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
           {INFOGRAPHS.map((item, idx) => {
@@ -387,18 +387,18 @@ export const ProcessInfographsSection = ({
         <div className="text-center mb-14">
           <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-primary mb-4">
             <Sparkles className="w-3.5 h-3.5 mr-1.5" />
-            Why Us — Our Process in 5 Infographics
+            Why Us — The 5 Things That Cap Growth
           </span>
           <Heading className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-foreground font-display">
-            The architecture of a{" "}
+            Why growth stalls — and{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-              self-improving system
+              what actually moves it
             </span>
           </Heading>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Growth isn't magic or endless hustle. It's identifying your single
-            narrowest constraint, unblocking it, and compounding rapid cycles so
-            the business runs without you.
+            Growth isn't magic or more hustle. It's finding the one thing
+            capping you, fixing it, then finding the next one — so the business
+            stops depending on your hours.
           </p>
         </div>
 
@@ -406,7 +406,7 @@ export const ProcessInfographsSection = ({
 
         <div className="mt-12 text-center">
           <p className="text-sm text-muted-foreground mb-4">
-            Ready to find where your machine is capped right now?
+            Ready to find what's capping your growth right now?
           </p>
           <div className="inline-flex flex-wrap items-center justify-center gap-3">
             <Button
