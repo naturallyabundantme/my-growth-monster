@@ -65,6 +65,12 @@ export const submitCloserSurvey = ({
     ? {
         audit_health_score: `${audit.overall}/100`,
         audit_health: audit.health.label,
+        audit_stage: audit.stage
+          ? `Stage ${audit.stage.step} — ${audit.stage.name}`
+          : "Not captured",
+        audit_recommended: audit.recommendation
+          ? `${audit.recommendation.name} (${audit.recommendation.price})`
+          : "Not captured",
         audit_bottleneck: auditFocusLine(audit),
         audit_secondary:
           audit.secondaryLabels.length > 0
@@ -85,6 +91,8 @@ export const submitCloserSurvey = ({
     ? {
         audit_health_score: "Audit Health Score",
         audit_health: "Audit Health",
+        audit_stage: "Growth Stage",
+        audit_recommended: "Recommended Rung",
         audit_bottleneck: "Audit Bottleneck",
         audit_secondary: "Audit Secondary Constraints",
         audit_fix_first: "Audit Fix First",

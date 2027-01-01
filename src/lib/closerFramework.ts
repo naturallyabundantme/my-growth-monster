@@ -54,6 +54,14 @@ export const buildInterestOptions = (
 
   const options: InterestOption[] = [];
 
+  // Stage first: the rung that fits where they actually are, before the ladder.
+  if (audit.recommendation) {
+    options.push({
+      value: `${audit.recommendation.name} — recommended for my stage`,
+      hint: `Stage ${audit.recommendation.step} · ${audit.recommendation.price}. Matched to your audit answers.`,
+    });
+  }
+
   if (audit.hasBottleneck) {
     options.push({
       value: `Start with my bottleneck — ${audit.bottleneckLabel}`,

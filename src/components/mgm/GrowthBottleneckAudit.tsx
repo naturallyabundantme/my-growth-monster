@@ -8,27 +8,55 @@ import {
   setAuditResult,
   type AuditResult,
 } from "@/lib/growthAudit";
+import { STAGE_QUESTIONS } from "@/lib/stageFinder";
 import {
   AuditNumbersStep,
   type NumberKey,
 } from "@/components/mgm/audit/AuditNumbersStep";
+import { AuditStageStep } from "@/components/mgm/audit/AuditStageStep";
 import { AuditResultCard } from "@/components/mgm/audit/AuditResultCard";
 
-const STEPS = [
-  { tag: "Your numbers", title: "Last month, from enquiry to customer" },
+type Step =
+  | {
+      kind: "stage";
+      tag: string;
+      title: string;
+      question: (typeof STAGE_QUESTIONS)[number];
+    }
+  | { kind: "numbers"; tag: string; title: string }
+  | { kind: "speed"; tag: string; title: string }
+  | { kind: "retention"; tag: string; title: string };
+
+/* Stage questions first, so nothing is recommended before we know where they
+   are on the ladder and what it's costing them. Then the numbers. */
+const STEPS: Step[] = [
+  ...STAGE_QUESTIONS.map((question) => ({
+    kind: "stage" as const,
+    tag: question.tag,
+    title: question.title,
+    question,
+  })),
   {
+    kind: "numbers",
+    tag: "Your numbers",
+    title: "Last month, from enquiry to customer",
+  },
+  {
+    kind: "speed",
     tag: "Speed to reply",
     title: "How fast does a new enquiry hear from you?",
   },
   {
+    kind: "retention",
     tag: "Repeat & referral",
     title: "What happens after someone becomes a customer?",
   },
 ];
 
-/* Free self-audit: finds the tightest constraint from click to close. */
+/* Free self-audit: find the stage, then the tightest constraint from click to close. */
 export const GrowthBottleneckAudit = () => {
   const [step, setStep] = useState(0);
+  const [stageAnswers, setStageAnswers] = useState<Record<string, string>>({});
   const [numbers, setNumbers] = useState<Partial<Record<NumberKey, string>>>(
     {},
   );
@@ -47,9 +75,14 @@ export const GrowthBottleneckAudit = () => {
     if (nextChoices.speed !== undefined) answers.speed = nextChoices.speed;
     if (nextChoices.retention !== undefined)
       answers.retention = nextChoices.retention;
-    const computed = computeAuditResult(answers);
+    const computed = computeAuditResult(answers, stageAnswers);
     setAuditResult(computed); // attaches to the growth plan request
     setResult(computed);
+  };
+
+  const pickStage = (questionId: string, optionId: string) => {
+    setStageAnswers((prev) => ({ ...prev, [questionId]: optionId }));
+    setStep(step + 1);
   };
 
   const pick = (key: "speed" | "retention", score: number) => {
@@ -60,6 +93,7 @@ export const GrowthBottleneckAudit = () => {
   };
 
   const reset = () => {
+    setStageAnswers({});
     setNumbers({});
     setChoices({});
     setStep(0);
@@ -70,7 +104,7 @@ export const GrowthBottleneckAudit = () => {
   if (result) return <AuditResultCard result={result} onReset={reset} />;
 
   const current = STEPS[step];
-  const options = step === 1 ? SPEED_OPTIONS : RETENTION_OPTIONS;
+  const options = current.kind === "speed" ? SPEED_OPTIONS : RETENTION_OPTIONS;
   const progress = Math.round((step / STEPS.length) * 100);
 
   return (
@@ -95,7 +129,13 @@ export const GrowthBottleneckAudit = () => {
           {current.title}
         </h3>
 
-        {step === 0 ? (
+        {current.kind === "stage" ? (
+          <AuditStageStep
+            question={current.question}
+            value={stageAnswers[current.question.id]}
+            onPick={(optionId) => pickStage(current.question.id, optionId)}
+          />
+        ) : current.kind === "numbers" ? (
           <>
             <AuditNumbersStep
               values={numbers}
@@ -103,7 +143,7 @@ export const GrowthBottleneckAudit = () => {
             />
             <Button
               size="lg"
-              onClick={() => setStep(1)}
+              onClick={() => setStep(step + 1)}
               className="mt-7 w-full rounded-full py-6 text-base font-semibold sm:w-auto"
             >
               Next <ArrowRight className="ml-2 h-4 w-4" />
@@ -115,7 +155,10 @@ export const GrowthBottleneckAudit = () => {
               <button
                 key={opt.label}
                 onClick={() =>
-                  pick(step === 1 ? "speed" : "retention", opt.score)
+                  pick(
+                    current.kind === "speed" ? "speed" : "retention",
+                    opt.score,
+                  )
                 }
                 className="group flex w-full items-center justify-between gap-4 rounded-xl border border-border/60 bg-secondary/5 px-4 py-3.5 text-left transition-all hover:border-primary/50 hover:bg-primary/5"
               >
@@ -162,10 +205,10 @@ export const GrowthBottleneckAuditSection = () => (
           </span>
         </h2>
         <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-          A business can only grow as fast as its tightest constraint. Enter
-          last month's numbers and we'll check each stage, from enquiry to
-          customer, against our targets. Then you'll see the one to fix first
-          and what it's costing you.
+          First we find where you are on the ladder and what it's costing you.
+          Then we check last month's numbers against our targets, from enquiry
+          to customer. You'll see the one thing to fix first and the step that
+          actually fits your stage — not the biggest one we could sell you.
         </p>
       </div>
 

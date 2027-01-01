@@ -13,6 +13,10 @@ export interface ResearchBrief {
   generatedAt: string;
   headline: string;
   scoreLine: string;
+  /** Where they are on the ladder, from the stage questions. */
+  stageLine: string;
+  /** The rung that fits their stage, adjusted by the numbers. */
+  recommendationLine: string;
   bottleneckLabel: string;
   bottleneckTitle: string;
   bottleneckWhy: string;
@@ -292,12 +296,22 @@ export const buildResearchBrief = (
   const scoreLine = `${audit.overall}/100 · ${audit.health.label}`;
   const moveLabel = audit.hasBottleneck ? "Fix first" : "Next move";
 
+  // Stage first: the agents research the rung that fits, not the biggest one.
+  const stageLine = audit.stage
+    ? `Stage ${audit.stage.step} — ${audit.stage.name} (${audit.stage.price})`
+    : "Not captured";
+  const recommendationLine = audit.recommendation
+    ? `${audit.recommendation.name} — ${audit.recommendation.price}`
+    : "Not captured";
+
   const crmSummary = [
     "GROWTH MONSTER — PRE-SESSION RESEARCH BRIEF",
     `Generated: ${formatDate(now)}`,
     `Company: ${company}`,
     `Website: ${website}`,
     `Track interest: ${track}`,
+    `Growth stage: ${stageLine}`,
+    `Recommended rung: ${recommendationLine}`,
     `Audit score: ${scoreLine}`,
     `Diagnosis: ${auditFocusLine(audit)}`,
     `Why: ${audit.bottleneckWhy}`,
@@ -330,6 +344,8 @@ export const buildResearchBrief = (
 
   const bookingNotes = [
     "Growth Audit session — audit + research brief attached.",
+    `Stage: ${stageLine}`,
+    `Recommended: ${recommendationLine}`,
     `Score: ${scoreLine}`,
     `Diagnosis: ${auditFocusLine(audit)}`,
     `Program phase: ${audit.bottleneckPhase}`,
@@ -348,6 +364,8 @@ export const buildResearchBrief = (
     generatedAt: now.toISOString(),
     headline,
     scoreLine,
+    stageLine,
+    recommendationLine,
     bottleneckLabel: audit.bottleneckLabel,
     bottleneckTitle: audit.bottleneckTitle,
     bottleneckWhy: audit.bottleneckWhy,

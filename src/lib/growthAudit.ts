@@ -9,6 +9,12 @@ import {
   Repeat,
   type LucideIcon,
 } from "lucide-react";
+import {
+  findStage,
+  recommendSolution,
+  type StageMatch,
+  type StageRecommendation,
+} from "@/lib/stageFinder";
 
 /*
   Free self-audit built on the Theory of Constraints, following Fulfilment
@@ -245,6 +251,10 @@ export interface AuditResult {
   answers: Record<string, number>;
   answerLabels: Record<string, string>;
   scored: AuditScoredLayer[];
+  /** Where they are on the ladder, from the stage questions. */
+  stage: StageMatch | null;
+  /** The rung that fits their stage, adjusted by the numbers. */
+  recommendation: StageRecommendation | null;
 }
 
 /* When nothing is broken, the constraint is volume or capacity. */
@@ -282,6 +292,7 @@ const pctText = (v?: number) =>
 
 export const computeAuditResult = (
   answers: Record<string, number>,
+  stageAnswers: Record<string, string> = {},
 ): AuditResult => {
   const enquiries = num(answers.enquiries);
   const booked = num(answers.booked);
@@ -408,6 +419,17 @@ export const computeAuditResult = (
     };
   }
 
+  // Stage first: where they are on the ladder, then the rung that fits it.
+  // The numbers can only reorder the recommendation, never inflate it.
+  const growthStage = findStage(stageAnswers);
+  const recommendation = growthStage
+    ? recommendSolution(growthStage, {
+        hasBottleneck,
+        bottleneckId: stage.id,
+        bottleneckLabel: stage.label,
+      })
+    : null;
+
   const answerLabels: Record<string, string> = {};
   const numberLabels: [string, number | undefined][] = [
     ["Enquiries last month", enquiries],
@@ -422,6 +444,16 @@ export const computeAuditResult = (
   }
   answerLabels["Speed to reply"] = scores.speed.measured;
   answerLabels["Repeat & referral"] = scores.retention.measured;
+  if (growthStage) {
+    answerLabels["Growth stage"] = `${growthStage.step} — ${growthStage.name}`;
+    for (const [label, value] of Object.entries(growthStage.answerLabels)) {
+      answerLabels[label] = value;
+    }
+  }
+  if (recommendation) {
+    answerLabels["Recommended rung"] =
+      `${recommendation.name} (${recommendation.price})`;
+  }
 
   return {
     overall,
@@ -440,6 +472,8 @@ export const computeAuditResult = (
     answers: { ...answers },
     answerLabels,
     scored,
+    stage: growthStage,
+    recommendation,
   };
 };
 

@@ -9,6 +9,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import type { AuditResult } from "@/lib/growthAudit";
+import { AuditStageResult } from "@/components/mgm/audit/AuditStageResult";
 
 const aud = (n: number) =>
   `A$${n.toLocaleString("en-AU", { maximumFractionDigits: 0 })}`;
@@ -46,6 +47,9 @@ export const AuditResultCard = ({ result, onReset }: Props) => {
             <span className="pb-2 text-lg text-muted-foreground">/100</span>
           </div>
         </div>
+
+        {/* Where they are, and the rung that fits that stage */}
+        <AuditStageResult result={result} />
 
         {/* Stage chain */}
         <ol className="mb-9 space-y-3">
@@ -180,8 +184,8 @@ export const AuditResultCard = ({ result, onReset }: Props) => {
             asChild
             className="w-full rounded-full py-6 text-base font-semibold shadow-[0_0_30px_-5px_hsl(var(--primary))] sm:w-auto"
           >
-            <a href="#paid-audit">
-              Get the full A$997 audit
+            <a href={result.recommendation?.href ?? "#paid-audit"}>
+              {result.recommendation?.ctaLabel ?? "Get the full A$997 audit"}
               <ArrowRight className="ml-2 h-4 w-4" />
             </a>
           </Button>
@@ -195,8 +199,8 @@ export const AuditResultCard = ({ result, onReset }: Props) => {
           </Button>
         </div>
         <p className="mt-4 text-xs text-muted-foreground">
-          Your results are attached to your growth plan request, so we start
-          from your tightest constraint.
+          Your stage, your answers and your tightest constraint travel with your
+          growth plan request, so we start where you actually are.
         </p>
 
         <button

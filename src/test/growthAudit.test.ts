@@ -4,6 +4,7 @@ import {
   SCALE_TITLE,
   computeAuditResult,
 } from "@/lib/growthAudit";
+import { findStage, recommendSolution } from "@/lib/stageFinder";
 
 /* Healthy business: every stage at or above the checklist KPIs. */
 const healthy = {
@@ -69,5 +70,118 @@ describe("computeAuditResult (Theory of Constraints)", () => {
 
     expect(result.overall).toBe(0);
     expect(result.hasBottleneck).toBe(true);
+  });
+});
+
+/* Stage answers: everything runs through the owner. */
+const ownerLed = { setup: "system", pain: "holding", team: "just-me" };
+
+describe("findStage (stage before recommendation)", () => {
+  it("returns nothing until a stage question is answered", () => {
+    expect(findStage({})).toBeNull();
+  });
+
+  it("finds the managed stage when everything runs through the owner", () => {
+    const stage = findStage(ownerLed);
+
+    expect(stage?.id).toBe("05");
+    expect(stage?.name).toBe("Managed Growth Systems");
+    expect(stage?.pains).toHaveLength(3);
+  });
+
+  it("anchors on the setup answer, not on the loudest pain", () => {
+    const stage = findStage({
+      setup: "nothing",
+      pain: "quiet-weeks",
+      team: "not-built",
+    });
+
+    expect(stage?.id).toBe("0a");
+  });
+});
+
+describe("recommendSolution (stage + numbers)", () => {
+  it("recommends the rung that fits the stage", () => {
+    const stage = findStage(ownerLed)!;
+    const recommendation = recommendSolution(stage, {
+      hasBottleneck: false,
+      bottleneckId: "retention",
+      bottleneckLabel: "Repeat & referral",
+    });
+
+    expect(recommendation.rungId).toBe("05");
+    expect(recommendation.price).toContain("A$2,997");
+  });
+
+  it("never sells ads while follow-up is still leaking", () => {
+    const stage = findStage({
+      setup: "coaching",
+      pain: "quiet-weeks",
+      team: "untrained",
+    })!;
+    const recommendation = recommendSolution(stage, {
+      hasBottleneck: true,
+      bottleneckId: "booking",
+      bottleneckLabel: "Enquiry → booked",
+    });
+
+    expect(recommendation.rungId).toBe("02");
+    expect(recommendation.orderNote).toContain("ads");
+  });
+
+  it("moves to the coaching add-on when a trained team has no accountability", () => {
+    const stage = findStage({
+      setup: "system",
+      pain: "holding",
+      team: "no-accountability",
+    })!;
+    const recommendation = recommendSolution(stage, {
+      hasBottleneck: false,
+      bottleneckId: "retention",
+      bottleneckLabel: "Repeat & referral",
+    });
+
+    expect(recommendation.rungId).toBe("06");
+  });
+
+  it("adds coaching when the close rate is the constraint", () => {
+    const stage = findStage(ownerLed)!;
+    const recommendation = recommendSolution(stage, {
+      hasBottleneck: true,
+      bottleneckId: "close",
+      bottleneckLabel: "Close rate",
+    });
+
+    expect(recommendation.addOn?.name).toBe(
+      "Performance Coaching & Accountability",
+    );
+  });
+
+  it("adds ads when nothing is broken and the stage is managed", () => {
+    const stage = findStage(ownerLed)!;
+    const recommendation = recommendSolution(stage, {
+      hasBottleneck: false,
+      bottleneckId: "retention",
+      bottleneckLabel: "Repeat & referral",
+    });
+
+    expect(recommendation.addOn?.name).toContain("Ads Growth");
+  });
+});
+
+describe("computeAuditResult carries the stage", () => {
+  it("attaches the stage and the recommended rung to the result", () => {
+    const result = computeAuditResult(healthy, ownerLed);
+
+    expect(result.stage?.id).toBe("05");
+    expect(result.recommendation?.rungId).toBe("05");
+    expect(result.answerLabels["Growth stage"]).toContain("Managed Growth");
+  });
+
+  it("leaves the stage empty when the stage questions were skipped", () => {
+    const result = computeAuditResult(healthy);
+
+    expect(result.stage).toBeNull();
+    expect(result.recommendation).toBeNull();
   });
 });

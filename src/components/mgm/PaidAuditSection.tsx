@@ -64,9 +64,9 @@ export const PaidAuditSection = () => {
             </span>
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-            The free self-audit points at your tightest constraint. The
-            comprehensive audit is done for you: we look at the real accounts,
-            calls and numbers, and hand you the whole plan.
+            The free self-audit finds your stage and your tightest constraint.
+            The comprehensive audit is done for you: we look at the real
+            accounts, calls and numbers, and hand you the whole plan.
           </p>
         </div>
 
